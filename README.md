@@ -266,7 +266,7 @@ Bug reports, translations and new moods are welcome. Mention the browser you use
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). The typefaces are Bagel Fat One (with adjusted vertical metrics), Gabarito and Geist Mono, all under the SIL Open Font License. Icons come from [Phosphor](https://phosphoricons.com), MIT.
+MIT, see [LICENSE](LICENSE). The typefaces are Bagel Fat One (with adjusted vertical metrics), Gabarito and Geist Mono, all under the SIL Open Font License. Icons come from [Phosphor](https://phosphoricons.com), MIT. The full notices are in [THIRD-PARTY.md](THIRD-PARTY.md).
 
 <p align="center">
   <img src="docs/assets/readme/face-shy.webp" width="84" alt="">

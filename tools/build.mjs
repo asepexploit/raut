@@ -76,7 +76,7 @@ function css() {
   fs.mkdirSync(p('dist/fonts'), { recursive: true });
   for (const f of fs.readdirSync(p('src/fonts'))) fs.copyFileSync(p('src/fonts', f), p('dist/fonts', f));
   // Yang disalin orang biasanya hanya dist/, jadi lisensinya ikut di sana
-  fs.copyFileSync(p('src/icons/LICENSE-phosphor.txt'), p('dist/LICENSE-phosphor.txt')); fs.copyFileSync(p('LICENSE'), p('dist/LICENSE'));
+  fs.copyFileSync(p('src/icons/LICENSE-phosphor.txt'), p('dist/LICENSE-phosphor.txt')); for (const f of ['LICENSE', 'THIRD-PARTY.md']) fs.copyFileSync(p(f), p('dist', f));
   return Object.fromEntries(parts);
 }
 

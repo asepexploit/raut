@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----------------------------------------------------------------------------
-Pihak ketiga yang ikut dalam paket ini:
-
-- Ikon: Phosphor Icons, lisensi MIT. Teksnya di src/icons/LICENSE-phosphor.txt
-- Huruf: Bagel Fat One, Gabarito, dan Geist Mono, SIL Open Font License 1.1.
-  Teksnya di dist/fonts/LICENSE-bagel-fat-one.txt, LICENSE-gabarito.txt,
-  dan LICENSE-geist-mono.txt.
-  Bagel Fat One di paket ini adalah versi yang diubah: hanya ukuran tegaknya
-  (ascent 1.03, descent 0.33) supaya teks tombol jatuh di tengah. Bentuk
-  hurufnya sama dengan aslinya, dan tetap berlisensi OFL 1.1.

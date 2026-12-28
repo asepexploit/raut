@@ -17,7 +17,7 @@
     "./dist/*": "./dist/*",
     "./src/*": "./src/*"
   },
-  "files": ["dist", "src", "README.md", "LICENSE"],
+  "files": ["dist", "src", "README.md", "LICENSE", "THIRD-PARTY.md"],
   "scripts": {
     "build": "node tools/build.mjs",
     "dev": "node tools/build.mjs --watch",

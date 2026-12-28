@@ -293,7 +293,7 @@ Sudah diuji di Chrome dan Firefox. Di Safari, Mac atau iPhone sungguhan, belum. 
 
 ## Lisensi
 
-Raut berlisensi MIT, lihat [`LICENSE`](LICENSE). Huruf Bagel Fat One, Gabarito, dan Geist Mono berlisensi SIL Open Font License 1.1. Ikon dari [Phosphor Icons](https://phosphoricons.com), lisensi MIT.
+Raut berlisensi MIT, lihat [`LICENSE`](LICENSE). Huruf Bagel Fat One, Gabarito, dan Geist Mono berlisensi SIL Open Font License 1.1. Ikon dari [Phosphor Icons](https://phosphoricons.com), lisensi MIT. Catatan lengkapnya di [`THIRD-PARTY.md`](THIRD-PARTY.md).
 
 Bagel Fat One di paket ini sedikit diubah: ukuran tegaknya diatur ulang (naik 1,03, turun 0,33) supaya teks tombol jatuh pas di tengah. Bentuk hurufnya nggak disentuh.
 
