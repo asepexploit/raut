@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Chart   data-rt="chart" data-type="area | line | bar | stacked | hbar | donut | spark | heat"
+   Data dibaca dari <table> di dalam figure, sehingga selalu ada versi tabelnya.
+   Warna seri (--rt-s1..s8 di tokens.css) sudah diuji untuk buta warna di mode terang dan gelap.
+   ========================================================================== */
+.rt-chart { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 8px; align-content: start; min-inline-size: 0; }
+.rt-chart > * { grid-column: 1 / -1; }
+.rt-chart > figcaption { grid-area: 1 / 1; align-self: center; font-weight: 800; font-size: var(--rt-text-lg); } .rt-chart > figcaption > small { display: block; font-size: var(--rt-text-sm); font-weight: 500; color: var(--rt-on-3, var(--rt-ink-3)); }
+.rt-chart > table:not(.rt-table) { inline-size: 100%; font-size: var(--rt-text-sm); }
+.rt-chart__top { display: contents; }
+.rt-chart__top > .rt-btn { grid-area: 1 / 2; align-self: start; color: var(--rt-on-3, var(--rt-ink-3)); }
+.rt-chart__legend { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-inline-start: -9px; min-block-size: 28px; }
+.rt-chart:has(> figcaption) .rt-chart__legend { grid-column: 1 / -1; margin-block-start: -4px; }
+.rt-chart__key { display: inline-flex; align-items: center; gap: 7px; padding-block: 4px; padding-inline: 9px 11px; border: 0; border-radius: 99px; background: none; color: var(--rt-on-2, var(--rt-ink-2)); font: inherit; font-size: var(--rt-text-sm); font-weight: 650; cursor: pointer; transition: opacity var(--rt-t-2), background-color var(--rt-t-1), scale var(--rt-t-4) var(--rt-spring); }
+.rt-chart__key:hover { background: var(--rt-on-soft, var(--rt-wash-2)); } .rt-chart__key:active { scale: 1.08 .84; transition-duration: 60ms; }
+.rt-chart__key::before { content: ""; inline-size: 13px; block-size: 13px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, oklch(1 0 0 / .85) 0 1.4px, transparent 2px), radial-gradient(92% 78% at 50% 108%, oklch(from var(--c) calc(l + .13) c calc(h + 12)), transparent 74%), var(--c); }
+.rt-chart[data-type="line"] .rt-chart__key::before, .rt-chart[data-type="area"] .rt-chart__key::before { inline-size: 17px; block-size: 6px; border-radius: 6px; background: var(--c); }
+.rt-chart__key[aria-pressed="false"] { opacity: .5; text-decoration: line-through; }
+span.rt-chart__key { cursor: default; } span.rt-chart__key:hover { background: none; }
+.rt-chart__plot { position: relative; min-inline-size: 0; block-size: var(--rt-chart-h, 230px); touch-action: pan-y; }
+.rt-chart__plot > svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; max-inline-size: none; }
+.rt-chart__plot:focus-visible { outline: 3px solid var(--rt-on-focus, var(--rt-focus)); outline-offset: 5px; border-radius: 12px; }
+.rt-chart text { fill: var(--rt-ink-3); font-family: var(--rt-font); font-size: 12px; font-weight: 550; font-variant-numeric: tabular-nums; }
+.rt-chart .c-grid { stroke: var(--rt-line); stroke-width: 1; shape-rendering: crispEdges; }
+.rt-chart .c-base { stroke: var(--rt-line-2); stroke-width: 1; shape-rendering: crispEdges; }
+.rt-chart .c-line { fill: none; stroke: var(--c); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.rt-chart .c-area { fill: var(--c); opacity: .12; }
+.rt-chart .c-dot { fill: var(--c); stroke: var(--rt-chart-bg, var(--rt-surface)); stroke-width: 2; }
+.rt-chart .c-cross { stroke: var(--rt-ink-3); stroke-width: 1; shape-rendering: crispEdges; opacity: 0; transition: opacity var(--rt-t-1); }
+.rt-chart .c-hover { opacity: 0; transition: opacity var(--rt-t-1); }
+.rt-chart [data-on] .c-cross, .rt-chart [data-on] .c-hover { opacity: 1; }
+.rt-chart .c-bar { fill: var(--c); transition: opacity var(--rt-t-2) var(--rt-ease), transform var(--rt-t-4) var(--rt-spring); transform-box: fill-box; transform-origin: 50% 100%; }
+.rt-chart [data-on] .c-bar:not(.is-on) { opacity: .38; }
+.rt-chart .c-kilau { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; opacity: calc(.88 * var(--rt-gloss)); pointer-events: none; }
+.rt-chart .c-label { fill: var(--rt-ink); font-weight: 800; font-size: 12.5px; }
+.rt-chart .c-ref { stroke: var(--rt-ink-2); stroke-width: 2; stroke-dasharray: .1 7; stroke-linecap: round; }
+.rt-chart .c-reflabel { fill: var(--rt-ink-2); font-weight: 750; }
+.rt-chart .c-cell { stroke: none; transition: opacity var(--rt-t-1); }
+.rt-chart [data-on] .c-cell.is-on { stroke: var(--rt-ink); stroke-width: 2; }
+.rt-chart .c-arc { fill: none; stroke: var(--c); transition: opacity var(--rt-t-2), stroke-width var(--rt-t-4) var(--rt-spring); }
+.rt-chart [data-on] .c-arc:not(.is-on) { opacity: .34; }
+.rt-chart__center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; line-height: 1.1; }
+.rt-chart__center b { font-family: var(--rt-font-display); font-size: 1.875rem; font-weight: 400; letter-spacing: -.03em; } .rt-chart__center small { font-size: var(--rt-text-sm); color: var(--rt-on-3, var(--rt-ink-3)); }
+
+.rt-chart__tip {
+  position: absolute; z-index: 5; inset: 0 auto auto 0; pointer-events: none; min-inline-size: 146px; padding: 11px 15px 14px; border-radius: var(--rt-r-md); corner-shape: squircle; background: var(--rt-float); box-shadow: var(--rt-raise-3); font-size: var(--rt-text-sm); line-height: 1.4; white-space: nowrap;
+  translate: var(--x, 0) var(--y, 0); opacity: 0; scale: .7; transition: opacity var(--rt-t-1), scale var(--rt-t-4) var(--rt-spring), translate var(--rt-t-2) var(--rt-ease);
+}
+.rt-chart__tip[data-show] { opacity: 1; scale: 1; }
+.rt-chart__tip > p { color: var(--rt-ink-2); font-weight: 750; margin-block-end: 5px; }
+.rt-chart__tip > div { display: grid; grid-template-columns: 14px 1fr auto; align-items: center; gap: 8px; } .rt-chart__tip > div + div { margin-block-start: 3px; }
+.rt-chart__tip i { block-size: 5px; border-radius: 5px; background: var(--c); }
+.rt-chart__tip b { grid-column: 3; order: 3; font-size: var(--rt-text-md); font-weight: 800; font-variant-numeric: tabular-nums; color: var(--rt-ink); } .rt-chart__tip span { color: var(--rt-ink-2); }
+
+/* Grafik mini tanpa sumbu */
+.rt-chart--spark .rt-chart__plot:focus-visible { outline-offset: -3px; }
+.rt-chart--spark { gap: 0; } .rt-chart--spark .rt-chart__plot { block-size: var(--rt-chart-h, 56px); }
+/* Masuk: garis digambar, batang tumbuh lalu membal */
+.rt-chart--draw .c-line { stroke-dasharray: 1; animation: rt-draw 1.2s var(--rt-ease) both; }
+.rt-chart--draw .c-area { animation: rt-pudar 1s .3s var(--rt-ease) both; }
+.rt-chart--draw .c-bar { animation: rt-grow .9s calc(var(--i, 0) * 34ms) var(--rt-spring) both; }
+.rt-chart--draw :is(.c-label, .c-dot:not(.c-hover)) { animation: rt-pudar .4s .8s both; }
+.rt-chart--draw[data-type="hbar"] .c-bar { transform-origin: 0 50%; animation-name: rt-grow-x; } [dir="rtl"] .rt-chart--draw[data-type="hbar"] .c-bar { transform-origin: 100% 50%; }
+@keyframes rt-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes rt-grow { from { transform: scaleY(0); } } @keyframes rt-grow-x { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .rt-chart--draw :is(.c-line, .c-area, .c-bar, .c-label, .c-dot) { animation: none !important; } }
+

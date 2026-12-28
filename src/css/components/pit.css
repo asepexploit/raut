@@ -1,0 +1,11 @@
+/* ==========================================================================
+   Kolam   .rt-pit[data-rt="pit"]   setiap anak menjadi benda yang jatuh dan bisa dilempar
+   Tanpa JS isinya berjajar di dasar.
+   ========================================================================== */
+.rt-pit { position: relative; display: flex; flex-wrap: wrap; align-content: flex-end; justify-content: center; gap: 8px; min-block-size: 260px; overflow: clip; }
+.rt-pit[data-ready] > * { position: absolute; inset: 0 auto auto 0; margin: 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; } .rt-pit[data-live] > * { will-change: translate, rotate; } .rt-pit[data-ready] > [data-held] { cursor: grabbing; }
+/* translate dan rotate diisi mesin fisikanya di tiap bingkai, jadi tidak boleh ikut transisi. Yang lain tetap membal seperti biasa */
+.rt-pit[data-ready] > * { transition: --j var(--rt-t-3) var(--rt-ease), background-color var(--rt-t-2) var(--rt-ease), color var(--rt-t-2) var(--rt-ease), box-shadow var(--rt-t-2) var(--rt-ease), scale var(--rt-t-4) var(--rt-spring); } .rt-pit[data-ready] > :active { transition-duration: 70ms; }
+/* Benda yang duduk di lantai tidak punya ruang di luar tepinya, jadi cincin fokusnya digambar di dalam */
+.rt-pit[data-ready] > :is(:focus-visible, :has(input:focus-visible)) { outline: 3px solid currentcolor; outline-offset: -5px; }
+.rt-pit .rt-face__cast { opacity: 0; } .rt-pit img, .rt-pit a { -webkit-user-drag: none; }

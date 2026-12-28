@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Raut · jelly
+   Resep jeli dan geraknya. Satu warna masuk lewat --j, sisanya dihitung:
+   cahaya di dasar, tepi, bayangan, kilau, dan warna teks.
+     <div class="rt-jelly" style="--j: var(--rt-jeruk)">
+   Kilau khasnya garis dan titik di pojok kiri atas.
+   ========================================================================== */
+:root {
+  --rt-glint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 18'%3E%3Cg fill='none' stroke='%23fff' stroke-width='4.8' stroke-linecap='round'%3E%3Cpath d='M3 14C3.500 7.500 8.500 3.200 16 3.200h9.500'/%3E%3Cpath d='M35.500 3.300h.01'/%3E%3C/g%3E%3C/svg%3E");
+}
+:where(.rt-jelly, .rt-muka, .rt-btn, .rt-check, .rt-radio, .rt-switch, .rt-slider, .rt-range, .rt-chip, .rt-seg, .rt-badge, .rt-count, .rt-dot, .rt-tag, .rt-avatar, .rt-swatch, .rt-chip-icon,
+  .rt-tabs, .rt-dots, .rt-pages, .rt-sidebar, .rt-navbar, .rt-progress, .rt-split, .rt-loader, .rt-topbar, .rt-toast, .rt-alert, .rt-steps, .rt-timeline, .rt-datepicker, .rt-event, .rt-upload, .rt-card--jelly, .rt-sticker, .rt-bubble, .rt-dock, .rt-menu__item, .rt-select__opt, .rt-tip, .rt-command__item, .rt-navbar__link, .rt-pages__item, .rt-accordion__item, .rt-calendar, .rt-toc) {
+  --j: var(--rt-accent);
+}
+:where(.rt-jelly, .rt-muka, .rt-btn, .rt-check, .rt-radio, .rt-switch, .rt-slider, .rt-range, .rt-chip, .rt-seg, .rt-badge, .rt-count, .rt-dot, .rt-tag, .rt-avatar, .rt-swatch, .rt-chip-icon,
+  .rt-tabs, .rt-dots, .rt-pages, .rt-sidebar, .rt-navbar, .rt-progress, .rt-split, .rt-loader, .rt-topbar, .rt-toast, .rt-alert, .rt-steps, .rt-timeline, .rt-datepicker, .rt-event, .rt-upload, .rt-card--jelly, .rt-sticker, .rt-bubble, .rt-dock, .rt-menu__item, .rt-select__opt, .rt-tip, .rt-command__item, .rt-navbar__link, .rt-pages__item, .rt-accordion__item, .rt-calendar, .rt-toc) {
+  --j-on:   oklch(from var(--j) calc(.22 + .78 * clamp(0, (.62 - l) * 999, 1)) calc(.08 * clamp(0, (l - .62) * 999, 1)) h);
+  --j-glow: oklch(from var(--j) calc(l + .13) calc(c * 1.05) calc(h + 12));
+  --j-edge: oklch(from var(--j) calc(l - .17) c calc(h - 6));
+  --j-cast: oklch(from var(--j) calc(l - .12) c h);
+  --j-body:
+    radial-gradient(92% 78% at 50% 108%, var(--j-glow), oklch(from var(--j-glow) l c h / 0) 74%),
+    linear-gradient(oklch(from var(--j) calc(l - .02) c h), var(--j) 62%);
+  --j-fill: var(--rt-glint) var(--j-gx, 9px) var(--j-gy, 6px) / calc(var(--j-gw, 28px) * var(--rt-gloss)) auto no-repeat, var(--j-body);
+  /* Ketebalan penuh untuk tombol dan kartu, tipis untuk bagian kecil */
+  --j-depth:
+    inset 0 0 0 1.5px oklch(from var(--j-edge) l c h / .26),
+    inset 0 2.5px 1.5px -.5px oklch(1 0 0 / calc(.66 * var(--rt-gloss))),
+    inset 0 -3px 5px -1px oklch(from var(--j-glow) calc(l + .05) c h / .9),
+    inset 0 -1px 0 oklch(from var(--j-edge) l c h / .34),
+    0 1px 1px oklch(from var(--j-edge) l c h / .34),
+    0 8px 13px -6px oklch(from var(--j-cast) l c h / .7),
+    0 16px 24px -14px oklch(from var(--j-glow) l c h / .85);
+  --j-thin:
+    inset 0 0 0 1px oklch(from var(--j-edge) l c h / .3),
+    inset 0 1.5px 1px -.5px oklch(1 0 0 / calc(.66 * var(--rt-gloss))),
+    inset 0 -2px 3px -1px oklch(from var(--j-glow) calc(l + .05) c h / .9),
+    0 3px 5px -2px oklch(from var(--j-cast) l c h / .65);
+}
+/* Tulisan kedua dan ketiga: tinta gelap boleh diencerkan, putih harus hampir penuh supaya tetap kebaca */
+.rt-jelly { background: var(--j-fill); box-shadow: var(--j-depth); color: var(--j-on); --_on: var(--j-on); transition: --j var(--rt-t-3) var(--rt-ease); }
+
+/* Sudut squircle di browser yang mendukung; yang lain memakai lengkung biasa */
+:where(.rt-btn, .rt-card, .rt-tray, .rt-input, .rt-otp > input, .rt-dialog, .rt-pop, .rt-check, .rt-chip-icon, .rt-toast, .rt-alert, .rt-seg, .rt-seg > *, .rt-tabs__list, .rt-tabs__tab, .rt-menu__item, .rt-sidebar, .rt-sidebar__item, .rt-app__main, .rt-navbar__in, .rt-table-wrap, .rt-pages__item, .rt-upload, .rt-code, .rt-avatar--square, .rt-event, .rt-accordion__item, .rt-kbd, .rt-tag, .rt-bubble, .rt-jelly),
+:where(.rt-seg, .rt-tabs__list, .rt-pages, .rt-sidebar, .rt-navbar__links)::before { corner-shape: squircle; }
+
+/* Gerak bersama ------------------------------------------------------------------- */
+/* Tekan: jeli melebar dan memendek, lalu membal balik lewat pegas */
+.rt-press { transition: scale var(--rt-t-4) var(--rt-spring); }
+.rt-press:active { scale: 1.05 .9; transition-duration: 70ms; }
+@keyframes rt-goyang { 16% { scale: 1.09 .88; } 34% { scale: .94 1.08; } 52% { scale: 1.04 .96; } 70% { scale: .985 1.015; } 86% { scale: 1.006 .994; } }
+@keyframes rt-kenyal { 18% { transform: scale(1.045, .945); } 38% { transform: scale(.975, 1.045); } 58% { transform: scale(1.018, .985); } 78% { transform: scale(.995, 1.008); } }
+@keyframes rt-lompat { 0%, 100% { background-position: 0 85%, 50% 60%, 100% 25%; } 25% { background-position: 0 40%, 50% 90%, 100% 60%; } 50% { background-position: 0 10%, 50% 50%, 100% 95%; } 75% { background-position: 0 60%, 50% 10%, 100% 60%; } }
+@keyframes rt-masuk { from { opacity: 0; translate: 0 -12px; scale: .9; } }
+@keyframes rt-tab-in { from { opacity: 0; translate: 0 14px; scale: .985; } }
+@keyframes rt-pop { from { scale: .3; opacity: 0; } 30% { opacity: 1; } }
+@keyframes rt-jatuh { from { translate: 0 -46px; scale: .86 1.16; opacity: 0; } 24% { opacity: 1; } 42% { translate: 0 0; scale: 1.14 .84; } 60% { scale: .95 1.06; } 78% { scale: 1.025 .98; } to { translate: 0 0; scale: 1; } }
+@keyframes rt-napas { 50% { scale: 1.035 .97; } }
+@keyframes rt-geleng { 15% { translate: -7px 0; rotate: -1.6deg; } 32% { translate: 6px 0; rotate: 1.4deg; } 50% { translate: -4px 0; rotate: -1deg; } 68% { translate: 3px 0; rotate: .6deg; } 85% { translate: -1px 0; } }
+@keyframes rt-spin { to { rotate: 1turn; } }
+@keyframes rt-pudar { from { opacity: 0; } }
+.rt-wobble { animation: rt-goyang var(--rt-t-4) var(--rt-ease); }
+.rt-shake { animation: rt-geleng calc(460ms * var(--rt-speed)) var(--rt-ease); }
+
+

@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Select, combobox, multi-select   <select data-rt="select" [multiple]>
+   Elemen <select> asli tetap ada dan tetap terkirim dalam form.
+   ========================================================================== */
+.rt-select { position: relative; display: block; min-inline-size: 0; }
+.rt-select > select[data-rt-native] { position: absolute; inset: auto 0 0 0; inline-size: 100%; block-size: 1px; opacity: 0; pointer-events: none; }
+.rt-select__btn { cursor: pointer; text-align: start; user-select: none; padding-block: 0; }
+.rt-select__btn:active { scale: 1.015 .93; transition-duration: 60ms; }
+.rt-select__value { flex: 1; min-inline-size: 0; display: flex; align-items: center; gap: 9px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rt-select__value[data-empty] { color: var(--rt-ink-3); }
+.rt-select__btn > .rt-i-caret-up-down { font-size: 12px; margin-inline-end: -3px; color: var(--rt-ink-2); transition: scale var(--rt-t-4) var(--rt-spring); }
+.rt-select__btn[aria-expanded="true"] { background: var(--rt-surface); box-shadow: inset 0 0 0 3px var(--rt-focus), 0 0 0 5px var(--rt-accent-soft); }
+.rt-select__btn[aria-expanded="true"] > .rt-i-caret-up-down { scale: .8 1.4; }
+/* Banyak pilihan: kepingan jeli di dalam mangkuk */
+.rt-select__btn--multi { flex-wrap: wrap; gap: 6px; min-block-size: var(--_h); block-size: auto; padding-block: 6px; padding-inline: 7px 36px; position: relative; }
+.rt-select__btn--multi > .rt-i-caret-up-down { position: absolute; inset-inline-end: 14px; inset-block-start: calc(50% - 7px); }
+.rt-select__btn--multi > .rt-select__value[data-empty] { padding-inline-start: 9px; }
+.rt-select__btn--multi > .rt-tag { min-block-size: calc(var(--_h) - 13px); animation: rt-pop var(--rt-t-4) var(--rt-spring); }
+.rt-select__btn--multi > .rt-tag[data-doomed] { --j: var(--rt-danger); animation: rt-geleng calc(460ms * var(--rt-speed)) infinite; }
+
+.rt-select__pop { padding: 0; overflow: hidden; }
+.rt-select__pop:is(:popover-open, .rt-pop--inline) { display: flex; flex-direction: column; }
+.rt-select__search { display: flex; align-items: center; gap: 10px; flex: none; margin: 8px 8px 0; padding: 0 14px; min-block-size: 42px; border-radius: var(--rt-r-md); corner-shape: squircle; background: var(--rt-well); box-shadow: var(--rt-sink-2); }
+.rt-select__search > .rt-icon { color: var(--rt-ink-3); font-size: 15px; }
+.rt-select__search > input { flex: 1; min-inline-size: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-weight: 550; padding: 0; }
+.rt-select__search > input::placeholder { color: var(--rt-ink-3); }
+.rt-select__list { flex: 1; min-block-size: 0; display: grid; align-content: start; gap: 1px; overflow: auto; padding: 7px 7px 11px; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--rt-line-2) transparent; outline: 0; }
+.rt-select__group { padding: 9px 13px 5px; font-size: var(--rt-text-xs); font-weight: 750; color: var(--rt-ink-3); }
+.rt-select__opt { position: relative; display: flex; align-items: center; gap: 10px; min-block-size: 39px; padding-block: 6px; padding-inline: 13px 38px; border-radius: var(--rt-r-md); corner-shape: squircle; cursor: pointer; user-select: none; line-height: 1.3; font-weight: 600; transition: scale var(--rt-t-4) var(--rt-spring); }
+.rt-select__opt > .rt-icon { color: var(--rt-ink-3); font-size: 15px; }
+.rt-select__opt small { display: block; font-size: var(--rt-text-xs); color: var(--rt-ink-3); font-weight: 500; }
+.rt-select__opt[data-active] { background: var(--j-body); color: var(--j-on); box-shadow: var(--j-thin); } .rt-select__opt[data-active] :is(small, .rt-icon, mark) { color: inherit; }
+.rt-select__opt:active { scale: 1.02 .88; transition-duration: 60ms; }
+.rt-select__opt[aria-selected="true"] { font-weight: 800; }
+.rt-select__opt::after { content: ""; position: absolute; inset-inline-end: 13px; inline-size: 15px; block-size: 15px; background: var(--rt-accent-ink); -webkit-mask: var(--rt-i-check) center / contain no-repeat; mask: var(--rt-i-check) center / contain no-repeat; scale: 0; rotate: -40deg; transition: scale var(--rt-t-4) var(--rt-spring), rotate var(--rt-t-4) var(--rt-spring); }
+.rt-select__opt[aria-selected="true"]::after { scale: 1; rotate: 0deg; } .rt-select__opt[data-active]::after { background: currentColor; }
+.rt-select__opt[aria-disabled="true"] { opacity: .42; cursor: not-allowed; }
+.rt-select__pop--multi .rt-select__opt { padding-inline: 44px 14px; }
+.rt-select__pop--multi .rt-select__opt::before { content: ""; position: absolute; inset-inline-start: 12px; inline-size: 21px; block-size: 21px; border-radius: 9px; corner-shape: squircle; box-shadow: var(--rt-sink-1); background: var(--rt-well); transition: background-color var(--rt-t-2), scale var(--rt-t-4) var(--rt-spring); }
+.rt-select__pop--multi .rt-select__opt[aria-selected="true"]::before { background: var(--rt-accent); box-shadow: inset 0 1.5px 1px -.5px oklch(1 0 0 / .7); }
+.rt-select__pop--multi .rt-select__opt[data-active]::before { background: oklch(1 0 0 / .9); box-shadow: none; }
+.rt-select__pop--multi .rt-select__opt::after { inset-inline: 15.5px auto; inline-size: 14px; background: var(--rt-on-accent); } .rt-select__pop--multi .rt-select__opt[data-active]::after { background: oklch(.3 .15 var(--rt-accent-h)); }
+.rt-select__opt mark, .rt-command mark { background: none; color: var(--rt-accent-ink); font-weight: 850; }
+.rt-select__none { padding: 22px 14px; text-align: center; color: var(--rt-ink-2); font-size: var(--rt-text-md); }
+.rt-select__none::before { content: ""; display: block; inline-size: 54px; block-size: 54px; margin: 0 auto 10px; border-radius: 50%; background: var(--rt-muka-mikir) center / 100% no-repeat, radial-gradient(92% 78% at 50% 108%, oklch(.9 .16 352), transparent 74%), var(--rt-karet); box-shadow: inset 0 1.5px 1px -.5px oklch(1 0 0 / .7); animation: rt-napas 1.8s ease-in-out infinite; }
+.rt-select__foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 7px 10px; padding-block: 6px; padding-inline: 14px 7px; border-radius: var(--rt-r-md); background: var(--rt-wash); font-size: var(--rt-text-sm); font-weight: 600; color: var(--rt-ink-2); }

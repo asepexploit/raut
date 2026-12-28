@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Table   .rt-table-wrap > table.rt-table [--compact | --lines | --striped | --stack]
+   data-rt="table" mengaktifkan pengurutan pada th[data-sort].
+   ========================================================================== */
+.rt-table-wrap { container: rt-table / inline-size; min-inline-size: 0; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--rt-line-2) transparent; overscroll-behavior-x: contain; border-radius: inherit; }
+.rt-table { --_py: calc(12px * var(--rt-density)); inline-size: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--rt-text-md); line-height: 1.4; text-align: start; }
+.rt-table :is(th, td) { padding: var(--_py) 14px; text-align: start; vertical-align: middle; }
+.rt-table :is(th, td):first-child { padding-inline-start: 22px; } .rt-table :is(th, td):last-child { padding-inline-end: 22px; }
+.rt-table thead th { padding-block: 11px; background: var(--rt-surface-2); color: var(--rt-ink-2); font-size: var(--rt-text-sm); font-weight: 750; white-space: nowrap; }
+.rt-table tbody tr + tr > * { box-shadow: inset 0 2px 0 var(--rt-line); }
+.rt-table tbody th { font-weight: 750; }
+.rt-table tbody tr { transition: background-color var(--rt-t-1); }
+@media (hover: hover) { .rt-table--hover tbody tr:hover { background: var(--rt-accent-soft); } .rt-table--hover tbody tr:hover :is(.rt-avatar, .rt-chip-icon) { animation: rt-goyang var(--rt-t-4) var(--rt-ease); } }
+.rt-table tbody tr[aria-selected="true"] { background: var(--rt-accent-soft); }
+.rt-table tfoot :is(th, td) { font-weight: 800; box-shadow: inset 0 2px 0 var(--rt-line-2); }
+.rt-table caption { caption-side: bottom; padding: 12px 22px; font-size: var(--rt-text-sm); color: var(--rt-on-3, var(--rt-ink-3)); text-align: start; }
+.rt-table :is(th, td).is-num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rt-table :is(th, td).is-fit { inline-size: 1%; white-space: nowrap; }
+.rt-table--compact { --_py: calc(7.5px * var(--rt-density)); font-size: var(--rt-text-sm); }
+.rt-table--striped tbody tr:nth-child(even) { background: var(--rt-wash); }
+.rt-table--lines :is(th, td) + :is(th, td) { border-inline-start: 2px solid var(--rt-line); }
+.rt-table--sticky thead th { position: sticky; inset-block-start: 0; z-index: 2; }
+.rt-table__sort { display: inline-flex; align-items: center; gap: 6px; margin: -5px -10px; padding: 5px 10px; border: 0; border-radius: 99px; background: none; color: inherit; font: inherit; cursor: pointer; transition: scale var(--rt-t-4) var(--rt-spring); }
+.rt-table__sort:hover { background: var(--rt-wash-2); color: var(--rt-ink); } .rt-table__sort:active { scale: 1.07 .84; transition-duration: 60ms; }
+.rt-table__sort::after { content: ""; inline-size: 12px; block-size: 12px; background: currentColor; opacity: .4; -webkit-mask: var(--rt-i-caret-up-down) center / contain no-repeat; mask: var(--rt-i-caret-up-down) center / contain no-repeat; transition: rotate var(--rt-t-4) var(--rt-spring); }
+:is([aria-sort="ascending"], [aria-sort="descending"]) > .rt-table__sort { color: var(--rt-accent-ink); background: var(--rt-accent-soft); }
+:is([aria-sort="ascending"], [aria-sort="descending"]) > .rt-table__sort::after { opacity: 1; -webkit-mask-image: var(--rt-i-arrow-up); mask-image: var(--rt-i-arrow-up); }
+[aria-sort="descending"] > .rt-table__sort::after { rotate: 180deg; }
+
+/* Tumpuk: di wadah sempit setiap baris menjadi kartu; label dari data-label */
+@container rt-table (max-width: 600px) {
+  .rt-table--stack, .rt-table--stack :is(tbody, tr, td, th) { display: block; }
+  .rt-table--stack thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rt-table--stack tbody tr { padding: 14px 20px; } .rt-table--stack tbody tr + tr { box-shadow: inset 0 2px 0 var(--rt-line); } .rt-table--stack tbody tr + tr > * { box-shadow: none; }
+  .rt-table--stack tbody :is(td, th) { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 5px 0 !important; text-align: end; }
+  .rt-table--stack tbody :is(td, th)[data-label]::before { content: attr(data-label); color: var(--rt-ink-3); font-size: var(--rt-text-sm); font-weight: 600; text-align: start; }
+}
+
+/* Daftar keterangan ------------------------------------------------------------- */
+.rt-dl { display: grid; font-size: var(--rt-text-md); }
+.rt-dl > div { display: flex; justify-content: space-between; gap: 20px; padding-block: 11px; } .rt-dl > div + div { border-block-start: 2px solid var(--rt-line); }
+.rt-dl dt { color: var(--rt-on-2, var(--rt-ink-2)); } .rt-dl dd { font-weight: 750; text-align: end; min-inline-size: 0; overflow-wrap: anywhere; }
+
+/* Daftar --------------------------------------------------------------------------- */
+.rt-list { display: grid; }
+.rt-list__item { display: flex; align-items: center; gap: 13px; padding: 12px 22px; min-inline-size: 0; }
+.rt-list__item + .rt-list__item { box-shadow: inset 0 2px 0 var(--rt-line); }
+.rt-list__main { flex: 1; min-inline-size: 0; } .rt-list__main > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rt-list__main > small { font-size: var(--rt-text-sm); color: var(--rt-on-3, var(--rt-ink-3)); } .rt-list__main > b { font-weight: 750; }
+.rt-list--hover > .rt-list__item { transition: background-color var(--rt-t-1), padding var(--rt-t-4) var(--rt-spring); } .rt-list--hover > .rt-list__item:hover { background: var(--rt-accent-soft); padding-inline: 28px 16px; }
+@media (hover: hover) { .rt-list--hover > .rt-list__item:hover > :first-child:is(.rt-avatar, .rt-chip-icon, .rt-muka) { animation: rt-goyang var(--rt-t-4) var(--rt-ease); } }

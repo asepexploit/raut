@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Avatar
+   .rt-avatar [--xs | --sm | --lg | --xl | --2xl] [--square]
+   Inisial berwarna: style="--h:210" (hue 0-360). Tanpa foto: data-mood="senang".
+   Ukuran bebas: --rt-avatar, di avatarnya atau di induknya.
+   ========================================================================== */
+.rt-avatar {
+  --_s: var(--rt-avatar, 40px); --j: oklch(.8 .145 var(--h, 350)); --j-gx: 17%; --j-gy: 8%; --j-gw: 34%;
+  position: relative; display: inline-grid; place-items: center; flex: none;
+  inline-size: var(--_s); block-size: var(--_s); border-radius: 50%;
+  background: var(--j-fill); color: var(--j-on); box-shadow: var(--j-thin);
+  font-family: var(--rt-font-display); font-size: calc(var(--_s) * .39); font-weight: 400; line-height: 1; letter-spacing: -.02em; text-transform: uppercase; user-select: none;
+}
+.rt-avatar--xs, .rt-avatar--sm { font-family: var(--rt-font); font-weight: 850; letter-spacing: 0; }
+.rt-avatar[data-mood] { background: var(--rt-muka) center / 104% no-repeat, var(--j-fill); color: transparent; }
+.rt-avatar[data-rasa] { --j: var(--rt-accent); }
+.rt-avatar > img { inline-size: 100%; block-size: 100%; border-radius: inherit; object-fit: cover; }
+/* Foto pun dilapisi jeli bening: kilau di pojok, tepi menebal */
+.rt-avatar:has(> img)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--rt-glint) 17% 8% / calc(34% * var(--rt-gloss)) auto no-repeat; box-shadow: inset 0 0 0 1.5px oklch(1 0 0 / .35), inset 0 -4px 6px -2px oklch(1 0 0 / .5), inset 0 0 0 1px oklch(0 0 0 / .1); pointer-events: none; }
+.rt-avatar--xs { --_s: 24px; } .rt-avatar--sm { --_s: 32px; } .rt-avatar--lg { --_s: 56px; } .rt-avatar--xl { --_s: 76px; } .rt-avatar--2xl { --_s: 100px; }
+.rt-avatar--square { border-radius: 38%; }
+.rt-avatar__status {
+  position: absolute; z-index: 1; inset-block-end: -1px; inset-inline-end: -1px; inline-size: max(11px, calc(var(--_s) * .29)); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(90% 78% at 50% 108%, oklch(.94 .2 146), transparent 74%), var(--rt-apel); box-shadow: 0 0 0 3px var(--rt-avatar-ring, var(--rt-surface));
+}
+.rt-avatar__status[data-status="away"] { background: var(--rt-lemon); }
+.rt-avatar__status[data-status="busy"] { background: var(--rt-stroberi); }
+.rt-avatar__status[data-status="off"]  { background: var(--rt-surface); box-shadow: 0 0 0 3px var(--rt-avatar-ring, var(--rt-surface)), inset 0 0 0 3px var(--rt-ink-3); }
+/* Cincin cerita: berputar pelan */
+.rt-avatar--ring { margin: 5px; }
+.rt-avatar--ring::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; background: conic-gradient(var(--rt-stroberi), var(--rt-jeruk), var(--rt-lemon), var(--rt-karet), var(--rt-anggur), var(--rt-stroberi)); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px)); mask: radial-gradient(closest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px)); animation: rt-spin calc(7s / max(var(--rt-speed), .01)) linear infinite; }
+
+.rt-avatars { display: inline-flex; padding-inline-start: 7px; }
+.rt-avatars > * { margin-inline-start: -7px; font-size: calc(var(--_s) * .345); outline: 3px solid var(--rt-avatar-ring, var(--rt-surface)); transition: translate var(--rt-t-4) var(--rt-spring), scale var(--rt-t-4) var(--rt-spring), margin var(--rt-t-4) var(--rt-spring-soft); }
+@media (hover: hover) { .rt-avatars:hover > * { margin-inline-start: -2px; } .rt-avatars > *:hover { translate: 0 -7px; scale: 1.12; z-index: 1; } }
+.rt-avatars__more { --j: var(--rt-control); font-family: var(--rt-font); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* Orang: avatar + dua baris teks, dipakai di tabel, daftar, menu */
+.rt-person { display: flex; align-items: center; gap: 11px; min-inline-size: 0; text-align: start; }
+.rt-person > :last-child:not(.rt-avatar) { min-inline-size: 0; }
+.rt-person__name, .rt-person > span > b { display: block; font-weight: 750; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rt-person__meta, .rt-person > span > small { display: block; font-size: var(--rt-text-xs); line-height: 1.4; color: var(--rt-on-3, var(--rt-ink-3)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .rt-avatar--ring::before { animation: none; } }

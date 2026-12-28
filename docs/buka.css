@@ -1,0 +1,76 @@
+/* Versi terbuka di panggung contoh (docs/buka.js) =================================================
+   Salinan diam di sebelah pemicunya. Lima cara duduk:
+   dialog  panel jeli yang mencembung ke arah pemicu        toast  sama, isinya setumpuk toast
+   pop     tepat di bawah pemicunya, seperti aslinya        laci   panggungnya sendiri jadi layar
+   sekitar mengelilingi pemicu, letaknya diukur JS          bebas  letaknya ditulis di contoh        */
+.d-stage[data-buka] > .d-stage__frame { padding: 0; }
+.d-buka { position: relative; display: grid; inline-size: 100%; }
+.d-buka__pemicu { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; min-inline-size: 0; padding: 38px 26px; }
+.d-buka__isi { min-inline-size: 0; rotate: var(--r, 0deg); transition: scale var(--rt-t-4) var(--rt-spring), translate var(--rt-t-4) var(--rt-spring), rotate var(--rt-t-4) var(--rt-spring), opacity var(--rt-t-2) var(--rt-ease); }
+.d-buka__isi > * { zoom: var(--z, 1); }
+.d-buka__isi:is([data-pergi], :not([data-on])) { transition-duration: var(--rt-t-2), var(--rt-t-2), var(--rt-t-2), var(--rt-t-1); transition-timing-function: var(--rt-ease); }
+.d-buka__isi :is(.rt-dialog, .rt-command, .rt-drawer, .rt-toast, .rt-tip) { opacity: 1; scale: 1; translate: none; transition: none; }
+.d-buka__isi :is(.rt-dialog, .rt-command) { inline-size: 100%; max-inline-size: var(--rt-dialog-w, 480px); block-size: auto; max-block-size: var(--rt-dialog-h, none); margin: 0 auto; } .d-buka__isi .rt-command { max-inline-size: 650px; }
+
+/* Panel jeli: mencembung waktu pemicunya disentuh */
+.d-buka:is([data-as="dialog"], [data-as="toast"]) > .d-buka__layar {
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; overflow: clip; cursor: pointer; padding: 46px 20px 42px;
+  background: radial-gradient(78% 60% at 64% 112%, light-dark(oklch(1 0 0 / .6), oklch(from var(--rt-accent) l c h / .55)), transparent 74%), var(--rt-wall);
+  border-radius: 50% 50% 0 0 / 30px 30px 0 0; transition: border-radius calc(var(--rt-t-4) * 1.2) var(--rt-spring);
+}
+.d-buka:is([data-as="dialog"], [data-as="toast"]) .d-buka__isi { grid-area: 1 / 1; }
+.d-buka:is([data-as="dialog"], [data-as="toast"]) .d-buka__isi:not([data-on]) { opacity: 0; scale: .66; translate: 0 70px; rotate: 9deg; }
+.d-buka:is([data-as="dialog"], [data-as="toast"]) .d-buka__isi[data-pergi] { opacity: 0; scale: .5; translate: -34% 0; rotate: -12deg; }
+.d-buka:is([data-as="dialog"], [data-as="toast"]):is(:has(> .d-buka__pemicu :is(button, a, label):hover), :has(> .d-buka__pemicu :focus-visible), :has(> .d-buka__layar:hover)) .d-buka__isi[data-on]:not([data-pergi]) { rotate: 0deg; scale: 1.035; }
+@container (min-width: 660px) {
+  .d-buka:is([data-as="dialog"], [data-as="toast"]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); min-block-size: 380px; }
+  .d-buka:is([data-as="dialog"], [data-as="toast"]) > .d-buka__layar { border-radius: 74px 0 0 74px / 50% 0 0 50%; padding: 40px 40px 46px 66px; }
+  .d-buka:is([data-as="dialog"], [data-as="toast"]):is(:has(> .d-buka__pemicu :is(button, a, label):hover), :has(> .d-buka__pemicu :focus-visible), :has(> .d-buka__layar:hover)) > .d-buka__layar { border-radius: 168px 0 0 168px / 50% 0 0 50%; }
+  .d-buka:has(> .d-buka__layar > [data-pergi]) > .d-buka__layar { border-radius: 24px 0 0 24px / 50% 0 0 50%; }
+}
+
+/* Toast: berjatuhan, sedikit miring */
+.d-toasts { display: grid; gap: 11px; max-inline-size: 392px; margin-inline: auto; } .d-buka__isi .rt-toast { position: relative; inset: auto; transform: none; z-index: 0; }
+.d-toasts > :nth-child(3n + 1) { rotate: -2.2deg; translate: -7px 0; } .d-toasts > :nth-child(3n + 2) { rotate: 1.6deg; translate: 13px 0; } .d-toasts > :nth-child(3n) { rotate: -1deg; translate: -13px 0; }
+.d-toasts > .rt-toast { transition: rotate var(--rt-t-4) var(--rt-spring), translate var(--rt-t-4) var(--rt-spring); } .d-buka:hover .d-toasts > .rt-toast { rotate: 0deg; translate: 0 0; }
+
+/* Pop: menempel di bawah pemicunya, minggir begitu aslinya terbuka */
+.d-buka[data-as="pop"] { grid-template-columns: minmax(0, max-content); justify-content: center; justify-items: start; row-gap: 6px; padding: 38px 12px 48px; }
+.d-buka[data-as="pop"] > .d-buka__pemicu { padding: 0; } .d-buka[data-as="pop"] > .d-buka__layar { max-inline-size: 100%; cursor: pointer; }
+.d-buka[data-as="pop"] .d-buka__isi { transform-origin: 46px 0; } .d-buka[data-as="pop"] .d-buka__isi:not([data-on]) { display: none; }
+.d-buka:is([data-as="pop"], [data-as="sekitar"], [data-as="bebas"]) .d-buka__isi[data-pergi] { opacity: 0; scale: .5 .3; transition-duration: 0ms, 0ms, 0ms, 0ms; }
+.d-buka .rt-menu:has(> .rt-menu) { display: block; overflow: visible; }
+.d-buka .rt-menu > .rt-menu { position: absolute; inset-inline-start: calc(100% + 3px); margin-block-start: -47px; z-index: 2; }
+@container (max-width: 559.98px) { .d-buka .rt-menu > .rt-menu { display: none; } .d-buka[data-as="bebas"]:has(.d-kursor) > .d-buka__pemicu { padding-block-end: 196px; } }
+
+.d-buka__isi > :is(.rt-select__pop, .rt-datepop) { inline-size: 100%; max-inline-size: none; } .d-buka__isi .rt-select__list { max-block-size: 248px; overflow: hidden; }
+@container (max-width: 820px) { .d-buka__isi .rt-datepop__presets { display: none; } }
+@container (max-width: 660px) { .d-buka__isi .rt-datepop__months > :nth-child(n + 2) { display: none; } }
+
+/* Laci: panggungnya jadi layar, lacinya keluar dari tepinya */
+.d-buka[data-as="laci"] { min-block-size: 440px; overflow: clip; } .d-buka[data-as="laci"] > .d-buka__layar { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+.d-buka[data-as="laci"] .d-buka__isi { position: absolute; inset: 0; } .d-buka__isi > .rt-drawer { position: absolute; border-radius: var(--rt-r-2xl); inline-size: min(var(--rt-drawer-w, 350px), 100% - 24px); }
+.d-buka__isi[data-side="end"]:is([data-pergi], :not([data-on])) { translate: 60% 0; opacity: 0; } .d-buka__isi[data-side="start"]:is([data-pergi], :not([data-on])) { translate: -60% 0; opacity: 0; } .d-buka__isi[data-side="bottom"]:is([data-pergi], :not([data-on])) { translate: 0 80%; opacity: 0; }
+.d-buka:has(> .d-buka__pemicu :is(button:hover, :focus-visible)) .d-buka__isi[data-side="end"][data-on]:not([data-pergi]) { translate: -10px 0; } .d-buka:has(> .d-buka__pemicu :is(button:hover, :focus-visible)) .d-buka__isi[data-side="start"][data-on]:not([data-pergi]) { translate: 10px 0; } .d-buka:has(> .d-buka__pemicu :is(button:hover, :focus-visible)) .d-buka__isi[data-side="bottom"][data-on]:not([data-pergi]) { translate: 0 -10px; }
+@container (min-width: 660px) { .d-buka[data-as="laci"]:has(> .d-buka__layar > [data-side="end"]) > .d-buka__pemicu { padding-inline-end: 390px; } }
+@container (max-width: 659.98px) { .d-buka[data-as="laci"] { min-block-size: 560px; } .d-buka[data-as="laci"] > .d-buka__pemicu { align-content: start; } .d-buka__isi:not([data-side="bottom"]) > .rt-drawer { inset-block-start: 118px; } }
+.d-buka[data-as="laci"]:has(> .d-buka__layar > [data-side="bottom"]) > .d-buka__pemicu { align-content: start; }
+
+/* Sekitar dan bebas */
+.d-buka[data-as="sekitar"] > .d-buka__pemicu { padding-block: 92px; } .d-buka[data-as="bebas"] > .d-buka__pemicu { justify-items: stretch; }
+.d-buka:is([data-as="sekitar"], [data-as="bebas"]) > .d-buka__layar { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.d-buka:is([data-as="sekitar"], [data-as="bebas"]) .d-buka__isi { position: absolute; inline-size: max-content; max-inline-size: calc(100% - 12px); } .d-buka__isi[data-sempit] { visibility: hidden; }
+.d-buka__isi > .rt-tip { position: relative; display: flex; rotate: 0deg; }
+.d-buka__isi[data-side^="top"] { transform-origin: 50% 100%; } .d-buka__isi[data-side^="bottom"] { transform-origin: 50% 0; } .d-buka__isi[data-side^="start"] { transform-origin: 100% 50%; } .d-buka__isi[data-side^="end"] { transform-origin: 0 50%; }
+.d-buka__isi[data-side="top"] > .rt-tip { --rt-arrow-x: calc(50% - 6.5px); --rt-arrow-y: calc(100% - 9px); } .d-buka__isi[data-side="bottom"] > .rt-tip { --rt-arrow-x: calc(50% - 6.5px); --rt-arrow-y: -4px; }
+.d-buka__isi[data-side="start"] > .rt-tip { --rt-arrow-x: calc(100% - 9px); --rt-arrow-y: calc(50% - 6.5px); } .d-buka__isi[data-side="end"] > .rt-tip { --rt-arrow-x: -4px; --rt-arrow-y: calc(50% - 6.5px); }
+/* Tooltip contoh menyingkir selama barisnya disentuh, giliran yang asli */
+.d-buka[data-as="sekitar"]:has(> .d-buka__pemicu [data-rt-tip]:is(:hover, :focus-visible)) .d-buka__isi:has(> .rt-tip) { opacity: 0; scale: .3; transition-duration: var(--rt-t-1); }
+.d-kursor { display: block; inline-size: 34px; block-size: 34px; filter: drop-shadow(0 5px 5px var(--rt-cast-3)); }
+/* Layar mini: letak toast */
+.d-layarmini { position: relative; container-type: size; aspect-ratio: 16 / 9.4; max-inline-size: 400px; margin-inline: auto; padding: 34px 24px; border-radius: var(--rt-r-xl); corner-shape: squircle; background: var(--rt-bg); box-shadow: var(--rt-raise-4); display: grid; align-content: start; gap: 13px; }
+.d-layarmini::before { content: ""; position: absolute; inset: 13px auto auto 18px; inline-size: 38px; block-size: 8px; background: radial-gradient(circle 4px at 4px 50%, var(--rt-stroberi) 97%, transparent), radial-gradient(circle 4px at 50% 50%, var(--rt-lemon) 97%, transparent), radial-gradient(circle 4px at calc(100% - 4px) 50%, var(--rt-apel) 97%, transparent); }
+.d-layarmini > i { block-size: 13px; border-radius: 99px; background: var(--rt-wash-2); } .d-layarmini > i:nth-child(1) { inline-size: 46%; block-size: 22px; margin-block-start: 6px; } .d-layarmini > i:nth-child(2) { inline-size: 88%; } .d-layarmini > i:nth-child(3) { inline-size: 64%; }
+.d-buka__isi .d-layarmini > .rt-toast { position: absolute; inset: auto 14px 16px auto; inline-size: 236px; padding-block: 9px 12px; rotate: 0deg; transition: translate calc(var(--rt-t-4) * 1.1) var(--rt-spring-soft); }
+.d-buka__isi .d-layarmini[data-pos="bottom-center"] > .rt-toast { translate: calc(-50cqi - 10px + 50%) 0; }
+.d-buka__isi .d-layarmini[data-pos="top-center"] > .rt-toast { translate: calc(-50cqi - 10px + 50%) calc(-100cqb - 36px + 100%); }

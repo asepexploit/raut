@@ -1,0 +1,27 @@
+/* ==========================================================================
+   Carousel   .rt-carousel[data-rt="carousel"] > .rt-carousel__track > apa saja*
+   Gulirannya milik browser: jari, trackpad, dan papan ketik jalan walau tanpa JavaScript.
+   JavaScript menambah tarikan kursor, titik, tombol, dan kartu yang goyang ikut gerak.
+   --rt-slide-w  lebar satu kartu        --rt-slide-gap  jarak antar kartu
+   ========================================================================== */
+.rt-carousel { position: relative; display: grid; justify-items: center; gap: 4px; min-inline-size: 0; inline-size: 100%; container-type: inline-size; }
+.rt-carousel__track {
+  --_w: var(--rt-slide-w, min(76cqi, 320px));
+  position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: var(--_w); gap: var(--rt-slide-gap, 20px); inline-size: 100%; padding: 26px calc(50cqi - var(--_w) / 2) 38px;
+  overflow-x: auto; overflow-y: clip; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; outline: 0; border-radius: var(--rt-r-xl);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 5cqi 95cqi, transparent); mask: linear-gradient(90deg, transparent, #000 5cqi 95cqi, transparent);
+}
+.rt-carousel__track::-webkit-scrollbar { display: none; }
+.rt-carousel__track:focus-visible { outline: 3px solid var(--rt-focus); outline-offset: -4px; -webkit-mask: none; mask: none; }
+.rt-carousel--start > .rt-carousel__track { padding-inline: 6px; scroll-padding-inline: 6px; -webkit-mask: linear-gradient(90deg, #000 88cqi, transparent); mask: linear-gradient(90deg, #000 88cqi, transparent); }
+.rt-carousel__track > * { scroll-snap-align: center; min-inline-size: 0; transform-origin: 50% 118%; will-change: transform; transform: translateY(calc(var(--a, 0) * 5%)) rotate(calc(var(--d, 0) * 4.5deg)) scale(calc(1 - var(--a, 0) * .1)) skewX(var(--miring, 0deg)); }
+.rt-carousel--start > .rt-carousel__track > * { scroll-snap-align: start; transform: skewX(var(--miring, 0deg)); }
+.rt-carousel--flat > .rt-carousel__track > * { transform: none; will-change: auto; }
+.rt-carousel__track[data-drag] { cursor: grabbing; user-select: none; -webkit-user-select: none; } .rt-carousel__track img { -webkit-user-drag: none; }
+@media (hover: hover) and (pointer: fine) { .rt-carousel__track:not([data-drag]) { cursor: grab; } }
+
+.rt-carousel__bar { display: flex; align-items: center; justify-content: center; gap: 12px; max-inline-size: 100%; }
+.rt-carousel__count { min-inline-size: 62px; text-align: center; font-size: var(--rt-text-md); font-weight: 750; font-variant-numeric: tabular-nums; color: var(--rt-on-2, var(--rt-ink-2)); }
+.rt-carousel[data-diam] > .rt-carousel__bar { display: none; }
+
+@media (prefers-reduced-motion: reduce) { .rt-carousel__track > * { transform: none; } }

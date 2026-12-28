@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Tabs   data-rt="tabs"
+   .rt-tabs [--pill | --folder | --vertical]
+   Indikatornya ulat jeli: memanjang saat merayap ke tab lain, lalu membal.
+   ========================================================================== */
+.rt-tabs { display: grid; gap: 18px; min-inline-size: 0; }
+.rt-tabs__list {
+  position: relative; isolation: isolate; display: flex; gap: 3px; min-inline-size: 0; padding-block-end: 9px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+  background: linear-gradient(var(--rt-lip) 0 0) 0 100% / 100% 8px no-repeat; border-radius: 0 0 9px 9px;
+}
+.rt-tabs__list::-webkit-scrollbar { display: none; }
+/* Tepi memudar selama masih ada tab di luar layar */
+@property --rt-fade-a { syntax: "<length>"; inherits: false; initial-value: 0px; } @property --rt-fade-b { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@supports (animation-timeline: scroll(self inline)) {
+  .rt-tabs__list { -webkit-mask: linear-gradient(var(--rt-fade-dir, 90deg), #0000, #000 var(--rt-fade-a), #000 calc(100% - var(--rt-fade-b)), #0000); mask: linear-gradient(var(--rt-fade-dir, 90deg), #0000, #000 var(--rt-fade-a), #000 calc(100% - var(--rt-fade-b)), #0000); animation: rt-fade-edge linear both; animation-timeline: scroll(self inline); }
+  [dir="rtl"] .rt-tabs__list { --rt-fade-dir: 270deg; }
+  @keyframes rt-fade-edge { 0% { --rt-fade-a: 0px; --rt-fade-b: 34px; } 8%, 92% { --rt-fade-a: 34px; --rt-fade-b: 34px; } 100% { --rt-fade-a: 34px; --rt-fade-b: 0px; } }
+}
+.rt-tabs__tab {
+  position: relative; z-index: 1; flex: none; display: inline-flex; align-items: center; gap: 8px; min-block-size: 42px; padding: 0 16px; border: 0; background: none; cursor: pointer;
+  color: var(--rt-on-2, var(--rt-ink-2)); font: inherit; font-size: var(--rt-text-md); font-weight: 750; white-space: nowrap; text-decoration: none; border-radius: var(--rt-r-md);
+  transition: color var(--rt-t-2) var(--rt-ease), scale var(--rt-t-4) var(--rt-spring);
+}
+.rt-tabs__tab:hover, .rt-tabs__tab[aria-selected="true"] { color: var(--rt-on, var(--rt-ink)); } .rt-tabs__tab:active { scale: 1.05 .86; transition-duration: 60ms; }
+.rt-tabs__tab:disabled { color: var(--rt-ink-off); cursor: not-allowed; }
+.rt-tabs__tab:focus-visible { outline-color: currentcolor; outline-offset: -3px; }
+.rt-tabs__tab > .rt-icon { inline-size: 1.25em; block-size: 1.25em; }
+.rt-tabs__tab[aria-selected="true"] > .rt-icon { color: var(--rt-on, var(--rt-accent-ink)); animation: rt-goyang var(--rt-t-4) var(--rt-ease); }
+.rt-tabs__list::after {
+  content: ""; position: absolute; inset-block-end: 0; left: 0; block-size: 8px; inline-size: var(--rt-ind-w, 0); translate: var(--rt-ind-x, 0) 0; border-radius: 99px;
+  background: var(--j-body); box-shadow: inset 0 1.5px 1px -.5px oklch(1 0 0 / calc(.7 * var(--rt-gloss))), inset 0 0 0 1px oklch(from var(--j-edge) l c h / .3); opacity: var(--rt-ind-on, 0);
+}
+.rt-tabs__list::before {
+  content: ""; position: absolute; z-index: 0; inset-block-start: 3px; left: 0; block-size: 36px; inline-size: var(--rt-hov-w, 0); translate: var(--rt-hov-x, 0) 0; border-radius: var(--rt-r-md);
+  background: var(--rt-on-soft, var(--rt-wash-2)); opacity: var(--rt-hov-on, 0); transition: translate var(--rt-t-4) var(--rt-spring-soft), inline-size var(--rt-t-4) var(--rt-spring-soft), opacity var(--rt-t-2);
+}
+.rt-tabs__list[data-ready]::after { transition: translate var(--rt-t-4) var(--rt-spring-soft), inline-size var(--rt-t-4) var(--rt-spring-soft); }
+.rt-tabs__panel { min-inline-size: 0; outline-offset: 4px; scroll-margin-block-start: var(--rt-tabs-offset, 132px); }
+.rt-tabs__panel[hidden] { display: none; }
+.rt-tabs__panel:not([hidden]) { animation: rt-tab-in var(--rt-t-4) var(--rt-spring-soft); }
+
+/* Pil: jeli berwarna meluncur di dalam mangkuk */
+.rt-tabs--pill > .rt-tabs__list { justify-self: start; max-inline-size: 100%; padding: 5px; border-radius: 99px; background: var(--rt-well); box-shadow: var(--rt-sink-2); }
+.rt-tabs--pill > .rt-tabs__list > .rt-tabs__tab { min-block-size: 38px; padding-inline: 19px; font-size: var(--rt-text-md); border-radius: 99px; }
+.rt-tabs--pill > .rt-tabs__list > .rt-tabs__tab[aria-selected="true"], .rt-tabs--pill > .rt-tabs__list > .rt-tabs__tab[aria-selected="true"] > .rt-icon { color: var(--j-on); }
+.rt-tabs--pill > .rt-tabs__list::before { inset-block: 5px; block-size: auto; border-radius: 99px; background: var(--rt-wash); }
+.rt-tabs--pill > .rt-tabs__list::after { --j-gx: 13px; --j-gy: 4.5px; --j-gw: 20px; inset-block: 5px; block-size: auto; border-radius: 99px; background: var(--rt-glint) 13px 4.5px / calc(20px * var(--rt-gloss)) auto no-repeat, var(--j-body); box-shadow: var(--j-thin); }
+
+/* Map: tab aktif menyatu dengan panelnya */
+.rt-tabs--folder { gap: 0; }
+.rt-tabs--folder > .rt-tabs__list { background: none; border-radius: 0; padding: 6px calc(var(--rt-r-xl) * .9 + 18px) 0; gap: 0; z-index: 1; } /* kuping tab jatuh setelah sudut panelnya selesai membulat */
+.rt-tabs--folder > .rt-tabs__list::before, .rt-tabs--folder > .rt-tabs__list::after { display: none; }
+.rt-tabs--folder > .rt-tabs__list > .rt-tabs__tab { min-block-size: 46px; padding-inline: 22px; border-radius: 20px 20px 0 0; corner-shape: round; }
+.rt-tabs--folder > .rt-tabs__list > .rt-tabs__tab[aria-selected="true"] { background: var(--rt-surface); color: var(--rt-ink); box-shadow: inset 0 2px 0 var(--rt-hi); animation: rt-map var(--rt-t-4) var(--rt-spring); transform-origin: 50% 100%; }
+@keyframes rt-map { from { scale: .96 .6; } }
+.rt-tabs--folder > .rt-tabs__list > .rt-tabs__tab[aria-selected="true"]::before, .rt-tabs--folder > .rt-tabs__list > .rt-tabs__tab[aria-selected="true"]::after {
+  content: ""; position: absolute; inset-block-end: 0; inline-size: 18px; block-size: 18px; background: radial-gradient(circle at 0 0, transparent 17.4px, var(--rt-surface) 18px);
+}
+.rt-tabs--folder > .rt-tabs__list > .rt-tabs__tab[aria-selected="true"]::before { left: -18px; }
+.rt-tabs--folder > .rt-tabs__list > .rt-tabs__tab[aria-selected="true"]::after { right: -18px; scale: -1 1; }
+.rt-tabs--folder > .rt-tabs__panel { background: var(--rt-surface); border-radius: var(--rt-r-xl); corner-shape: squircle; box-shadow: var(--rt-raise-2); padding: 26px 24px 30px; }
+
+/* Tegak. Di wadah sempit JS memasang data-narrow, lalu daftarnya kembali mendatar */
+.rt-tabs--vertical:not([data-narrow]) { grid-template-columns: minmax(170px, max-content) minmax(0, 1fr); gap: 28px; align-items: start; }
+.rt-tabs--vertical:not([data-narrow]) > .rt-tabs__list { flex-direction: column; overflow: visible; background: linear-gradient(var(--rt-lip) 0 0) 0 0 / 8px 100% no-repeat; border-radius: 0; border-start-start-radius: 9px; border-end-start-radius: 9px; padding-block: 0; padding-inline: 18px 0; }
+[dir="rtl"] .rt-tabs--vertical:not([data-narrow]) > .rt-tabs__list { background-position: 100% 0; }
+.rt-tabs--vertical:not([data-narrow]) > .rt-tabs__list > .rt-tabs__tab { min-block-size: 42px; justify-content: flex-start; }
+.rt-tabs--vertical:not([data-narrow]) > .rt-tabs__list::before { inline-size: calc(100% - 18px); inset-inline: 18px auto; inset-block-start: 0; block-size: var(--rt-hov-h, 0); translate: 0 var(--rt-hov-y, 0); transition-property: translate, block-size, opacity; }
+.rt-tabs--vertical:not([data-narrow]) > .rt-tabs__list::after { inline-size: 8px; inset-block: 0 auto; inset-inline: 0 auto; block-size: var(--rt-ind-h, 0); translate: 0 var(--rt-ind-y, 0); border-radius: 99px; }
+.rt-tabs--vertical:not([data-narrow]) > .rt-tabs__list[data-ready]::after { transition-property: translate, block-size; }
+.rt-tabs--vertical:not([data-narrow]) > .rt-tabs__panel { grid-column: 2; grid-row: 1; }

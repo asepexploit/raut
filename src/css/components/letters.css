@@ -1,0 +1,12 @@
+/* ==========================================================================
+   Huruf jeli   <h2 class="rt-letters" data-rt="letters">Kenyal</h2>
+   ========================================================================== */
+.rt-letters { position: relative; } .rt-letters__word { display: inline-block; white-space: nowrap; }
+.rt-letters__l { display: inline-block; cursor: default; user-select: none; -webkit-user-select: none; } .rt-letters[data-live] .rt-letters__l { will-change: transform; }
+.rt-letters__in .rt-letters__l { animation: rt-huruf calc(820ms * var(--rt-speed)) calc(var(--n) * 42ms) var(--rt-ease) backwards; }
+@keyframes rt-huruf { from { translate: 0 -.85em; scale: .7 1.5; opacity: 0; } 30% { opacity: 1; } 46% { translate: 0 .05em; scale: 1.28 .66; } 64% { translate: 0 -.06em; scale: .92 1.12; } 82% { translate: 0 0; scale: 1.05 .95; } }
+.rt-letters__out { position: absolute; pointer-events: none; white-space: nowrap; } .rt-letters__out .rt-letters__l { animation: rt-huruf-pergi calc(400ms * var(--rt-speed)) calc(var(--n) * 14ms) cubic-bezier(.5, 0, .9, .4) both; }
+@keyframes rt-huruf-pergi { 26% { translate: 0 .06em; scale: 1.18 .78; opacity: 1; } to { translate: 0 -.8em; scale: .5 1.3; opacity: 0; } }
+/* Huruf berwarna-warni bergantian */
+.rt-letters--rasa .rt-letters__l { color: var(--rt-karet); } .rt-letters--rasa .rt-letters__l:nth-child(4n + 2) { color: var(--rt-lemon); } .rt-letters--rasa .rt-letters__l:nth-child(4n + 3) { color: var(--rt-soda); } .rt-letters--rasa .rt-letters__l:nth-child(4n + 4) { color: var(--rt-apel); }
+@media (prefers-reduced-motion: reduce) { .rt-letters__l { animation: none !important; } }

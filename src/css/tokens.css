@@ -1,0 +1,219 @@
+/* ==========================================================================
+   Raut · tokens
+   --------------------------------------------------------------------------
+   1. KENOP   : angka mentah. Cukup ini yang diubah untuk ganti suasana.
+   2. TURUNAN : dihitung dari kenop, dipakai semua komponen.
+
+   Bahan dasarnya tiga:
+     jeli     yang bisa ditekan  : berwarna, mengilap, membal
+     mochi    yang dibaca        : putih empuk dengan bibir bawah
+     mangkuk  yang diisi         : cekung, sewarna susu
+   ========================================================================== */
+
+/* Terdaftar sebagai warna, jadi jeli bisa berganti rasa dengan transisi halus */
+@property --j { syntax: "<color>"; inherits: true; initial-value: oklch(.51 .27 268); }
+@property --rt-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+/* 1. Kenop ----------------------------------------------------------------- */
+:root {
+  color-scheme: light dark;
+
+  /* Rasa: jeli utama (terang, pekat, hue) dan warna susu di sekelilingnya */
+  --rt-accent-l: .51;
+  --rt-accent-c: .27;
+  --rt-accent-h: 268;
+  --rt-tint-h: 352;
+  --rt-tint: 1;            /* 0 = netral, 1 = susu, 1.5 = kental */
+
+  --rt-radius: 16px;
+  --rt-density: 1;
+  --rt-gloss: 1;           /* 0 = doff, 1 = mengilap */
+  --rt-speed: 1;           /* pengali durasi */
+
+  /* Pegas. Ganti lewat data-kenyal di <html> atau Raut.theme.set({ kenyal: 0..1 }) */
+  --rt-spring: linear(0,.063,.22,.426,.643,.841,1.003,1.119,1.188,1.216,1.21,1.18,1.138,1.09,1.046,1.008,.98,.962,.954,.954,.959,.967,.978,.987,.996,1.003,1.007,1.01,1.01,1.009,1.008,1.006,1.003,1.001,1);
+  --rt-spring-soft: linear(0,.045,.154,.295,.446,.59,.718,.825,.909,.971,1.014,1.041,1.055,1.059,1.057,1.051,1.043,1.034,1.025,1.018,1.011,1.006,1.002,.999,.998,.997,1);
+
+  --rt-font: "Gabarito", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --rt-font-display: "Bagel Fat One", "Gabarito", ui-rounded, system-ui, sans-serif;
+  --rt-font-mono: "Geist Mono", ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+
+  /* Sepuluh jeli siap pakai: style="--j: var(--rt-jeruk)" */
+  --rt-stroberi: oklch(.565 .235 17);
+  --rt-jeruk: oklch(.735 .185 52);
+  --rt-lemon: oklch(.875 .18 94);
+  --rt-apel: oklch(.81 .225 136);
+  --rt-soda: oklch(.775 .14 222);
+  --rt-blueberry: oklch(.51 .27 268);
+  --rt-anggur: oklch(.55 .26 300);
+  --rt-karet: oklch(.77 .17 350);
+  --rt-kola: light-dark(oklch(.31 .1 8), oklch(.43 .11 8)); /* di mode gelap dibuat lebih muda, biar nggak tenggelam */
+  --rt-squircle: 1;
+}
+/* Sudut squircle tampak lebih tajam dari lingkaran, jadi radiusnya diperbesar */
+@supports (corner-shape: squircle) { :root { --rt-squircle: 1.42; } }
+
+:root[data-kenyal="kaku"]   { --rt-spring: linear(0,.083,.246,.417,.566,.686,.777,.844,.893,.927,.95,.967,.978,.985,.99,.993,1); --rt-spring-soft: linear(0,.083,.246,.417,.566,.686,.777,.844,.893,.927,.95,.967,.978,.985,.99,.993,1); }
+:root[data-kenyal="banget"] { --rt-spring: linear(0,.115,.4,.753,1.081,1.318,1.431,1.424,1.325,1.176,1.022,.898,.824,.806,.834,.893,.962,1.024,1.067,1.085,1.081,1.059,1.03,1,.977,.964,.962,.969,.981,.995,1.006,1.014,1.017,1.015,1.011,1.005,.999,.995,.993,.993,.994,.997,.999,1.002,1); --rt-spring-soft: linear(0,.059,.206,.395,.594,.776,.926,1.038,1.111,1.148,1.158,1.146,1.122,1.092,1.061,1.033,1.009,.992,.982,.976,.975,.977,.981,.986,.991,.995,.999,1.001,1.003,1.004,1); }
+
+:root[data-theme="light"], [data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"],  [data-theme="dark"]  { color-scheme: dark; }
+
+/* Rasa siap pakai: <html data-rasa="soda">, atau di satu komponen saja -------- */
+[data-rasa="karet"]     { --rt-accent-l: .77;  --rt-accent-c: .17;  --rt-accent-h: 350; --rt-tint-h: 352; }
+:root[data-rasa="karet"] { --rt-accent-l: .51; --rt-accent-c: .27; --rt-accent-h: 268; } /* tema bawaan: susu merah muda, aksen blueberry */
+[data-rasa="stroberi"]  { --rt-accent-l: .565; --rt-accent-c: .235; --rt-accent-h: 17;  --rt-tint-h: 12; }
+[data-rasa="jeruk"]     { --rt-accent-l: .735; --rt-accent-c: .185; --rt-accent-h: 52;  --rt-tint-h: 58; }
+[data-rasa="lemon"]     { --rt-accent-l: .875; --rt-accent-c: .18;  --rt-accent-h: 94;  --rt-tint-h: 92; }
+[data-rasa="apel"]      { --rt-accent-l: .81;  --rt-accent-c: .225; --rt-accent-h: 136; --rt-tint-h: 140; }
+[data-rasa="soda"]      { --rt-accent-l: .775; --rt-accent-c: .14;  --rt-accent-h: 222; --rt-tint-h: 222; }
+[data-rasa="blueberry"] { --rt-accent-l: .51;  --rt-accent-c: .27;  --rt-accent-h: 268; --rt-tint-h: 268; }
+[data-rasa="anggur"]    { --rt-accent-l: .55;  --rt-accent-c: .26;  --rt-accent-h: 300; --rt-tint-h: 300; }
+[data-rasa="kola"]      { --rt-accent-l: .31;  --rt-accent-c: .1;   --rt-accent-h: 8;   --rt-tint-h: 20; --rt-tint: .3; }
+
+/* Nada: arti yang tetap, apa pun rasanya --------------------------------------- */
+.rt-tone-success { --rt-accent-l: .81;  --rt-accent-c: .225; --rt-accent-h: 136; }
+.rt-tone-danger  { --rt-accent-l: .565; --rt-accent-c: .235; --rt-accent-h: 17; }
+.rt-tone-warning { --rt-accent-l: .875; --rt-accent-c: .18;  --rt-accent-h: 94; }
+.rt-tone-info    { --rt-accent-l: .775; --rt-accent-c: .14;  --rt-accent-h: 222; }
+.rt-tone-neutral { --rt-accent-l: .31;  --rt-accent-c: .1;   --rt-accent-h: 8; }
+
+/* Gelas: campuran warna dari gerobak es, plus tinta yang terbaca di atasnya ---- */
+.rt-grad-doger   { --rt-grad-j: var(--rt-karet); --rt-grad: var(--rt-grad-doger);   --rt-on-grad: oklch(.27 .11 5); }
+.rt-grad-gembira { --rt-grad-j: var(--rt-stroberi); --rt-grad: var(--rt-grad-gembira); --rt-on-grad: #fff; }
+.rt-grad-cendol  { --rt-grad-j: var(--rt-apel); --rt-grad: var(--rt-grad-cendol);  --rt-on-grad: oklch(.24 .07 145); }
+.rt-grad-blau    { --rt-grad-j: var(--rt-blueberry); --rt-grad: var(--rt-grad-blau);    --rt-on-grad: #fff; }
+.rt-grad-taro    { --rt-grad-j: var(--rt-anggur); --rt-grad: var(--rt-grad-taro);    --rt-on-grad: #fff; }
+.rt-grad-cincau  { --rt-grad-j: var(--rt-kola); --rt-grad: var(--rt-grad-cincau);  --rt-on-grad: #fff; }
+
+/* 2a. Turunan rasa: dihitung ulang di setiap lingkup rasa atau nada ------------- */
+:root, .rt-theme, [data-rasa],
+.rt-tone-accent, .rt-tone-success, .rt-tone-danger, .rt-tone-warning, .rt-tone-info, .rt-tone-neutral {
+  --rt-accent: light-dark(oklch(var(--rt-accent-l) var(--rt-accent-c) var(--rt-accent-h)), oklch(max(var(--rt-accent-l), .43) var(--rt-accent-c) var(--rt-accent-h)));
+  /* Rasa yang sama buat garis dan batang tipis: digelapkan atau diterangkan sampai kelihatan di atas kartu */
+  --_kn: pow(max(0, cos(calc((var(--rt-accent-h) - 96) * 1deg))), 5);
+  --rt-accent-mark: light-dark(oklch(from var(--rt-accent) min(l, calc(.69 + .07 * var(--_kn))) c calc(h - 10 * var(--_kn))), oklch(from var(--rt-accent) max(l, .6) c h));
+  /* Teks di atas jeli: putih untuk jeli gelap, tinta sewarna untuk jeli terang */
+  --rt-on-accent: oklch(from var(--rt-accent) calc(.22 + .78 * clamp(0, (.62 - l) * 999, 1)) calc(.08 * clamp(0, (l - .62) * 999, 1)) h);
+  --rt-accent-lit:  oklch(from var(--rt-accent) calc(l + .13) calc(c * 1.05) calc(h + 12));
+  --rt-accent-deep: oklch(from var(--rt-accent) calc(l - .17) c calc(h - 6));
+  --rt-accent-ink:  light-dark(oklch(.46 min(var(--rt-accent-c), .2) calc(var(--rt-accent-h) - 30 * pow(max(0, cos(calc((var(--rt-accent-h) - 96) * 1deg))), 5))), oklch(.85 min(var(--rt-accent-c), .13) var(--rt-accent-h)));
+  /* Di mode gelap, rasa yang terang diencerkan lebih banyak supaya tulisan di atasnya tetap kebaca */
+  --rt-accent-soft: light-dark(color-mix(in oklab, var(--rt-accent) 16%, transparent), oklch(from var(--rt-accent) l c h / calc(.44 - .22 * l)));
+  --rt-accent-soft-2: light-dark(color-mix(in oklab, var(--rt-accent) 28%, transparent), oklch(from var(--rt-accent) l c h / calc(.6 - .24 * l)));
+  --rt-accent-line: light-dark(color-mix(in oklab, var(--rt-accent-ink) 34%, transparent), color-mix(in oklab, var(--rt-accent-ink) 42%, transparent));
+  --rt-focus: light-dark(oklch(.52 min(var(--rt-accent-c), .24) var(--rt-accent-h)), oklch(.8 min(var(--rt-accent-c), .15) var(--rt-accent-h)));
+}
+
+/* 2b. Turunan umum: susu di sekeliling jeli --------------------------------------- */
+:root, .rt-theme {
+  /* Kuning mudah kusam. --rt-kuning = 1 di sekitar lemon dan 0 di rona lain: dindingnya dibuat lebih terang, bayangannya digeser ke oranye */
+  --rt-kuning: pow(max(0, cos(calc((var(--rt-tint-h) - 96) * 1deg))), 5); --rt-teduh-h: calc(var(--rt-tint-h) - 30 * var(--rt-kuning));
+  --rt-bg:        light-dark(oklch(calc(.955 + .017 * var(--rt-kuning)) calc((.032 + .026 * var(--rt-kuning)) * var(--rt-tint)) var(--rt-tint-h)), oklch(.17 calc(.05 * var(--rt-tint)) var(--rt-tint-h)));
+  --rt-well:      light-dark(oklch(calc(.925 + .02 * var(--rt-kuning)) calc((.045 + .035 * var(--rt-kuning)) * var(--rt-tint)) var(--rt-tint-h)), oklch(.13 calc(.04 * var(--rt-tint)) var(--rt-tint-h)));
+  --rt-surface:   light-dark(oklch(.996 calc(.003 * var(--rt-tint)) var(--rt-tint-h)), oklch(.243 calc(.06 * var(--rt-tint)) var(--rt-tint-h)));
+  --rt-surface-2: light-dark(oklch(calc(.973 + .01 * var(--rt-kuning)) calc((.018 + .012 * var(--rt-kuning)) * var(--rt-tint)) var(--rt-tint-h)), oklch(.275 calc(.066 * var(--rt-tint)) var(--rt-tint-h)));
+  --rt-float:     light-dark(oklch(.996 calc(.003 * var(--rt-tint)) var(--rt-tint-h)), oklch(.285 calc(.068 * var(--rt-tint)) var(--rt-tint-h)));
+  /* Es batu: susu beku di atas gambar. Selubungnya cukup tebal supaya tinta gelap terbaca di atas warna apa pun, hitam sekalipun */
+  --rt-es: linear-gradient(oklch(1 0 0 / .6), oklch(1 0 0 / .54) 46%, oklch(1 0 0 / .76));
+  --rt-es-ink: oklch(.23 calc(.085 * var(--rt-tint)) var(--rt-tint-h));
+  --rt-control:   light-dark(oklch(.988 calc(.01 * var(--rt-tint)) var(--rt-tint-h)), oklch(.375 calc(.085 * var(--rt-tint)) var(--rt-tint-h)));
+  --rt-lip:       light-dark(oklch(calc(.885 + .035 * var(--rt-kuning)) calc((.06 + .05 * var(--rt-kuning)) * var(--rt-tint)) var(--rt-tint-h)), oklch(.335 calc(.08 * var(--rt-tint)) var(--rt-tint-h)));
+  --rt-wall:      light-dark(oklch(calc(.845 + .072 * var(--rt-kuning)) calc((.122 + .034 * var(--rt-kuning)) * var(--rt-tint)) var(--rt-tint-h)), oklch(.29 calc(.115 * var(--rt-tint)) var(--rt-tint-h)));
+  --rt-wall-ink:  light-dark(oklch(.29 calc(.13 * var(--rt-tint)) var(--rt-teduh-h)), oklch(.95 calc(.04 * var(--rt-tint)) var(--rt-teduh-h)));
+
+  --rt-ink:      light-dark(oklch(.24 calc(.085 * var(--rt-tint)) var(--rt-teduh-h)), oklch(.97 calc(.014 * var(--rt-tint)) var(--rt-teduh-h)));
+  --rt-ink-2:    light-dark(oklch(.44 calc(.085 * var(--rt-tint)) var(--rt-teduh-h)), oklch(.83 calc(.045 * var(--rt-tint)) var(--rt-teduh-h)));
+  --rt-ink-3:    light-dark(oklch(.505 calc(.08 * var(--rt-tint)) var(--rt-teduh-h)), oklch(.74 calc(.06 * var(--rt-tint)) var(--rt-teduh-h)));
+  --rt-ink-off:  light-dark(oklch(.7 calc(.07 * var(--rt-tint)) var(--rt-teduh-h)), oklch(.5 calc(.07 * var(--rt-tint)) var(--rt-teduh-h)));
+
+  --rt-line:     light-dark(oklch(.55 calc(.15 * var(--rt-tint)) var(--rt-teduh-h) / .16), oklch(1 0 0 / .1));
+  --rt-line-2:   light-dark(oklch(.55 calc(.16 * var(--rt-tint)) var(--rt-teduh-h) / .34), oklch(1 0 0 / .22));
+  --rt-wash:     light-dark(oklch(.6 calc(.18 * var(--rt-tint)) var(--rt-tint-h) / .08), oklch(1 0 0 / .065));
+  --rt-wash-2:   light-dark(oklch(.6 calc(.18 * var(--rt-tint)) var(--rt-tint-h) / .16), oklch(1 0 0 / .13));
+
+  /* Status. -ink untuk teks dan ikon, -soft untuk latar */
+  --rt-success: var(--rt-apel);      --rt-success-ink: light-dark(oklch(.455 .14 142), oklch(.86 .18 136)); --rt-success-soft: light-dark(oklch(.81 .225 136 / .26), oklch(.81 .225 136 / .2));
+  --rt-warning: var(--rt-lemon);     --rt-warning-ink: light-dark(oklch(.475 .11 78), oklch(.89 .15 94));   --rt-warning-soft: light-dark(oklch(.875 .18 94 / .36), oklch(.875 .18 94 / .19));
+  --rt-danger: var(--rt-stroberi);   --rt-danger-ink: light-dark(oklch(.5 .2 18), oklch(.8 .13 14));         --rt-danger-soft: light-dark(oklch(.565 .235 17 / .13), oklch(.565 .235 17 / .32));
+  --rt-info: var(--rt-soda);         --rt-info-ink: light-dark(oklch(.47 .11 232), oklch(.86 .1 222));       --rt-info-soft: light-dark(oklch(.775 .14 222 / .26), oklch(.775 .14 222 / .22));
+
+  /* Bayangan sewarna susu, bukan abu-abu */
+  --rt-cast-1: light-dark(oklch(.5 calc(.15 * var(--rt-tint)) var(--rt-teduh-h) / .2), oklch(.04 .02 var(--rt-teduh-h) / .5));
+  --rt-cast-2: light-dark(oklch(.5 calc(.17 * var(--rt-tint)) var(--rt-teduh-h) / .36), oklch(.04 .02 var(--rt-teduh-h) / .72));
+  --rt-cast-3: light-dark(oklch(.42 calc(.16 * var(--rt-tint)) var(--rt-teduh-h) / .42), oklch(.03 .02 var(--rt-teduh-h) / .85));
+  --rt-sunk:   light-dark(oklch(.6 calc(.17 * var(--rt-tint)) var(--rt-teduh-h) / .36), oklch(.03 .02 var(--rt-teduh-h) / .85));
+  --rt-hi:     light-dark(#fff, oklch(1 0 0 / .13));
+
+  /* Mochi: 1 kontrol, 2 kartu, 3 popover, 4 dialog */
+  --rt-raise-1: inset 0 0 0 1px var(--rt-lip), inset 0 1.5px 0 var(--rt-hi), inset 0 -3px 0 -.5px var(--rt-lip), 0 3px 5px -2px var(--rt-cast-1);
+  --rt-raise-2: inset 0 2px 0 var(--rt-hi), inset 0 -5px 0 -1px var(--rt-lip), 0 1px 3px var(--rt-cast-1), 0 24px 32px -26px var(--rt-cast-2);
+  --rt-raise-3: inset 0 2px 0 var(--rt-hi), inset 0 -5px 0 -1px var(--rt-lip), 0 2px 7px -1px var(--rt-cast-1), 0 24px 46px -18px var(--rt-cast-3);
+  --rt-raise-4: inset 0 2px 0 var(--rt-hi), inset 0 -6px 0 -1px var(--rt-lip), 0 4px 12px -2px var(--rt-cast-1), 0 50px 90px -30px var(--rt-cast-3);
+  /* Mangkuk: 1 isian, 2 baki */
+  --rt-sink-1: inset 0 3px 5px -1px var(--rt-sunk), inset 0 0 0 1.5px var(--rt-line-2), inset 0 -1.5px 0 var(--rt-hi);
+  --rt-sink-2: inset 0 3px 6px -1px var(--rt-sunk), inset 0 0 0 1px var(--rt-line), inset 0 -1.5px 0 var(--rt-hi);
+
+  /* Seri grafik: urutannya diuji untuk buta warna di mode terang dan gelap */
+  --rt-s1: light-dark(#2c42fd, #4863ff); --rt-s2: light-dark(#f45fb0, #ef62ad); --rt-s3: light-dark(#dda804, #be9705); --rt-s4: light-dark(#df0445, #e40e44);
+  --rt-s5: light-dark(#01a1cd, #00add5); --rt-s6: light-dark(#f27700, #f0720a); --rt-s7: light-dark(#7603c2, #9533dd); --rt-s8: light-dark(#3fa621, #4fb31c);
+
+  /* Gelas: cahaya mengumpul di dasar, seperti sirup */
+  --rt-grad-doger:   radial-gradient(110% 80% at 50% 112%, oklch(.94 .11 88), transparent 68%), radial-gradient(80% 70% at 100% 0, oklch(.83 .13 40), transparent 70%), linear-gradient(oklch(.8 .15 356), oklch(.83 .135 16));
+  --rt-grad-gembira: radial-gradient(110% 70% at 50% 116%, oklch(.76 .18 40), transparent 66%), radial-gradient(90% 80% at 0 0, oklch(.52 .24 352), transparent 72%), linear-gradient(oklch(.54 .23 6), oklch(.58 .235 18));
+  --rt-grad-cendol:  radial-gradient(110% 80% at 50% 112%, oklch(.95 .13 112), transparent 68%), radial-gradient(80% 70% at 0 0, oklch(.76 .17 158), transparent 72%), linear-gradient(oklch(.77 .19 146), oklch(.84 .2 130));
+  --rt-grad-blau:    radial-gradient(110% 70% at 50% 116%, oklch(.74 .16 236), transparent 66%), radial-gradient(90% 80% at 100% 0, oklch(.46 .25 288), transparent 72%), linear-gradient(oklch(.47 .27 272), oklch(.52 .25 264));
+  --rt-grad-taro:    radial-gradient(110% 70% at 50% 116%, oklch(.74 .19 334), transparent 66%), radial-gradient(90% 80% at 0 0, oklch(.46 .25 286), transparent 72%), linear-gradient(oklch(.51 .26 294), oklch(.55 .25 306));
+  --rt-grad-cincau:  radial-gradient(110% 70% at 50% 116%, oklch(.47 .2 340), transparent 66%), radial-gradient(90% 80% at 100% 0, oklch(.3 .14 300), transparent 72%), linear-gradient(oklch(.2 .07 340), oklch(.27 .11 350));
+
+  /* Radius: satu kenop */
+  --_k: calc(var(--rt-radius) * var(--rt-squircle));
+  --rt-r-xs: calc(var(--_k) * .42);
+  --rt-r-sm: calc(var(--_k) * .7);
+  --rt-r-md: var(--_k);
+  --rt-r-lg: calc(var(--_k) * 1.3);
+  --rt-r-xl: calc(var(--_k) * 1.75);
+  --rt-r-2xl: calc(var(--_k) * 2.3);
+  --rt-r-full: 999px;
+
+  /* Tinggi kontrol mengikuti kerapatan */
+  --rt-h-xs: calc(28px * var(--rt-density));
+  --rt-h-sm: calc(36px * var(--rt-density));
+  --rt-h-md: calc(44px * var(--rt-density));
+  --rt-h-lg: calc(54px * var(--rt-density));
+  --rt-h-xl: calc(66px * var(--rt-density));
+
+  /* Jarak: kelipatan 4 */
+  --rt-1: .25rem; --rt-2: .5rem;  --rt-3: .75rem; --rt-4: 1rem;
+  --rt-5: 1.25rem; --rt-6: 1.5rem; --rt-8: 2rem;  --rt-10: 2.5rem;
+  --rt-12: 3rem;  --rt-16: 4rem;  --rt-20: 5rem;  --rt-24: 6rem;
+
+  /* Skala huruf. 4xl ke atas untuk huruf judul */
+  --rt-text-2xs: .71875rem; --rt-text-xs: .78125rem; --rt-text-sm: .84375rem;
+  --rt-text-md: .9375rem;   --rt-text-lg: 1.0625rem; --rt-text-xl: 1.25rem;
+  --rt-text-2xl: 1.5rem;    --rt-text-3xl: 2rem;     --rt-text-4xl: 2.75rem;
+  --rt-text-5xl: clamp(2.75rem, 1.5rem + 4.6vw, 5rem);
+  --rt-text-6xl: clamp(3.4rem, 1rem + 9vw, 9.5rem);
+
+  /* Gerak */
+  --rt-t-1: calc(90ms * var(--rt-speed));
+  --rt-t-2: calc(180ms * var(--rt-speed));
+  --rt-t-3: calc(320ms * var(--rt-speed));
+  --rt-t-4: calc(720ms * var(--rt-speed)); /* pasangan --rt-spring */
+  --rt-ease: cubic-bezier(.22, .8, .28, 1);
+  --rt-ease-in-out: cubic-bezier(.6, 0, .2, 1);
+
+  /* Lapisan */
+  --rt-z-sticky: 20; --rt-z-nav: 40; --rt-z-float: 60; --rt-z-toast: 80;
+}
+
+/* Kemudahan akses ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) { :root { --rt-speed: .001 !important; } } /* mengalahkan Raut.theme.set({ speed }) */
+@media (prefers-contrast: more) {
+  :root, .rt-theme {
+    --rt-line:   light-dark(oklch(.3 .08 var(--rt-tint-h) / .5), oklch(1 0 0 / .45));
+    --rt-line-2: light-dark(oklch(.3 .08 var(--rt-tint-h) / .75), oklch(1 0 0 / .65));
+    --rt-ink-2:  light-dark(oklch(.32 .08 var(--rt-tint-h)), oklch(.92 .02 var(--rt-tint-h)));
+    --rt-ink-3:  light-dark(oklch(.38 .08 var(--rt-tint-h)), oklch(.86 .03 var(--rt-tint-h)));
+  }
+}

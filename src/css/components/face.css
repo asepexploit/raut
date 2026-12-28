@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Face
+   .rt-face  wajah hidup:  <i class="rt-face" data-rt="face" data-shape="bunga" data-mood="senang"></i>
+   .rt-muka  versi CSS:    <i class="rt-muka" data-mood="senang"></i>
+   Ukuran lewat --rt-face, warna lewat --j atau data-rasa.
+   ========================================================================== */
+.rt-face {
+  --j: var(--rt-accent);
+  position: relative; display: inline-block; flex: none; inline-size: var(--rt-face, 96px); aspect-ratio: 1; vertical-align: middle; font-style: normal;
+  user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.rt-face[data-poke="false"] { pointer-events: none; }
+.rt-face__rig, .rt-face__rig > svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+/* Badan dan isi muka masing-masing punya lapisan: melompat dan melirik tinggal digeser GPU, tidak menggambar ulang badan dan sekitarnya. Cuma selagi dekat layar */
+.rt-face[data-live] :is(.rt-face__rig, .rt-face__art, .rt-face__cast) { will-change: transform; }
+.rt-face__rig { display: block; transform-origin: 50% 93%; cursor: grab; }
+/* Warna turunan dan transisinya dihitung di gambar yang diam, bukan di badan yang tiap frame bergeser */
+.rt-face__rig > svg {
+  --j-top: oklch(from var(--j) calc(l - .03) c calc(h - 2)); --j-glow: oklch(from var(--j) calc(l + .13) calc(c * 1.05) calc(h + 12)); --j-rim: oklch(from var(--j) calc(l + .17) c calc(h + 14));
+  --j-edge: oklch(from var(--j) calc(l - .17) c calc(h - 6)); --j-ink: oklch(from var(--j) calc(.2 + .75 * clamp(0, (.4 - l) * 999, 1)) calc(.08 - .045 * clamp(0, (.4 - l) * 999, 1)) h); --j-paw: oklch(from var(--j) calc(l + .06) c calc(h + 6));
+  overflow: visible; max-inline-size: none; transition: --j var(--rt-t-3) var(--rt-ease);
+}
+.rt-face__art { pointer-events: none; }
+.rt-face__cast { --j-cast: oklch(from var(--j) calc(l - .2) c h); --j-glow: oklch(from var(--j) calc(l + .13) calc(c * 1.05) calc(h + 12)); position: absolute; inset: 95% 17% auto; block-size: 11%; border-radius: 50%; background: radial-gradient(closest-side, var(--j-cast), transparent); opacity: .62; }
+.rt-face__cast::after { content: ""; position: absolute; inset: 12% 24%; border-radius: 50%; background: radial-gradient(closest-side, var(--j-glow), transparent); opacity: .9; }
+.rt-face--flat .rt-face__cast { display: none; }
+
+.rt-muka {
+  --_s: var(--rt-face, 44px);
+  display: inline-block; flex: none; inline-size: var(--_s); block-size: var(--_s); border-radius: 50%; vertical-align: middle;
+  background: var(--rt-muka, var(--rt-muka-biasa)) center / 100% 100% no-repeat, var(--rt-glint) 17% 9% / calc(34% * var(--rt-gloss)) auto no-repeat, var(--j-body); box-shadow: var(--j-thin);
+}
+/* Badan gelap dinaikkan sedikit supaya mata dan mulutnya tetap kebaca */
+.rt-muka { --j-body: radial-gradient(92% 78% at 50% 108%, oklch(from var(--j) calc(max(l, .56) + .13) c calc(h + 12)), transparent 74%), linear-gradient(oklch(from var(--j) calc(max(l, .56) - .02) c h), oklch(from var(--j) max(l, .56) c h) 62%); }
+.rt-muka--sm { --rt-face: 28px; } .rt-muka--lg { --rt-face: 72px; }
+
+.rt-burst { z-index: 999; inline-size: 0; block-size: 0; pointer-events: none; }
+.rt-burst > i { will-change: transform; position: absolute; border-radius: 45%; background: radial-gradient(circle at 34% 26%, #fff 0 14%, transparent 17%), radial-gradient(90% 80% at 50% 110%, oklch(from var(--j) calc(l + .13) c calc(h + 12)), transparent 72%), var(--j); box-shadow: inset 0 0 0 1px oklch(from var(--j) calc(l - .17) c h / .3); }
+.rt-burst > i[data-bentuk="1"] { border-radius: 99px; } .rt-burst > i[data-bentuk="2"] { border-radius: 50% 50% 50% 12%; } .rt-burst > i[data-bentuk="3"] { border-radius: 30%; }

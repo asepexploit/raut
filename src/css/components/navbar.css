@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Navbar   data-rt="navbar"
+   .rt-navbar [--float] [--glass] [--sticky]   Menyusut menurut lebar wadahnya sendiri.
+   ========================================================================== */
+.rt-navbar { container: rt-navbar / inline-size; position: relative; z-index: var(--rt-z-nav); background: var(--rt-surface); box-shadow: 0 5px 0 -1px var(--rt-lip), 0 18px 24px -20px var(--rt-cast-2); }
+.rt-navbar__in { display: flex; align-items: center; gap: 10px; min-block-size: 70px; padding: 0 20px; max-inline-size: var(--rt-navbar-max, 1240px); margin-inline: auto; }
+.rt-navbar--sticky { position: sticky; inset-block-start: 0; }
+.rt-navbar__brand { display: inline-flex; align-items: center; gap: 10px; margin-inline-end: 14px; color: var(--rt-ink); font-family: var(--rt-font-display); font-size: 1.5rem; font-weight: 400; line-height: 1; letter-spacing: -.025em; text-decoration: none; white-space: nowrap; transition: scale var(--rt-t-4) var(--rt-spring); }
+@media (hover: hover) { .rt-navbar__brand:hover { animation: rt-kenyal var(--rt-t-4) var(--rt-ease); } }
+.rt-navbar__links { position: relative; display: flex; align-items: center; gap: 3px; }
+.rt-navbar__link {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; min-block-size: 40px; padding: 0 16px; border: 0; border-radius: 99px; background: none; cursor: pointer; color: var(--rt-ink-2);
+  font: inherit; font-size: var(--rt-text-md); font-weight: 700; text-decoration: none; white-space: nowrap; transition: color var(--rt-t-2), background-color var(--rt-t-2), scale var(--rt-t-4) var(--rt-spring);
+}
+.rt-navbar__link > .rt-i-caret-down { font-size: 11px; transition: rotate var(--rt-t-4) var(--rt-spring); }
+.rt-navbar__link:hover, .rt-navbar__link[aria-expanded="true"] { color: var(--rt-ink); background: var(--rt-wash-2); } .rt-navbar__link:active { scale: 1.07 .84; transition-duration: 60ms; }
+.rt-navbar__link[aria-expanded="true"] > .rt-i-caret-down { rotate: 180deg; }
+.rt-navbar__link[aria-current="page"], .rt-navbar__link[aria-current="page"]:hover { color: var(--j-on); background: var(--j-body); box-shadow: var(--j-thin); }
+/* Jelinya satu, meluncur ke tautan yang aktif (diisi JS) */
+.rt-navbar__links::before { content: ""; position: absolute; z-index: 0; inset: 0 auto auto 0; inline-size: var(--rt-ind-w, 0); block-size: var(--rt-ind-h, 0); translate: var(--rt-ind-x, 0) var(--rt-ind-y, 0); border-radius: 99px; background: radial-gradient(92% 78% at 50% 108%, var(--rt-accent-lit), transparent 74%), var(--rt-accent); box-shadow: inset 0 0 0 1px oklch(from var(--rt-accent-deep) l c h / .3), inset 0 1.5px 1px -.5px oklch(1 0 0 / calc(.66 * var(--rt-gloss))), 0 4px 7px -3px var(--rt-accent-deep); opacity: var(--rt-ind-on, 0); }
+.rt-navbar__links[data-ready]::before { transition: translate var(--rt-t-4) var(--rt-spring-soft), inline-size var(--rt-t-4) var(--rt-spring-soft), block-size var(--rt-t-4) var(--rt-spring-soft), opacity var(--rt-t-2); }
+.rt-navbar__links[data-ready] > .rt-navbar__link[aria-current="page"] { background: none; box-shadow: none; }
+.rt-navbar__actions { display: flex; align-items: center; gap: 9px; margin-inline-start: auto; }
+
+/* Mengapung: pulau mochi */
+.rt-navbar--float { background: none; box-shadow: none; padding: 14px; }
+.rt-navbar--float > .rt-navbar__in { min-block-size: 64px; padding-block: 0 4px; padding-inline: 22px 12px; border-radius: 99px; corner-shape: round; background: var(--rt-float); box-shadow: var(--rt-raise-3); }
+.rt-navbar--glass > .rt-navbar__in { --_on: var(--rt-es-ink); background: var(--rt-es); color: var(--_on); box-shadow: inset 0 0 0 1.5px oklch(1 0 0 / .34), inset 0 2.5px 1.5px -.5px oklch(1 0 0 / .8), inset 0 -4px 8px -2px oklch(1 0 0 / .4), 0 20px 36px -18px oklch(0 0 0 / .5); -webkit-backdrop-filter: blur(16px) saturate(2.4); backdrop-filter: blur(16px) saturate(2.4); }
+.rt-navbar--glass :is(.rt-navbar__brand, .rt-navbar__link) { color: var(--rt-es-ink); }
+.rt-navbar--glass .rt-navbar__link:hover { background: oklch(1 0 0 / .42); }
+
+/* Tombol menu: dua lidah menjadi silang */
+.rt-navbar__toggle { display: none; position: relative; inline-size: 44px; block-size: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--rt-wash); color: inherit; cursor: pointer; transition: scale var(--rt-t-4) var(--rt-spring); }
+.rt-navbar__toggle:hover { background: var(--rt-wash-2); } .rt-navbar__toggle:active { scale: 1.12 .82; transition-duration: 60ms; }
+.rt-navbar__toggle::before, .rt-navbar__toggle::after { content: ""; position: absolute; inset-inline: 12px; inset-block-start: calc(50% - 2px); block-size: 4px; border-radius: 4px; background: currentColor; transition: translate var(--rt-t-4) var(--rt-spring), rotate var(--rt-t-4) var(--rt-spring), scale var(--rt-t-4) var(--rt-spring); }
+.rt-navbar__toggle::before { translate: 0 -5px; } .rt-navbar__toggle::after { translate: 0 5px; scale: .7 1; transform-origin: 100% 50%; }
+.rt-navbar__toggle[aria-expanded="true"]::before { translate: 0 0; rotate: 45deg; } .rt-navbar__toggle[aria-expanded="true"]::after { translate: 0 0; rotate: -45deg; scale: 1; transform-origin: 50% 50%; }
+
+@container rt-navbar (max-width: 780px) {
+  .rt-navbar__toggle { display: block; }
+  .rt-navbar__actions { margin-inline-start: auto; }
+  .rt-navbar__links {
+    position: absolute; inset-inline: 12px; inset-block-start: calc(100% + 10px); flex-direction: column; align-items: stretch; gap: 4px; padding: 12px 12px 17px; border-radius: var(--rt-r-2xl); corner-shape: squircle; background: var(--rt-float); box-shadow: var(--rt-raise-4);
+    visibility: hidden; opacity: 0; translate: 0 -10px; scale: 1.02 .5; transform-origin: 50% 0; transition: opacity var(--rt-t-1) var(--rt-ease), translate var(--rt-t-3) var(--rt-ease), scale var(--rt-t-2) var(--rt-ease), visibility 0s var(--rt-t-3);
+  }
+  .rt-navbar[data-open] .rt-navbar__links { visibility: visible; opacity: 1; translate: 0 0; scale: 1; transition: opacity var(--rt-t-1), translate var(--rt-t-4) var(--rt-spring), scale var(--rt-t-4) var(--rt-spring), visibility 0s; }
+  .rt-navbar[data-open] .rt-navbar__link { animation: rt-masuk var(--rt-t-4) calc(var(--_n, 0) * 34ms) var(--rt-spring) backwards; } .rt-navbar__link:nth-child(2) { --_n: 1; } .rt-navbar__link:nth-child(3) { --_n: 2; } .rt-navbar__link:nth-child(4) { --_n: 3; } .rt-navbar__link:nth-child(n + 5) { --_n: 4; }
+  .rt-navbar__link { min-block-size: 50px; padding-inline: 20px; justify-content: space-between; font-size: 1.0625rem; }
+  .rt-navbar--glass .rt-navbar__link { color: var(--rt-ink); }
+  .rt-navbar--float .rt-navbar__links { inset-block-start: calc(100% - 2px); inset-inline: 14px; }
+  .rt-navbar__wide:not(:is(a, button) > *) { display: none; }
+  :is(a, button) > .rt-navbar__wide { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* di dalam tombol tetap jadi namanya */
+}
+@container rt-navbar (min-width: 780.02px) { .rt-navbar__narrow { display: none; } }
+
+/* Menu besar di dalam popover */
+.rt-mega { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; inline-size: min(600px, calc(100vw - 32px)); padding: 4px; }
+.rt-mega__item { display: flex; gap: 14px; padding: 14px; border-radius: var(--rt-r-lg); corner-shape: squircle; color: var(--rt-ink); text-decoration: none; transition: background-color var(--rt-t-1), scale var(--rt-t-4) var(--rt-spring); }
+.rt-mega__item:hover { background: var(--rt-accent-soft); } .rt-mega__item:active { scale: 1.03 .93; transition-duration: 60ms; }
+@media (hover: hover) { .rt-mega__item:hover > :first-child { animation: rt-goyang var(--rt-t-4) var(--rt-ease); } }
+.rt-mega__item b { display: block; font-size: var(--rt-text-md); font-weight: 800; line-height: 1.35; } .rt-mega__item small { display: block; margin-block-start: 2px; font-size: var(--rt-text-sm); line-height: 1.4; color: var(--rt-ink-2); }
+@media (max-width: 560px) { .rt-mega { grid-template-columns: minmax(0, 1fr); } }

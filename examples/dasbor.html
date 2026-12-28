@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="id" data-rasa="soda" data-rt-store="kenyal-dapur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Dapur · Kenyal</title>
+<meta name="description" content="Dasbor dapur yang hidup: tiket di rel, koki, toples bahan, data grid, kalender, dan palet perintah.">
+<link rel="icon" href="../docs/assets/logo.svg" type="image/svg+xml">
+<script>/* Pasang tema tersimpan sebelum halaman digambar */
+try{var d=document.documentElement,b=function(k){return JSON.parse(localStorage.getItem(k)||'{}')},s=b('raut-theme:kenyal-dapur'),t=s.mode||b('raut-theme:kenyal').mode||b('raut-theme').mode;if(t&&t!=='system')d.dataset.theme=t;if(s.rasa)d.dataset.rasa=s.rasa}catch(e){}</script>
+<link rel="stylesheet" href="../dist/raut.min.css">
+<link rel="stylesheet" href="../dist/raut-icons.css">
+<script src="../dist/raut.min.js" defer></script>
+<script src="kenyal.js" defer></script>
+<style>
+  .rt-app { background: radial-gradient(46% 46% at 0 100%, light-dark(oklch(.88 .12 190 / .8), oklch(.42 .13 205 / .7)), transparent), var(--rt-wall); }
+  .rt-app .rt-sidebar { --rt-on-focus: var(--rt-wall-ink); --rt-ink-2: var(--rt-wall-ink); --rt-ink-3: var(--rt-wall-ink); }
+  .layar { display: grid; gap: 18px; max-width: 1380px; margin-inline: auto; } .layar[hidden] { display: none; } .layar--penuh { height: 100%; max-width: none; }
+  .cari { width: 262px; justify-content: flex-start; color: var(--rt-ink-3); font-weight: 600; } .cari .rt-keys { margin-inline-start: auto; }
+  .judul { padding: 6px 4px 0; } .judul p { color: var(--rt-ink-2); font-weight: 550; }
+
+  /* Dapur ------------------------------------------------------------------------------------------ */
+  .dapur { --meja: oklch(from var(--rt-accent) calc(l - .23) calc(c + .035) calc(h + 26)); --muka: clamp(84px, 12.2cqi, 146px); --gl: clamp(50px, 7.6cqi, 90px); --sudut: 38px; position: relative; isolation: isolate; border-radius: var(--sudut); corner-shape: squircle; color: var(--rt-wall-ink);
+    background: radial-gradient(64% 74% at 26% 0, light-dark(oklch(1 0 0 / .62), oklch(.55 .17 235 / .5)), transparent), repeating-linear-gradient(90deg, light-dark(oklch(1 0 0 / .36), oklch(1 0 0 / .055)) 0 3px, transparent 3px 60px), repeating-linear-gradient(light-dark(oklch(1 0 0 / .36), oklch(1 0 0 / .055)) 0 3px, transparent 3px 60px), var(--rt-wall); }
+  /* Dipotong kotak di pembungkusnya. Memotong mengikuti sudut squircle bikin GPU menggambar dapurnya dua kali tiap frame */
+  .dapur-bungkus { container: dapur / inline-size; overflow: clip; }
+  .dapur__atas { position: relative; z-index: 4; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px 24px; padding: 28px 32px 0; }
+  .dapur h2 { font: 400 clamp(2.5rem, 6.2cqi, 4.5rem)/.94 var(--rt-font-display); letter-spacing: -.035em; } .dapur__atas p { margin-top: 10px; font-weight: 650; max-width: 46ch; text-wrap: pretty; }
+  .dapur__alat { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; } .dapur__alat .rt-choice { align-items: center; font-weight: 700; color: inherit; } .dapur__alat .rt-choice__text { color: inherit; } .dapur__alat .rt-btn--ink { --j: light-dark(oklch(.33 .115 255), #fff); }
+
+  /* Rel dan tiket: posisi dan ayunannya dihitung JS */
+  .rel { --w: clamp(136px, 15cqi, 172px); position: relative; z-index: 3; height: calc(var(--w) * .42 + 188px); margin-top: 16px; pointer-events: none; }
+  .rel::before { content: ""; position: absolute; inset: 14px 0 auto; height: 16px; background: linear-gradient(oklch(1 0 0 / .85) 0 3px, transparent 3.5px) 0 2px no-repeat, linear-gradient(oklch(from var(--meja) calc(l + .24) c h), var(--meja)); box-shadow: 0 9px 12px -5px oklch(from var(--meja) calc(l - .2) c h / .5); }
+  .tiket { position: absolute; left: 0; top: 4px; width: var(--w); list-style: none; transform-origin: 50% 18px; will-change: transform; pointer-events: auto; cursor: grab; user-select: none; -webkit-user-select: none; } .tiket[data-seret] { cursor: grabbing; z-index: 9; }
+  .tiket:is(:hover, :focus-within) { z-index: 5; }
+  .tiket::before { content: ""; position: absolute; inset: 44px 7px 14px; border-radius: 16px; box-shadow: 0 13px 17px 3px oklch(from var(--meja) calc(l - .18) c h / .38); }
+  .tiket__klip { --j: var(--rt-accent); position: relative; z-index: 2; display: block; width: 32px; height: 40px; margin: 0 auto -17px; border-radius: 12px; background: var(--rt-glint) 5px 5px / 15px auto no-repeat, linear-gradient(oklch(from var(--j) calc(l - .03) c h), oklch(from var(--j) calc(l + .07) c h)); box-shadow: inset 0 0 0 1.5px oklch(from var(--j) calc(l - .2) c h / .4), inset 0 -4px 5px -1px oklch(1 0 0 / .4), 0 3px 5px oklch(from var(--meja) calc(l - .2) c h / .4); }
+  .tiket__kertas { position: relative; display: grid; gap: 2px; padding: 26px 15px 28px; border-radius: 20px 20px 0 0; background: radial-gradient(8.2px at 50% 11px, #fff 96%, transparent) 50% 100% / 16px 20px repeat-x, linear-gradient(oklch(from var(--rt-accent) .93 .05 h) 0 26px, #fff 26px) 0 0 / 100% calc(100% - 10px) no-repeat; color: var(--rt-ink); }
+  .tiket__id { display: flex; align-items: center; justify-content: space-between; font: 600 .75rem/1 var(--rt-font-mono); color: var(--rt-ink-2); } .tiket h3 { margin-top: 1px; font: 400 clamp(1.125rem, 2.15cqi, 1.4375rem)/1.02 var(--rt-font-display); letter-spacing: -.02em; }
+  .tiket__isi { font-size: .8125rem; font-weight: 650; color: var(--rt-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tiket__umur { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; margin: 5px 0 9px; font-size: .75rem; font-weight: 750; color: var(--rt-ink-2); } .tiket__umur::before { content: ""; height: 7px; border-radius: 9px; background: linear-gradient(var(--sabar, var(--rt-apel)) 0 0) 0 / calc(var(--u, 0) * 100%) 100% no-repeat, var(--rt-well); transition: background-size .5s steps(5); }
+  .lagi { position: absolute; right: 12px; bottom: -4px; z-index: 6; pointer-events: auto; }
+
+  /* Meja: satu papan utuh per baris. Di ponsel barisnya dua, jadi papannya juga dua */
+  .meja { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr); margin-top: 8px; }
+  .koki, .siap { position: relative; height: calc(var(--muka) * 1.34 + 58px); } .meja::before, .meja::after { content: ""; position: absolute; z-index: 1; inset: auto 0 0; height: 88px; border-radius: 0 0 var(--sudut) var(--sudut); corner-shape: squircle; background: linear-gradient(oklch(from var(--meja) calc(l + .2) c h) 0 11px, oklch(from var(--meja) calc(l - .07) c h) 11px 13px, var(--meja) 13px, oklch(from var(--meja) calc(l + .06) c calc(h + 8))); } .meja::before { display: none; }
+  .koki > .rt-face, .kurir { --rt-face: var(--muka); position: absolute; bottom: 60px; left: calc(50% - var(--muka) * .74); transition: scale var(--rt-t-4) var(--rt-spring); } .koki[data-lapar] > .rt-face { scale: 1.14; }
+  .koki__gelas { position: absolute; z-index: 2; left: calc(50% + var(--muka) * .2); bottom: 64px; width: var(--gl); aspect-ratio: 200 / 250; } .koki__gelas .gl, .siap .gl { display: block; position: relative; } :is(.dapur, .menu-pilih) .gl { --teduh: oklch(from var(--meja, var(--rt-accent)) calc(l - .25) c h / .62); } :is(.dapur, .menu-pilih) .gl > svg { display: block; width: 100%; overflow: visible; }
+  .gl > .rt-face { --rt-face: 62%; position: absolute; left: 19%; top: 41%; } .gl .rt-face__body, .gl .rt-face__cast { display: none; }
+  .koki__papan { position: absolute; z-index: 2; inset: auto 10px 15px; display: grid; justify-items: center; color: #fff; text-align: center; line-height: 1.2; } .koki__papan b { font: 400 1.25rem/1.1 var(--rt-font-display); letter-spacing: -.01em; } .koki__papan span { max-width: 100%; font-size: .8125rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+  .kurir { left: auto; right: 20px; } .siap__baris { position: absolute; z-index: 2; right: calc(var(--muka) + 26px); left: 6px; bottom: 64px; display: flex; justify-content: flex-end; gap: 5px; } .siap__baris > li { position: relative; flex: 0 1 calc(var(--gl) * .78); min-width: 0; }
+  .siap__papan { --rt-on-focus: #fff; position: absolute; z-index: 2; inset: auto 22px 17px 10px; display: flex; justify-content: flex-end; }
+  .dapur[data-tutup] .rt-face__rig > .topi { rotate: 14deg; translate: 8% 12%; transition: rotate var(--rt-t-4) var(--rt-spring), translate var(--rt-t-4) var(--rt-spring); }
+  @container dapur (max-width: 640px) { .dapur { --sudut: 30px; } .meja::before { display: block; bottom: calc(var(--muka) * 1.1 + 66px); border-radius: 0; } .dapur__atas { padding: 22px 18px 0; } .meja { grid-template-columns: repeat(3, minmax(0, 1fr)); } .siap { grid-column: 1 / -1; height: calc(var(--muka) * 1.1 + 66px); } .koki > .rt-face { left: calc(50% - var(--muka) * .62); } .koki__gelas { left: calc(50% + var(--muka) * .12); } .koki__papan b { font-size: 1.0625rem; } .koki__papan span { font-size: .75rem; } }
+
+  /* Angka ------------------------------------------------------------------------------------------- */
+  .angka { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } .angka > * { container: kotak / inline-size; } .angka .rt-card { height: 100%; } .angka .rt-stat__value { font-size: clamp(1.375rem, 13.4cqi, 2.5rem); white-space: nowrap; } .angka .rt-stat__label { font-weight: 750; }
+  .utama { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; } .bawah { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 16px; }
+
+  /* Juara: tinggi balok sebanding dengan jumlah gelas, dasarnya nol */
+  .juara { gap: 6px; } .juara ol { flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: 8px; min-height: 306px; }
+  .juara li { --rt-face: clamp(40px, 100%, 62px); display: grid; justify-items: center; min-width: 0; text-align: center; } .juara li > .rt-face { z-index: 1; margin-bottom: -7px; }
+  .juara__balok { width: 100%; max-width: 74px; height: calc(var(--t) * 156px); border-radius: 16px 16px 8px 8px; transition: height calc(var(--rt-t-4) * 1.3) var(--rt-spring-soft); } .juara b { margin-top: 9px; font: 400 1.25rem/1 var(--rt-font-display); } .juara small { margin-top: 3px; font-size: .75rem; line-height: 1.15; font-weight: 650; color: var(--rt-ink-2); min-height: 2.3em; }
+
+  /* Toples: tahan tombolnya, isinya naik ------------------------------------------------------------ */
+  .rak { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 34px 0; } #rak-sini { margin-block: auto; } .toples { --j: var(--rt-accent); position: relative; display: grid; justify-items: center; min-width: 0; text-align: center; }
+  .toples__badan { position: relative; width: 100%; margin-bottom: 15px; padding-inline: max(8%, 50% - 86px); } .toples__badan::after { content: ""; position: absolute; inset: calc(100% - 3px) 0 auto; height: 18px; border-radius: var(--ki, 0) var(--ka, 0) var(--ka, 0) var(--ki, 0); background: linear-gradient(oklch(from var(--rt-soda) calc(l + .1) c h) 0 5px, oklch(from var(--rt-soda) calc(l - .12) c calc(h + 12)) 5px); } .toples:first-child { --ki: 9px; } .toples:last-child { --ka: 9px; } .toples__tutup { position: relative; z-index: 2; display: block; width: 74%; height: 24px; margin: 0 auto -5px; border-radius: 11px 11px 7px 7px; transition: translate var(--rt-t-4) var(--rt-spring), rotate var(--rt-t-4) var(--rt-spring); } .toples[data-tuang] .toples__tutup { translate: 34% -34px; rotate: 24deg; }
+  .toples__kaca { position: relative; aspect-ratio: 1 / 1.02; border-radius: 34% 34% 30% 30% / 28% 28% 28% 28%; overflow: clip; background: light-dark(oklch(from var(--j) .955 .03 h), oklch(from var(--j) .34 .06 h)); box-shadow: inset 0 0 0 3px light-dark(oklch(from var(--j) .87 .06 h), oklch(from var(--j) .5 .09 h)); }
+  .toples__kuah { position: absolute; inset: 0 auto 0 0; width: calc(100% + 60px); background: linear-gradient(oklch(from var(--j) calc(l - .02) c h), oklch(from var(--j) calc(l + .1) c calc(h + 10))); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 24' preserveAspectRatio='none'%3E%3Cpath d='M0 7Q15 -5 30 7T60 7V24H0Z'/%3E%3C/svg%3E") 0 0 / 60px 24px repeat-x, linear-gradient(#000 0 0) 0 17px no-repeat; }
+  .toples[data-tuang] .toples__kuah { animation: ombak .7s linear infinite; } @keyframes ombak { to { translate: -60px 0; } }
+  .toples__arus { position: absolute; left: calc(50% - 9px); top: -46px; bottom: 0; width: 18px; border-radius: 9px; background: oklch(from var(--j) calc(l + .05) c h); transform-origin: 50% 0; scale: 1 0; transition: scale var(--rt-t-2) var(--rt-ease); } .toples[data-tuang] .toples__arus { scale: 1 1; }
+  .toples__label { position: absolute; left: 19%; bottom: 15%; width: 62%; aspect-ratio: 1.28; border-radius: 34%; background: oklch(from var(--j) .96 .035 h); box-shadow: 0 3px 7px -2px oklch(from var(--j) calc(l * .5) c h / .5); } .toples .rt-face { --rt-face: 104%; --j-ink: oklch(from var(--j) .26 .08 h); position: absolute; left: -2%; top: -15%; } .toples .rt-face__body, .toples .rt-face__cast { display: none; } .toples__kaca::after { content: ""; position: absolute; inset: 9% 9% auto; height: 26%; background: var(--rt-glint) 0 0 / 34% auto no-repeat; pointer-events: none; }
+  .toples h3 { margin-top: 8px; font-size: 1.0625rem; font-weight: 800; } .toples p { font-size: var(--rt-text-sm); color: var(--rt-ink-2); font-variant-numeric: tabular-nums; } .toples p b { color: var(--rt-ink); font-weight: 800; } .toples .rt-btn { margin-top: 10px; touch-action: none; user-select: none; -webkit-user-select: none; }
+
+  /* Pesanan baru: menunya gambar */
+  .menu-pilih { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; } .menu-pilih .rt-card { align-items: center; padding: 14px 4px 12px; gap: 6px; border-radius: 20px; text-align: center; font-size: .75rem; font-weight: 700; line-height: 1.15; } .menu-pilih .gl { width: 42px; transition: rotate var(--rt-t-4) var(--rt-spring), scale var(--rt-t-4) var(--rt-spring); } .menu-pilih input:checked + .gl { rotate: -7deg; scale: 1.16; }
+  .bawah-ponsel { display: none; }
+
+  @container rt-app (max-width: 1180px) { .angka { grid-template-columns: repeat(2, minmax(0, 1fr)); } .utama, .bawah { grid-template-columns: minmax(0, 1fr); } }
+  @container rt-app (max-width: 980px) { .cari { width: var(--rt-h-md); padding-inline: 0; justify-content: center; } .cari > .rt-keys { display: none; } .cari > span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+  @container rt-app (max-width: 700px) {
+    .rak { grid-template-columns: repeat(2, minmax(0, 1fr)); } .toples:nth-child(odd) { --ki: 9px; } .toples:nth-child(even) { --ka: 9px; } .toples:last-child:nth-child(odd) { grid-column: 1 / -1; } .toples:last-child:nth-child(odd) .toples__badan { width: 50%; padding-inline: 4%; } .angka { gap: 10px; } .angka .rt-stat__note { font-size: 0; gap: 0; } .angka .rt-stat__note .rt-delta { font-size: var(--rt-text-xs); } .angka .rt-stat__label { min-height: 34px; line-height: 1.2; } .angka .rt-stat__label > .rt-icon { display: none; }
+    .rt-app__body { padding-bottom: 116px; } .bawah-ponsel { position: absolute; z-index: 20; inset: auto 0 0; display: flex; } .dapur__alat { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 10px; } .dapur__alat .rt-btn { padding-inline: 14px; font-size: .875rem; } .juara ol { min-height: 268px; } .juara li { --rt-face: 46px; }
+  }
+  /* Tema kontras Windows: gambarnya tetap berwarna, kertasnya dapat garis tepi */
+  @media (forced-colors: active) { .toples__badan, .toples__label, .koki__gelas, .gl, .juara__balok { forced-color-adjust: none; } .tiket__kertas, .dapur { border: 1px solid CanvasText; } .meja::before, .meja::after { background: Canvas; border-top: 2px solid CanvasText; } .dapur h2, .tiket h3 { forced-color-adjust: none; color: CanvasText; } }
+</style>
+</head>
+<body class="rt">
+<div class="rt-app" data-rt="app">
+  <div class="rt-app__in">
+
+    <aside class="rt-sidebar" data-rt="sidebar" data-store="kenyal-sidebar">
+      <div class="rt-sidebar__head">
+        <button class="rt-sidebar__who" type="button" data-rt-open="#warung">
+          <span class="rt-avatar" style="background: none; box-shadow: none"><i class="rt-face rt-face--flat" data-rt="face" data-shape="permen" data-rasa="stroberi" data-mood="senang" style="--rt-face: 40px" aria-hidden="true"></i></span>
+          <span class="rt-truncate"><b style="font: 400 1.375rem/1 var(--rt-font-display)">Kenyal</b></span>
+          <i class="rt-icon rt-i-caret-up-down" aria-hidden="true"></i>
+        </button>
+        <button class="rt-btn rt-btn--ghost rt-btn--icon rt-btn--sm" type="button" data-rt-collapse aria-label="Ciutkan sidebar"><i class="rt-icon rt-i-sidebar-simple" aria-hidden="true"></i></button>
+      </div>
+      <nav class="rt-sidebar__nav rt-scroll" aria-label="Utama" id="navigasi">
+        <a class="rt-sidebar__item" href="#dapur" aria-current="page"><i class="rt-icon rt-i-cooking-pot" aria-hidden="true"></i><span>Dapur</span></a>
+        <a class="rt-sidebar__item" href="#pesanan"><i class="rt-icon rt-i-receipt" aria-hidden="true"></i><span>Pesanan</span><span class="rt-count" id="antre"></span></a>
+        <a class="rt-sidebar__item" href="#jadwal"><i class="rt-icon rt-i-calendar-dots" aria-hidden="true"></i><span>Jadwal</span></a>
+        <a class="rt-sidebar__item" href="#gudang"><i class="rt-icon rt-i-warehouse" aria-hidden="true"></i><span>Gudang</span></a>
+        <p class="rt-sidebar__group">Halaman lain</p>
+        <a class="rt-sidebar__item" href="beranda.html"><i class="rt-icon rt-i-storefront" aria-hidden="true"></i><span>Situs Kenyal</span></a>
+        <a class="rt-sidebar__item" href="pengaturan.html"><i class="rt-icon rt-i-gear-six" aria-hidden="true"></i><span>Pengaturan</span></a>
+        <a class="rt-sidebar__item" href="../index.html"><i class="rt-icon rt-i-book-open" aria-hidden="true"></i><span>Dokumentasi Raut</span></a>
+      </nav>
+      <div class="rt-sidebar__foot">
+        <button class="rt-sidebar__who" type="button" data-rt-open="#akun">
+          <i class="rt-face rt-face--flat" data-rt="face" id="aku" style="--rt-face: 40px" aria-hidden="true"></i>
+          <span class="rt-person"><span><b>Sekar Ayunda</b><small>Kepala dapur</small></span></span>
+          <i class="rt-icon rt-i-caret-up-down" aria-hidden="true"></i>
+        </button>
+      </div>
+    </aside>
+
+    <div class="rt-app__main">
+      <header class="rt-app__bar">
+        <h1 class="rt-sr">Dapur Kenyal, dasbor operasional</h1>
+        <button class="rt-btn rt-btn--ghost rt-btn--icon rt-app__burger" type="button" aria-label="Buka menu"><i class="rt-icon rt-i-list" aria-hidden="true"></i></button>
+        <p class="rt-app__title rt-grow" id="judul">Dapur</p>
+        <button class="rt-btn cari" type="button" data-rt-open="#palet"><i class="rt-icon rt-i-magnifying-glass" aria-hidden="true"></i><span>Cari atau suruh apa aja</span><span class="rt-keys" aria-hidden="true"><kbd class="rt-kbd">Ctrl</kbd><kbd class="rt-kbd">K</kbd></span></button>
+        <button class="rt-btn rt-btn--ghost rt-btn--icon" type="button" data-rt-theme="toggle" aria-label="Mode gelap" data-rt-tip="Terang atau gelap"><i class="rt-icon rt-i-circle-half" aria-hidden="true"></i></button>
+        <span class="rt-pin"><button class="rt-btn rt-btn--ghost rt-btn--icon" type="button" aria-label="Notifikasi" data-rt-open="#kotak"><i class="rt-icon rt-i-bell" aria-hidden="true"></i></button><span class="rt-count" id="lonceng"></span></span>
+        <button class="rt-btn rt-btn--solid" type="button" data-rt-open="#pesanan-baru"><i class="rt-icon rt-i-plus" aria-hidden="true"></i><span class="rt-btn__label">Pesanan baru</span></button>
+      </header>
+
+      <main class="rt-app__body" id="isi" tabindex="-1">
+
+        <!-- Dapur -->
+        <section class="layar" id="v-dapur" aria-labelledby="salam">
+          <div class="dapur-bungkus"><div class="dapur rt-theme" data-rasa="soda" id="panggung">
+            <div class="dapur__atas">
+              <div><h2 class="rt-letters" id="salam" data-rt="letters" data-reach="90">Dapur santai</h2><p id="kabar"></p></div>
+              <div class="dapur__alat">
+                <label class="rt-choice"><input class="rt-switch" type="checkbox" role="switch" id="otomatis" checked><span class="rt-choice__text">Koki otomatis</span></label>
+                <button class="rt-btn rt-btn--ink rt-hold" type="button" data-rt="hold" data-hold="900" data-confirm="Tutup dapur sekarang?" id="tutup"><i class="rt-icon rt-i-moon" aria-hidden="true"></i><span>Tahan buat tutup</span></button>
+                <button class="rt-btn rt-btn--solid" type="button" id="buka" hidden><i class="rt-icon rt-i-sun" aria-hidden="true"></i> Buka lagi</button>
+              </div>
+            </div>
+            <div class="rel" id="rel"><ol id="tiket" aria-label="Tiket yang ngantre"></ol><a class="rt-btn rt-btn--sm lagi" href="#pesanan" id="lagi" hidden></a></div>
+            <div class="meja" id="meja">
+              <div class="siap">
+                <i class="rt-face rt-face--flat kurir" data-rt="face" data-shape="bulat" data-rasa="jeruk" data-mood="biasa" id="kurir" aria-hidden="true"></i>
+                <ul class="siap__baris" id="siap" aria-label="Siap diantar"></ul>
+                <div class="siap__papan"><button class="rt-btn" type="button" id="antar" disabled>Belum ada yang siap</button></div>
+              </div>
+            </div>
+          </div></div>
+
+          <div class="rt-row rt-row--between judul">
+            <div><h2 class="rt-h2">Jualannya gimana</h2></div>
+            <div class="rt-seg" data-rt="segmented" id="periode" aria-label="Periode"><label><input type="radio" name="periode" value="7" checked>7 hari</label><label><input type="radio" name="periode" value="30">30 hari</label><label><input type="radio" name="periode" value="90">90 hari</label></div>
+          </div>
+          <div class="angka" id="angka"></div>
+          <div class="utama">
+            <figure class="rt-card rt-card--pad" id="penjualan" style="--rt-chart-h: 268px"><figcaption>Penjualan <small id="penjualan-ket"></small></figcaption></figure>
+            <article class="rt-card rt-card--pad juara" aria-labelledby="juara-judul"><div><h3 class="rt-card__title" id="juara-judul">Paling laku</h3><p class="rt-card__sub" id="juara-ket"></p></div><ol id="juara"></ol></article>
+          </div>
+          <div class="bawah">
+            <article class="rt-card rt-card--pad" aria-labelledby="rak-judul"><div class="rt-row rt-row--between" style="margin-bottom: 40px"><div><h3 class="rt-card__title" id="rak-judul">Toples bahan</h3><p class="rt-card__sub">Tiap tiket yang dimasak ngambil dari sini. Tahan tombolnya buat nuang.</p></div></div><div id="rak-sini"><div class="rak" id="rak"></div></div></article>
+            <article class="rt-card rt-card--pad" aria-labelledby="jejak"><h3 class="rt-card__title" id="jejak" style="margin-bottom: 14px">Hari ini</h3>
+              <ol class="rt-timeline" id="jejak-isi">
+                <li class="rt-timeline__item" data-state="done"><span class="rt-timeline__node rt-timeline__node--dot"></span><div class="rt-timeline__body"><p class="rt-timeline__title">Belanja pasar</p><time class="rt-timeline__time">06.10</time><p class="rt-timeline__text">Tape sama kolang-kaling, 4 ember</p></div></li>
+                <li class="rt-timeline__item" data-state="done"><span class="rt-timeline__node rt-timeline__node--dot"></span><div class="rt-timeline__body"><p class="rt-timeline__title">Jeli dicetak</p><time class="rt-timeline__time">07.30</time><p class="rt-timeline__text">12 loyang, dua gagal, dimakan Bima</p></div></li>
+                <li class="rt-timeline__item" data-state="now"><span class="rt-timeline__node rt-timeline__node--dot"></span><div class="rt-timeline__body"><p class="rt-timeline__title">Dapur buka</p><time class="rt-timeline__time">Sekarang</time><p class="rt-timeline__text">Tiga koki, satu kurir</p></div></li>
+                <li class="rt-timeline__item" data-state="next"><span class="rt-timeline__node rt-timeline__node--dot"></span><div class="rt-timeline__body"><p class="rt-timeline__title">Icip rasa baru</p><time class="rt-timeline__time">20.30</time><p class="rt-timeline__text">Alpukat kerok, 6 orang</p></div></li>
+              </ol>
+            </article>
+          </div>
+        </section>
+
+        <!-- Pesanan -->
+        <section class="layar layar--penuh" id="v-pesanan" aria-label="Pesanan" hidden><div id="grid" aria-label="Pesanan"></div></section>
+
+        <!-- Jadwal -->
+        <section class="layar" id="v-jadwal" aria-label="Jadwal" hidden><div class="rt-calendar" id="kalender"></div></section>
+
+        <!-- Gudang -->
+        <section class="layar" id="v-gudang" aria-labelledby="gudang-judul" hidden>
+          <div class="judul"><h2 class="rt-h2" id="gudang-judul">Gudang</h2><p>Toplesnya sama dengan yang di dapur. Isi di sini, di sana ikut naik.</p></div>
+          <div class="rt-card rt-card--pad" style="padding-top: 62px" id="rak-sana"></div>
+          <figure class="rt-card rt-card--pad" id="arus" style="--rt-chart-h: 260px"><figcaption>Bahan masuk <small>Porsi per bulan</small></figcaption></figure>
+        </section>
+      </main>
+    </div>
+
+    <nav class="rt-dock rt-dock--bar bawah-ponsel" data-rt="dock" aria-label="Pintasan" id="dok">
+      <a class="rt-dock__item" href="#dapur" aria-current="page"><i class="rt-icon rt-i-cooking-pot" aria-hidden="true"></i><span>Dapur</span></a>
+      <a class="rt-dock__item" href="#pesanan" style="--j: var(--rt-lemon)"><i class="rt-icon rt-i-receipt" aria-hidden="true"></i><span>Pesanan</span></a>
+      <a class="rt-dock__item" href="#jadwal" style="--j: var(--rt-karet)"><i class="rt-icon rt-i-calendar-dots" aria-hidden="true"></i><span>Jadwal</span></a>
+      <a class="rt-dock__item" href="#gudang" style="--j: var(--rt-apel)"><i class="rt-icon rt-i-warehouse" aria-hidden="true"></i><span>Gudang</span></a>
+    </nav>
+  </div>
+</div>
+
+<!-- Menu -->
+<div class="rt-pop rt-menu" id="warung" role="menu" aria-label="Pilih warung">
+  <button class="rt-menu__item" type="button" role="menuitemradio" aria-checked="true" data-value="Dago">Dapur Dago</button>
+  <button class="rt-menu__item" type="button" role="menuitemradio" aria-checked="false" data-value="Braga">Dapur Braga</button>
+</div>
+<div class="rt-pop rt-menu" id="akun" role="menu" aria-label="Akun" data-placement="top-start">
+  <a class="rt-menu__item" role="menuitem" href="pengaturan.html"><i class="rt-icon rt-i-user-circle" aria-hidden="true"></i> Profil</a>
+  <a class="rt-menu__item" role="menuitem" href="pengaturan.html#tagihan"><i class="rt-icon rt-i-credit-card" aria-hidden="true"></i> Tagihan</a>
+  <hr class="rt-menu__sep">
+  <a class="rt-menu__item" role="menuitem" href="masuk.html"><i class="rt-icon rt-i-sign-out" aria-hidden="true"></i> Keluar</a>
+</div>
+
+<!-- Notifikasi -->
+<div class="rt-pop rt-popover rt-popover--flush" id="kotak" data-placement="bottom-end" style="width: min(384px, calc(100vw - 24px))">
+  <section class="rt-notif" data-rt="notif" data-badge="#lonceng" id="notif" aria-label="Notifikasi">
+    <div class="rt-notif__head"><h2 class="rt-notif__title">Kabar dapur</h2><button class="rt-btn rt-btn--ghost rt-btn--xs" type="button" data-notif="read-all">Tandai kebaca</button></div>
+    <div class="rt-notif__list">
+      <div class="rt-notif__item" data-unread><span class="rt-avatar"><img src="../docs/assets/img/bima.webp" alt=""></span><p class="rt-notif__text"><b>Bima Santoso</b> ngaku makan dua loyang jeli yang gagal.</p><time class="rt-notif__time" data-rt="ago" datetime="-8m"></time></div>
+      <div class="rt-notif__item" data-unread><span class="rt-chip-icon rt-chip-icon--sm rt-tone-warning"><i class="rt-icon rt-i-warning" aria-hidden="true"></i></span><p class="rt-notif__text"><b>Selasih mau habis.</b> Isi toplesnya sebelum jam makan siang.</p><time class="rt-notif__time" data-rt="ago" datetime="-2h"></time></div>
+      <div class="rt-notif__item"><span class="rt-chip-icon rt-chip-icon--sm rt-tone-success"><i class="rt-icon rt-i-moped" aria-hidden="true"></i></span><p class="rt-notif__text"><b>14 pesanan pagi</b> udah nyampe semua, nggak ada yang tumpah.</p><time class="rt-notif__time" data-rt="ago" datetime="-5h"></time></div>
+    </div>
+  </section>
+</div>
+
+<!-- Pesanan baru -->
+<dialog class="rt-drawer" id="pesanan-baru" aria-labelledby="pb-judul">
+  <form data-rt="form" id="form-pesanan" novalidate style="display: contents">
+    <div class="rt-dialog__head"><h2 class="rt-dialog__title" id="pb-judul">Pesanan baru</h2><button class="rt-btn rt-btn--ghost rt-btn--icon rt-btn--sm rt-dialog__close" type="button" data-rt-close aria-label="Tutup"><i class="rt-icon rt-i-x" aria-hidden="true"></i></button></div>
+    <div class="rt-dialog__body rt-stack">
+      <div class="rt-field"><label class="rt-label" for="f-nama">Buat siapa?</label><select id="f-nama" name="nama" data-rt="select" data-search data-placeholder="Pilih orangnya" required><option value=""></option></select></div>
+      <fieldset class="rt-field"><legend class="rt-label" style="margin-bottom: 10px">Mau apa?</legend><div class="menu-pilih" id="f-menu"></div></fieldset>
+      <div class="rt-field"><label class="rt-label" for="f-gelas">Berapa gelas</label><div class="rt-input rt-number" data-rt="number"><input id="f-gelas" name="gelas" type="number" value="2" min="1" max="20" required></div></div>
+      <div class="rt-field"><label class="rt-label" for="f-catatan">Catatan</label><textarea class="rt-input" id="f-catatan" name="catatan" rows="2" data-rt="input" data-autosize placeholder="Es dikit, manis banyak"></textarea></div>
+    </div>
+    <div class="rt-dialog__foot rt-dialog__foot--stack">
+      <div class="rt-row rt-row--between"><span class="rt-muted">Total</span><b class="rt-num" id="f-total" style="font: 400 1.625rem/1 var(--rt-font-display)">–</b></div>
+      <button class="rt-btn rt-btn--solid rt-btn--lg rt-btn--block" type="submit">Gantung di rel</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="palet" aria-label="Cari atau jalankan perintah"></dialog>
+
+<script>
+addEventListener('DOMContentLoaded', () => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], { h } = Raut, { MENU, gambarGelas } = Kenyal;
+  const ikon = (n) => h(`i.rt-icon.rt-i-${n}`, { 'aria-hidden': 'true' }), rupiah = Raut.format.make('idr'), angka = Raut.format.number, jepit = (v, a, b) => Math.min(b, Math.max(a, v)), tunggu = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  const diam = matchMedia('(prefers-reduced-motion: reduce)').matches, gaya = getComputedStyle(document.documentElement), PEGAS = gaya.getPropertyValue('--rt-spring').trim() || 'ease-out', LEMBUT = gaya.getPropertyValue('--rt-spring-soft').trim() || 'ease-out';
+  /* Data contoh: selalu sama, tanggalnya dihitung mundur dari hari ini ------------------------------- */
+  const ORANG = [['Bima Santoso', 'bima'], ['Nadia Prameswari', 'nadia'], ['Galih Wicaksono', 'galih'], ['Tari Handayani', 'tari'], ['Yusuf Maulana', 'yusuf'], ['Intan Permatasari', 'intan'], ['Lestari Widodo', 'lestari']];
+  const NADA = { Antre: 'lemon', Dimasak: 'jeruk', Siap: 'soda', Diantar: 'apel', Batal: 'stroberi' }, menu = (nama) => MENU.find((m) => m.nama === nama);
+  let benih = 1; const acak = () => { benih = (benih * 16807) % 2147483647; return benih / 2147483647; }, tabur = (n) => { benih = n; for (let i = 0; i < 4; i++) acak(); };
+  const kini = new Date(); kini.setHours(0, 0, 0, 0);
+  const iso = (d) => d.toLocaleDateString('sv'), hari = (n) => { const d = new Date(kini); d.setDate(d.getDate() + n); return iso(d); };
+  let nomor = 4081;
+  const pesanan = (status, tanggal, id = `KY-${++nomor}`) => { const [nama, foto] = ORANG[Math.floor(acak() * ORANG.length)], m = MENU[Math.floor(acak() ** 1.3 * MENU.length)], gelas = 1 + Math.floor(acak() ** 1.7 * 7); return { id, nama, foto, menu: m.nama, gelas, total: gelas * m.harga, status, tanggal }; };
+  const awal = []; let mundur = nomor;
+  for (let n = 0; n < 180; n++) {
+    tabur(722 + n * 7919); // tiap hari punya benih sendiri, jadi contohnya sama kapan pun dibuka
+    const libur = !(new Date(kini.getFullYear(), kini.getMonth(), kini.getDate() - n).getDay() % 6), jumlah = Math.round((8 + (180 - n) / 32) * (libur ? 1.5 : 1) * (0.75 + acak() * 0.5) * (n ? 1 : 0.8));
+    for (let k = 0; k < jumlah; k++) awal.push(pesanan(acak() < 0.04 ? 'Batal' : 'Diantar', hari(-n), `KY-${mundur--}`));
+  }
+  tabur(738); const aktif = [...Array.from({ length: 5 }, () => pesanan('Antre', hari(0))), pesanan('Dimasak', hari(0)), pesanan('Dimasak', hari(0)), pesanan('Siap', hari(0))];
+  awal.unshift(...aktif.toReversed());
+
+  /* Data grid adalah sumber datanya; dapur dan semua angka dibaca dari sana --------------------------- */
+  const grid = Raut.datagrid('#grid', {
+    rows: awal, name: 'pesanan-kenyal', page: 0, height: '100%', search: 'Cari nomor, orang, atau rasa',
+    columns: [
+      { key: 'id', title: 'Tiket', width: 104, pin: true },
+      { key: 'nama', title: 'Buat', width: 196, render: (v, r) => h('span.rt-row.rt-row--nowrap', { style: { '--gap': '9px' } }, h('span.rt-avatar.rt-avatar--xs', null, h('img', { src: `../docs/assets/img/${r.foto}.webp`, alt: '', loading: 'lazy' })), v) },
+      { key: 'menu', title: 'Rasa', type: 'select', options: MENU.map((m) => m.nama), filter: true, edit: true, width: 168, render: (v) => h('span.rt-row.rt-row--nowrap', { style: { '--gap': '9px' } }, h('i.rt-dot', { style: { '--j': `var(--rt-${menu(v).rasa})` } }), v) },
+      { key: 'gelas', title: 'Gelas', type: 'number', edit: true, width: 88, validate: (v) => (v > 0 && v <= 60 ? '' : 'Antara 1 dan 60 gelas') },
+      { key: 'total', title: 'Total', type: 'number', format: 'idr', width: 132 },
+      { key: 'status', title: 'Status', type: 'select', options: Object.keys(NADA), filter: true, edit: true, width: 130, render: (v) => h('span.rt-badge', { dataset: { rasa: NADA[v] } }, v) },
+      { key: 'tanggal', title: 'Tanggal', type: 'date', width: 132 },
+    ],
+    bulk: [
+      { text: 'Tandai diantar', icon: 'moped', run: (baris) => { baris.forEach((b) => ganti(b, 'Diantar')); grid.clear(); hitung(); Raut.toast.success(`${baris.length} pesanan ditandai diantar`); } },
+      { text: 'Hapus', icon: 'trash', tone: 'danger', run: async (baris) => { if (await Raut.confirm({ title: `Hapus ${baris.length} pesanan?`, text: 'Pesanannya hilang dari laporan dan nggak bisa balik.', confirm: 'Hapus', tone: 'danger' })) { baris.forEach(copot); grid.remove(baris.map((b) => b.id)); susun(); hitung(); } } },
+    ],
+  });
+  const selaras = (r) => { copot(r); if (r.status === 'Antre') gantung(r); else if (r.status === 'Siap') taruh(r); else if (r.status === 'Dimasak') { const k = koki.find((x) => !x.kerja); if (k) kerjakan(k, r); } susun(); hitung(); };
+  const ganti = (r, status) => { grid.update(r.id, { status }); selaras(r); };
+  grid.el.addEventListener('rt:edit', ({ detail: { row, key } }) => queueMicrotask(() => { if (key === 'status') selaras(row); else { grid.update(row.id, { total: row.gelas * menu(row.menu).harga }); if (row.status === 'Antre') selaras(row); else hitung(); } }));
+  grid.el.addEventListener('rt:undo', ({ detail: { row } }) => queueMicrotask(() => { grid.update(row.id, { total: row.gelas * menu(row.menu).harga }); selaras(row); }));
+
+  /* Toples bahan --------------------------------------------------------------------------------------- */
+  const PENUH = 120, PAKAI = { 'Es Doger': 'tape', 'Mangga Ketan': 'tape', 'Cincau Hitam': 'cincau', 'Cendol Dawet': 'cendol', 'Blau Soda': 'kolang', 'Leci Mawar': 'kolang', 'Lemon Selasih': 'selasih', 'Markisa Biji': 'selasih' };
+  const BAHAN = [['tape', 'Tape', 'lemon', 88], ['cincau', 'Cincau', 'kola', 64], ['cendol', 'Cendol', 'apel', 31], ['kolang', 'Kolang-kaling', 'karet', 102], ['selasih', 'Selasih', 'anggur', 9]].map(([id, nama, rasa, isi]) => ({ id, nama, rasa, isi }));
+  const bahan = (nama) => BAHAN.find((b) => b.id === PAKAI[nama]);
+  function lukis(b) {
+    const p = b.isi / PENUH, mood = p >= 0.995 ? 'girang' : p > 0.3 ? 'senang' : p > 0.12 ? 'mikir' : 'sedih';
+    b.kuah.style.transform = `translateY(${(1 - p * 0.9) * 100}%)`; b.angka.textContent = Math.round(b.isi); if (b.mood !== mood) { b.mood = mood; Raut.get(b.muka, 'face')?.mood(mood); }
+    b.tombol.setAttribute('aria-label', `${b.tombol.textContent.trim()} ${b.nama}, sekarang ${Math.round(b.isi)} dari ${PENUH} porsi`); tiket.forEach((t) => { if (bahan(t.r.menu) === b) cekBahan(t); });
+  }
+  const keToples = (b) => { b.tombol.scrollIntoView({ block: 'center', behavior: diam ? 'auto' : 'smooth' }); b.tombol.focus({ preventScroll: true }); };
+  /* Tombol tiketnya berubah kalau bahannya nggak cukup */
+  const tiket = [], cekBahan = (t) => { const b = bahan(t.r.menu), kurang = Math.floor(b.isi) < t.r.gelas; if (t.kurang === kurang) return; t.kurang = kurang; t.tombol.textContent = kurang ? `Isi ${b.nama.toLowerCase()} dulu` : 'Masak'; t.tombol.classList.toggle('rt-btn--solid', !kurang); t.tombol.setAttribute('aria-label', kurang ? `${b.nama} kurang buat ${t.r.id}, isi toplesnya` : `Masak ${t.r.id}, ${t.m.nama}`); };
+  for (const b of BAHAN) {
+    b.muka = h('i.rt-face', { dataset: { rt: 'face', rasa: b.rasa, mood: 'senang' } }); b.kuah = h('i.toples__kuah'); b.angka = h('b');
+    b.tombol = h('button.rt-btn.rt-btn--sm', { type: 'button' }, 'Tahan buat nuang');
+    b.el = h('article.toples', { dataset: { rasa: b.rasa } }, h('div.toples__badan', { 'aria-hidden': 'true' }, h('i.toples__tutup.rt-jelly'), h('div.toples__kaca', null, h('i.toples__arus'), b.kuah, h('i.toples__label', null, b.muka))), h('h3', null, b.nama), h('p', null, b.angka, ` / ${PENUH} porsi`), b.tombol);
+    $('#rak').append(b.el);
+    let henti = null, sentuh = 0;
+    const mulai = () => { if (henti || b.isi >= PENUH) return; sentuh = performance.now(); b.el.dataset.tuang = ''; let lalu = sentuh; henti = Raut.tick(() => { const kini = performance.now(); b.isi = Math.min(PENUH, b.isi + (kini - lalu) * 0.052); lalu = kini; lukis(b); if (b.isi >= PENUH) { berhenti(); Raut.burst(b.muka, { count: 18, power: 0.8 }); Raut.get(b.muka, 'face').hop(0.8); Raut.blip('hore'); return false; } return true; }); };
+    const berhenti = () => { if (!henti) return; henti(); henti = null; delete b.el.dataset.tuang; b.isi = Math.round(b.isi); lukis(b); Raut.announce(`${b.nama} ${b.isi} porsi`); };
+    b.tombol.addEventListener('pointerdown', (e) => { if (e.button) return; b.tombol.setPointerCapture(e.pointerId); mulai(); }); for (const n of ['pointerup', 'pointercancel', 'blur']) b.tombol.addEventListener(n, berhenti);
+    b.tombol.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) mulai(); } }); b.tombol.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); berhenti(); } });
+    b.tombol.addEventListener('contextmenu', (e) => { if (henti) e.preventDefault(); });
+    b.tombol.addEventListener('click', (e) => { if (e.detail === 0 && performance.now() - sentuh > 1500) { b.isi = PENUH; lukis(b); Raut.announce(`${b.nama} penuh`); } }); // klik dari pembaca layar: langsung penuh
+  }
+  Raut.init($('#rak')); BAHAN.forEach(lukis);
+
+  /* Rel: tiap tiket itu bandul; titik gantungnya bergeser, kertasnya ketinggalan ------------------------ */
+  const rel = $('#rel'), daftar = $('#tiket'); let seret = null, berayun = false, buka = true;
+  const SABAR = [[6, 'senang', 'apel'], [12, 'mikir', 'lemon'], [18, 'sedih', 'jeruk'], [Infinity, 'marah', 'stroberi']];
+  function umurkan(t) { const [, mood, rasa] = SABAR.find(([n]) => t.menit < n); t.muka.dataset.mood = buka ? mood : 'tidur'; t.umur.textContent = `${t.menit} mnt`; t.umur.style.setProperty('--u', Math.min(1, t.menit / 20)); t.umur.style.setProperty('--sabar', `var(--rt-${rasa})`); }
+  function gantung(r, menit = 0) {
+    const m = menu(r.menu), t = { r, m, menit, x: rel.clientWidth + 40 + tiket.length * 90, y: 0, vx: -300, vy: 0, a: 0, va: -3, tx: 0 };
+    t.muka = h('i.rt-muka.rt-muka--sm', { dataset: { rasa: m.rasa }, 'aria-hidden': 'true' }); t.umur = h('p.tiket__umur'); t.tombol = h('button.rt-btn.rt-btn--sm.rt-btn--block', { type: 'button', onClick: () => (t.kurang ? keToples(bahan(r.menu)) : masak(t)) });
+    t.el = h('li.tiket', { dataset: { rasa: m.rasa, id: r.id } }, h('i.tiket__klip', { 'aria-hidden': 'true' }), h('div.tiket__kertas.rt-theme', { dataset: { theme: 'light', rasa: m.rasa } },
+      h('p.tiket__id', null, r.id, t.muka), h('h3', null, m.nama), h('p.tiket__isi', null, `${r.gelas} gelas, ${r.nama.split(' ')[0]}`), t.umur, t.tombol));
+    t.el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !seret) { t.va += Math.sign(e.movementX || 1) * 2.4; ayun(); } });
+    cekBahan(t); umurkan(t); tiket.push(t); daftar.append(t.el); return t;
+  }
+  function susun() {
+    const n = tiket.length, W = rel.clientWidth; if (!W) return; const w = tiket[0]?.el.offsetWidth || 160, tepi = W < 640 ? 14 : 28, muat = Math.max(1, Math.floor((W - tepi * 2 - w) / (w * 0.62)) + 1), tampak = Math.min(n, muat), jarak = Math.min(w + 16, tampak > 1 ? (W - tepi * 2 - w) / (tampak - 1) : 0);
+    tiket.forEach((t, i) => { t.el.hidden = i >= muat; t.tx = tepi + i * jarak; }); $('#lagi').hidden = n <= muat; $('#lagi').textContent = `+${n - muat} lagi`; ayun(); kabar();
+  }
+  const pasang = (t) => { t.el.style.transform = `translate(${t.x.toFixed(1)}px, ${t.y.toFixed(1)}px) rotate(${t.a.toFixed(4)}rad)`; };
+  function ayun() {
+    if (diam) { for (const t of tiket) { if (seret?.t === t) { t.x = seret.x; t.y = seret.y; } else { t.x = t.tx; t.y = 0; } t.a = 0; pasang(t); } return; }
+    if (berayun) return; berayun = true;
+    Raut.tick((dt) => {
+      let sibuk = !!seret; const d = dt / 2;
+      for (const t of tiket) {
+        for (let k = 0; k < 2; k++) {
+          const v0 = t.vx;
+          if (seret?.t === t) { t.vx += ((seret.x - t.x) / dt - t.vx) * 0.35; t.x += (seret.x - t.x) * 0.6; t.y += (seret.y - t.y) * 0.6; t.vy = 0; } else { t.vx += ((t.tx - t.x) * 88 - t.vx * 12.5) * d; t.x += t.vx * d; t.vy += (-t.y * 130 - t.vy * 13) * d; t.y += t.vy * d; }
+          t.va += (-62 * Math.sin(t.a) - 2.3 * t.va + (jepit((t.vx - v0) / d, -9000, 9000) / 540) * Math.cos(t.a)) * d; t.a = jepit(t.a + t.va * d, -0.8, 0.8);
+        }
+        if (Math.abs(t.tx - t.x) > 0.3 || Math.abs(t.vx) > 3 || Math.abs(t.va) > 0.012 || Math.abs(t.a) > 0.004 || Math.abs(t.y) > 0.3) sibuk = true; pasang(t);
+      }
+      if (!sibuk) { for (const t of tiket) { t.x = t.tx; t.y = t.a = t.vx = t.va = 0; pasang(t); } berayun = false; } return sibuk;
+    });
+  }
+  new ResizeObserver(() => { if (rel.clientWidth) { susun(); } }).observe(rel);
+
+  /* Seret tiket ke mulut koki; di layar sentuh pakai tombol Masak supaya halaman tetap bisa digulir */
+  daftar.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest('.tiket'); if (!el || e.button || e.pointerType === 'touch' || e.target.closest('button') || !buka) return; e.preventDefault();
+    const t = tiket.find((x) => x.el === el), x0 = e.clientX - t.x, y0 = e.clientY - t.y, awalX = e.clientX, awalY = e.clientY; let sasaran = null;
+    const cari = (x, y) => koki.find((k) => { const r = k.el.getBoundingClientRect(); return x > r.left && x < r.right && y > r.top - 20 && y < r.bottom; });
+    const gerak = (ev) => {
+      if (!seret) { if (Math.hypot(ev.clientX - awalX, ev.clientY - awalY) < 5) return; el.setPointerCapture(e.pointerId); el.dataset.seret = ''; seret = { t, x: t.x, y: t.y }; }
+      seret.x = ev.clientX - x0; seret.y = ev.clientY - y0; ayun();
+      const k = cari(ev.clientX, ev.clientY); if (k !== sasaran) { if (sasaran) { delete sasaran.el.dataset.lapar; sasaran.muka.mood(sasaran.kerja ? 'mikir' : 'senang'); } sasaran = k; if (k) { k.muka.mood(k.kerja ? 'marah' : 'mangap'); if (!k.kerja) k.el.dataset.lapar = ''; } }
+    };
+    const lepas = () => {
+      for (const [n, f] of [['pointermove', gerak], ['pointerup', lepas], ['pointercancel', lepas]]) el.removeEventListener(n, f); removeEventListener('pointerup', lepas); if (!seret) return;
+      seret = null; delete el.dataset.seret; if (sasaran) { delete sasaran.el.dataset.lapar; if (sasaran.kerja) { sasaran.muka.mood('mikir'); sasaran.muka.shake(); } else { sasaran.muka.mood('senang'); masak(t, sasaran); } } ayun();
+    };
+    el.addEventListener('pointermove', gerak); el.addEventListener('pointerup', lepas); el.addEventListener('pointercancel', lepas); addEventListener('pointerup', lepas);
+  });
+
+  /* Koki dan kurir ---------------------------------------------------------------------------------------- */
+  const panggung = $('#panggung'), siap = [];
+  const koki = [['Blu', 'bulat', 'blueberry'], ['Bubu', 'bunga', 'stroberi'], ['Moni', 'kotak', 'lemon']].map(([nama, bentuk, rasa]) => {
+    const wajah = h('i.rt-face.rt-face--flat', { dataset: { rt: 'face', shape: bentuk, rasa, mood: 'senang' } }), k = { nama, kerja: null, gelas: h('div.koki__gelas'), ket: h('span', null, 'nganggur') };
+    k.el = h('div.koki', { role: 'group', 'aria-label': `Koki ${nama}` }, wajah, k.gelas, h('p.koki__papan', null, h('b', null, nama), k.ket)); $('.siap').before(k.el); Raut.init(k.el); k.muka = Raut.get(wajah, 'face'); k.muka.rig.append(Kenyal.aksesori('topi', bentuk)); return k;
+  });
+  Kenyal.dandani(Raut.get('#aku', 'face') || Raut.face('#aku'), Kenyal.mukaku());
+  const kurir = Raut.get('#kurir', 'face') || Raut.face('#kurir'); kurir.rig.append(Kenyal.aksesori('helm'));
+
+  function masak(t, k = koki.find((x) => !x.kerja)) {
+    const b = bahan(t.r.menu), goyang = () => { t.va += 7; ayun(); };
+    if (!buka) return false;
+    if (Math.floor(b.isi) < t.r.gelas) { goyang(); Raut.toast.warning({ title: `${b.nama} nggak cukup`, text: `Butuh ${t.r.gelas} porsi, sisanya ${Math.floor(b.isi)}.`, action: { text: 'Isi toples', run: () => keToples(b) } }); return false; }
+    if (!k || k.kerja) { goyang(); koki.forEach((x) => x.muka.shake()); Raut.announce('Semua koki lagi sibuk'); Raut.blip('yah'); return false; }
+    const i = tiket.indexOf(t); if (i < 0) return false; const adaFokus = t.el.contains(document.activeElement); tiket.splice(i, 1); b.isi -= t.r.gelas; lukis(b);
+    const dari = rel.getBoundingClientRect(), mulut = k.muka.el.getBoundingClientRect(), w = t.el.offsetWidth; kerjakan(k, t.r, 0, true); grid.update(t.r.id, { status: 'Dimasak' }); susun(); hitung();
+    if (adaFokus) (tiket[Math.min(i, tiket.length - 1)]?.el.querySelector('button') || $('#otomatis')).focus({ preventScroll: true });
+    if (diam) { t.el.remove(); return true; }
+    t.el.inert = true; t.el.style.zIndex = 8; k.muka.mood('mangap', 520);
+    t.el.animate([{ transform: t.el.style.transform }, { transform: `translate(${mulut.left - dari.left + mulut.width / 2 - w / 2}px, ${mulut.top - dari.top - 60}px) rotate(.3rad) scale(.8)`, offset: 0.55 }, { transform: `translate(${mulut.left - dari.left + mulut.width / 2 - w / 2}px, ${mulut.top - dari.top + mulut.height * 0.62}px) rotate(.7rad) scale(.06)` }], { duration: 480, easing: 'cubic-bezier(.4, 0, .5, 1)' }).finished.finally(() => { t.el.remove(); k.muka.squish(1.3); Raut.blip('cipak'); });
+    return true;
+  }
+  /** Gelasnya terisi pelan-pelan; tinggi kuah = kemajuan masak */
+  function kerjakan(k, r, sudah = 0, baru = false) {
+    const m = menu(r.menu), lama = 6500 + r.gelas * 900, g = gambarGelas(m.gelas), jeda = baru && !diam ? 480 : 0;
+    k.kerja = { r, m, lama, mulai: Date.now() + jeda - sudah * lama }; k.gelas.replaceChildren(g); k.gelas.setAttribute('role', 'progressbar'); k.gelas.setAttribute('aria-label', `${m.nama} buat ${r.nama}`); setTimeout(() => { if (buka && k.kerja?.r === r) k.muka.mood('mikir').look(0.7, 0.7); }, jeda + 60);
+    k.gerak = [$('.gl__isi', g).animate([{ transform: 'translateY(150px)' }, { transform: 'translateY(0)' }], { duration: lama, fill: 'both' }), $('.gl__atas', g).animate([{ transform: 'translateY(-70px)', opacity: 0, easing: LEMBUT }, { opacity: 1, offset: 0.4 }, { transform: 'translateY(0)', opacity: 1 }], { duration: 700, delay: lama - 700, fill: 'both' })];
+    k.gerak.forEach((a) => { a.currentTime = sudah * lama - jeda; }); if (baru && !diam) g.animate([{ scale: 0.2, opacity: 0 }, { scale: 0.2, opacity: 0, offset: 0.4 }, { scale: 1, opacity: 1 }], { duration: 900, easing: PEGAS }); laporkan(k);
+  }
+  function laporkan(k) { const p = k.kerja ? jepit((Date.now() - k.kerja.mulai) / k.kerja.lama, 0, 1) : 0; k.ket.textContent = !buka ? 'tidur' : k.kerja ? `${Math.floor(p * 100)}% ${k.kerja.m.nama}` : 'nganggur'; if (k.kerja) k.gelas.setAttribute('aria-valuenow', Math.floor(p * 100)); return p; }
+  function kosongkan(k) { k.kerja = null; k.gerak = null; k.gelas.replaceChildren(); for (const a of ['role', 'aria-label', 'aria-valuenow']) k.gelas.removeAttribute(a); laporkan(k); }
+  function matang(k) {
+    const { r } = k.kerja, dari = k.gelas.getBoundingClientRect(); kosongkan(k); grid.update(r.id, { status: 'Siap' }); taruh(r, dari); k.muka.mood('senang').look(0, 0); k.muka.mood('girang', 1600).hop(0.8); Raut.burst(k.muka.el, { count: 12, power: 0.6 }); Raut.blip('nyala'); hitung();
+  }
+  function taruh(r, dari) {
+    const m = menu(r.menu), el = h('li', { dataset: { rtTip: `${r.id}, ${r.nama.split(' ')[0]}` } }, gambarGelas(m.gelas, 'senang'), h('span.rt-sr', null, `${r.id}, ${m.nama}, ${r.gelas} gelas buat ${r.nama}`)); $('#siap').append(el); Raut.init(el); siap.push({ r, el }); meja();
+    if (dari?.width && !diam) { const ke = el.getBoundingClientRect(); if (ke.width) el.animate([{ transform: `translate(${dari.left - ke.left}px, ${dari.bottom - ke.bottom}px) scale(${dari.width / ke.width})`, transformOrigin: '0 100%' }, { transform: `translate(${(dari.left - ke.left) * 0.45}px, -64px) rotate(12deg)`, transformOrigin: '0 100%', offset: 0.5 }, { transform: 'none', transformOrigin: '0 100%' }], { duration: 760, easing: 'cubic-bezier(.4, 0, .3, 1)' }).finished.then(() => el.animate({ scale: ['1', '1.16 .8', '.94 1.08', '1'] }, { duration: 420, easing: 'ease-out' })).catch(() => {}); }
+  }
+  function meja() { const n = siap.length, b = $('#antar'); b.disabled = !n || !buka; b.classList.toggle('rt-btn--solid', n > 0); b.textContent = n ? `Antar ${n} pesanan` : 'Belum ada yang siap'; if (buka) kurir.mood(n > 2 ? 'girang' : n ? 'senang' : 'biasa'); }
+  let jalan = false;
+  async function antar() {
+    if (!siap.length || jalan || !buka) return; jalan = true; const bawa = siap.splice(0), tas = kurir.el.getBoundingClientRect(); kurir.mood('mangap', 500);
+    if (!diam) await Promise.all(bawa.map(({ el }, i) => { const r = el.getBoundingClientRect(); return el.animate([{ transform: 'none' }, { transform: `translate(${(tas.left + tas.width / 2 - r.left - r.width / 2) * 0.6}px, -70px) rotate(20deg)`, offset: 0.5 }, { transform: `translate(${tas.left + tas.width / 2 - r.left - r.width / 2}px, ${tas.top + tas.height * 0.4 - r.top}px) scale(.1)`, opacity: 0.6 }], { duration: 440, delay: i * 90, fill: 'both', easing: 'ease-in' }).finished; })).catch(() => {});
+    bawa.forEach(({ r, el }) => { el.remove(); grid.update(r.id, { status: 'Diantar' }); }); const uang = bawa.reduce((s, x) => s + x.r.total, 0); hitung(); meja(); kurir.mood('girang', 1500).squish(1.2); Raut.announce(`${bawa.length} pesanan diantar, ${rupiah(uang)}`); Raut.blip('hore');
+    if (!diam) { Raut.burst('#kotak-jual', { count: 16, power: 0.8 }); kurir.hop(0.9); await tunggu(380); await kurir.el.animate([{ translate: '0 0' }, { translate: '-26px 4px', rotate: '-9deg', offset: 0.24 }, { translate: '340px -8px', rotate: '10deg' }], { duration: 620, easing: 'ease-in' }).finished; await tunggu(500); await kurir.el.animate([{ translate: '340px 0' }, { translate: '0 0' }], { duration: 760, easing: LEMBUT }).finished; }
+    jalan = false; meja();
+  }
+  $('#antar').addEventListener('click', antar);
+  function copot(r) {
+    const i = tiket.findIndex((t) => t.r === r); if (i >= 0) { tiket[i].el.remove(); tiket.splice(i, 1); } const j = siap.findIndex((x) => x.r === r); if (j >= 0) { siap[j].el.remove(); siap.splice(j, 1); meja(); } const k = koki.find((x) => x.kerja?.r === r); if (k) { kosongkan(k); k.muka.mood('senang').look(0, 0); }
+  }
+
+  /* Tahan untuk menutup: semua tidur, masakan berhenti di tempat */
+  function setBuka(v, asal) {
+    Raut.theme.sweep(() => {
+      buka = v; if (v) { delete panggung.dataset.theme; delete panggung.dataset.tutup; } else { panggung.dataset.theme = 'dark'; panggung.dataset.tutup = ''; }
+      for (const k of koki) { if (k.kerja) { if (v) { k.kerja.mulai = Date.now() - k.kerja.sudah; k.gerak.forEach((a) => a.play()); } else { k.kerja.sudah = Date.now() - k.kerja.mulai; k.gerak.forEach((a) => a.pause()); } } k.muka.mood(v ? (k.kerja ? 'mikir' : 'senang') : 'tidur'); if (!v) k.muka.look(0, 0); laporkan(k); }
+      kurir.mood(v ? 'senang' : 'tidur'); tiket.forEach((t) => { umurkan(t); $('button', t.el).disabled = !v; }); $('#tutup').hidden = !v; $('#buka').hidden = v; $(v ? '#tutup' : '#buka').focus({ preventScroll: true }); meja(); kabar();
+    }, asal);
+    if (v) { koki.forEach((k, i) => setTimeout(() => k.muka.hop(0.8), 200 + i * 110)); berikut = Date.now() + 6000; } Raut.blip(v ? 'nyala' : 'mati');
+  }
+  $('#tutup').addEventListener('rt:hold', () => setBuka(false, $('#tutup'))); $('#buka').addEventListener('click', () => setBuka(true, $('#buka'))); $('#buka').addEventListener('keydown', (e) => { if (e.repeat) e.preventDefault(); }); // Enter yang masih ditahan jangan langsung membuka lagi
+
+  function kabar() {
+    const n = tiket.length, tua = tiket.reduce((a, t) => (t.menit > (a?.menit ?? -1) ? t : a), null), panik = n > 6 || tua?.menit >= 18;
+    Raut.letters('#salam').set(!buka ? 'Dapur tutup' : panik ? 'Dapur panik!' : n > 3 ? 'Mulai rame' : n ? 'Dapur santai' : 'Dapur anteng');
+    const teks = !buka ? 'Semua koki udah tidur. Ssst.' : tua ? `${n} tiket ngantre. Paling lama nunggu ${tua.menit} menit, punya ${tua.r.nama.split(' ')[0]}.` : 'Nggak ada antrean. Boleh duduk bentar.'; if ($('#kabar').textContent !== teks) $('#kabar').textContent = teks;
+  }
+
+  /* Detak dapur: kemajuan masak, umur tiket, pesanan baru, dan koki yang inisiatif ------------------------ */
+  let berikut = Date.now() + 9000, ambil = Date.now() + 5200, menitLagi = Date.now() + 4500, layar = 'dapur';
+  setInterval(() => {
+    if (document.hidden || !buka) return; const t = Date.now();
+    for (const k of koki) if (k.kerja && laporkan(k) >= 1) matang(k);
+    if (t > menitLagi) { menitLagi = t + 4500; tiket.forEach((x) => { x.menit++; umurkan(x); if (x.menit === 18) { x.va += 5; ayun(); } }); kabar(); }
+    if (layar !== 'dapur' || document.querySelector('dialog[open]')) return;
+    if (t > berikut) { berikut = t + 11000 + acak() * 7000; if (tiket.length < 7) { const r = pesanan('Antre', hari(0)); grid.add(r); gantung(r); susun(); hitung(); } }
+    if ($('#otomatis').checked && t > ambil) {
+      ambil = t + 3600; const sibuk = seret || rel.matches(':hover') || daftar.contains(document.activeElement);
+      if (!sibuk) { const k = koki.find((x) => !x.kerja), x = k && tiket.find((y) => !y.kurang); if (x) masak(x, k); } if (siap.length > 2) antar();
+    }
+  }, 400);
+
+  /* Angka ---------------------------------------------------------------------------------------------- */
+  const kotak = [
+    { k: 'jual', judul: 'Penjualan', ikon: 'coins', rasa: 'karet', format: 'idr', f: rupiah }, { k: 'pesan', judul: 'Pesanan', ikon: 'receipt', rasa: 'lemon', format: 'number', f: (v) => angka(v) },
+    { k: 'gelas', judul: 'Gelas terjual', ikon: 'ice-cream', rasa: 'apel', format: 'number', f: (v) => angka(v) }, { k: 'rata', judul: 'Rata-rata per pesanan', ikon: 'calculator', rasa: 'jeruk', format: 'idr', f: (v) => rupiah(Math.round(v)) },
+  ];
+  for (const x of kotak) {
+    x.nilai = h('p.rt-stat__value'); x.selisih = h('span.rt-delta'); x.muka = h('i.rt-muka.rt-muka--sm', { 'aria-hidden': 'true', style: { '--j': '#fff' } }); x.grafik = h('div', { 'aria-label': `${x.judul} per hari`, style: { '--rt-chart-h': '54px' } });
+    $('#angka').append(h('div', { id: `kotak-${x.k}` }, h('article.rt-card.rt-card--jelly.rt-stat', { dataset: { rasa: x.rasa } }, h('p.rt-stat__label', null, ikon(x.ikon), x.judul, x.muka), x.nilai, h('p.rt-stat__note', null, x.selisih, 'dari periode sebelumnya'), h('div.rt-stat__chart', null, x.grafik))));
+    x.hitung = Raut.ticker(x.nilai, { format: x.format, wait: false }); x.chart = Raut.chart(x.grafik, { type: 'spark', format: x.format, labels: [], series: [] });
+  }
+  const utama = Raut.chart('#penjualan', { type: 'area', format: 'idrc', labels: [], series: [] }), NAMA = new Intl.DateTimeFormat('id', { day: 'numeric', month: 'short' }), LUMPAT = { 7: 1, 30: 3, 90: 9 };
+  const juara = new Map();
+  function hitung() {
+    const n = +$('#periode input:checked').value, sah = grid.rows.filter((r) => r.status === 'Diantar'), perHari = new Map();
+    for (const r of sah) { const x = perHari.get(r.tanggal) || { jual: 0, pesan: 0, gelas: 0 }; x.jual += r.total; x.pesan++; x.gelas += r.gelas; perHari.set(r.tanggal, x); }
+    const potong = (dari, panjang) => Array.from({ length: panjang }, (_, i) => perHari.get(hari(-dari - panjang + 1 + i)) || { jual: 0, pesan: 0, gelas: 0 }), ini = potong(0, n), lalu = potong(n, n), jumlah = (a, k) => a.reduce((s, x) => s + x[k], 0), l = LUMPAT[n];
+    const kelompok = (a, k) => { const out = []; for (let i = a.length % l; i < a.length; i += l) out.push(jumlah(a.slice(i, i + l), k)); return out; }, label = []; for (let i = n % l; i < n; i += l) { const d = new Date(kini); d.setDate(d.getDate() - n + 1 + i); label.push(NAMA.format(d)); }
+    for (const x of kotak) {
+      const v = (a) => (x.k === 'rata' ? Math.round(jumlah(a, 'jual') / (jumlah(a, 'pesan') || 1)) : jumlah(a, x.k)), a = v(ini), b = v(lalu), beda = (a - b) / (b || 1); if (x.hitung.value !== a) x.hitung.value = a;
+      x.selisih.className = `rt-delta rt-delta--${beda < 0 ? 'down' : 'up'}`; x.selisih.textContent = `${angka(Math.abs(beda) * 100, { maximumFractionDigits: 1 })}%`; x.muka.dataset.mood = beda < -0.03 ? 'sedih' : beda > 0.08 ? 'girang' : 'senang';
+      x.chart.update({ labels: label, series: [{ name: x.judul, data: x.k === 'rata' ? kelompok(ini, 'jual').map((j, i) => Math.round(j / (kelompok(ini, 'pesan')[i] || 1))) : kelompok(ini, x.k), color: 'var(--j-on)' }] });
+    }
+    utama.update({ labels: label, series: [{ name: 'Periode ini', data: kelompok(ini, 'jual'), color: 'var(--rt-accent)' }, { name: 'Sebelumnya', data: kelompok(lalu, 'jual'), color: 'var(--rt-ink-3)', fill: false }] });
+    $('#penjualan-ket').textContent = `${n} hari terakhir, dibanding ${n} hari sebelumnya`; $('#juara-ket').textContent = `Gelas terjual, ${n} hari terakhir`; podium(sah, hari(-n + 1)); $('#antre').textContent = tiket.length || ''; $('#antre').hidden = !tiket.length;
+  }
+  /* Podium: urutannya bertukar tempat dengan meluncur (FLIP) */
+  function podium(sah, batas) {
+    const per = MENU.map((m) => [m, sah.reduce((s, r) => (r.menu === m.nama && r.tanggal >= batas ? s + r.gelas : s), 0)]).sort((a, b) => b[1] - a[1]).slice(0, 5), tinggi = per[0][1] || 1, dulu = new Map([...juara].map(([k, x]) => [k, x.el.getBoundingClientRect().left]));
+    per.forEach(([m, n], i) => {
+      let x = juara.get(m.id); if (!x) { const f = h('i.rt-face.rt-face--flat', { dataset: { rt: 'face', rasa: m.rasa, shape: ['bunga', 'kotak', 'awan', 'tetes', 'bintang', 'hati', 'permen', 'bulat'][MENU.indexOf(m)], mood: 'senang' } }); x = { f, b: h('b'), balok: h('i.juara__balok.rt-jelly', { style: { '--t': 0 }, 'aria-hidden': 'true' }) }; x.el = h('li', { dataset: { rasa: m.rasa } }, f, x.balok, x.b, h('small', null, m.nama)); juara.set(m.id, x); $('#juara').append(x.el); Raut.init(x.el); x.el.addEventListener('pointerenter', () => Raut.get(f, 'face').hop(0.5)); }
+      x.b.textContent = angka(n); requestAnimationFrame(() => x.balok.style.setProperty('--t', (n / tinggi).toFixed(3))); const w = Raut.get(x.f, 'face'); w.mood(['girang', 'senang', 'senang', 'biasa', 'mikir'][i]); $('.mahkota', w.rig)?.remove(); if (!i) w.rig.append(Kenyal.aksesori('mahkota', w.form));
+    });
+    for (const [id, x] of juara) if (!per.some(([m]) => m.id === id)) { Raut.destroy(x.f); x.el.remove(); juara.delete(id); }
+    const urut = per.map(([m]) => juara.get(m.id).el), wadah = $('#juara'); if (urut.some((el, i) => wadah.children[i] !== el)) { wadah.append(...urut); if (!diam) for (const [k, x] of juara) { const a = dulu.get(k), b = x.el.getBoundingClientRect().left; if (a !== undefined && a !== b) x.el.animate([{ transform: `translateX(${a - b}px)` }, { transform: 'none' }], { duration: 720, easing: LEMBUT }); } }
+  }
+  $('#periode').addEventListener('change', hitung);
+
+  /* Jadwal dan gudang -------------------------------------------------------------------------------------- */
+  Raut.calendar('#kalender', { heading: 2, events: [
+    { date: hari(-9), time: '08:00', title: 'Cetak jeli 40 loyang', color: '--rt-s2' }, { date: hari(-6), time: '09:00', title: 'Icip rasa baru', color: '--rt-s1' }, { date: hari(-3), time: '10:30', title: 'Servis kulkas', color: '--rt-s3' },
+    { date: hari(0), time: '06:00', title: 'Belanja pasar', color: '--rt-s3' }, { date: hari(0), time: '20:30', title: 'Icip alpukat kerok', color: '--rt-s1' }, { date: hari(2), time: '08:00', title: 'Cincau dadakan', color: '--rt-s2' },
+    { date: hari(4), time: '14:00', title: 'Kelas bikin jeli', color: '--rt-s5' }, { date: hari(8), title: 'Gerobak ke Lembang', color: '--rt-s2' }, { date: hari(11), time: '09:00', title: 'Tutup buku', color: '--rt-s1' },
+  ] });
+  const bulan = Array.from({ length: 6 }, (_, i) => new Intl.DateTimeFormat('id', { month: 'short' }).format(new Date(kini.getFullYear(), kini.getMonth() - 5 + i, 1)));
+  Raut.chart('#arus', { type: 'stacked', unit: ' porsi', labels: bulan, series: [{ name: 'Tape', data: [320, 280, 410, 360, 300, 420] }, { name: 'Cincau', data: [180, 240, 160, 220, 260, 200] }, { name: 'Cendol', data: [120, 90, 150, 110, 140, 95] }, { name: 'Kolang-kaling', data: [140, 110, 180, 90, 120, 130] }, { name: 'Selasih', data: [60, 110, 80, 90, 40, 30] }] });
+
+  /* Pesanan baru -------------------------------------------------------------------------------------------- */
+  $('#f-nama').append(...ORANG.map(([t]) => new Option(t, t))); $('#f-menu').append(...MENU.map((m, i) => h('label.rt-card.rt-card--pick', { dataset: { rasa: m.rasa } }, h('input.rt-sr', { type: 'radio', name: 'menu', value: m.nama, checked: !i }), gambarGelas(m.gelas), m.nama)));
+  const form = $('#form-pesanan'), taksir = () => { const v = (menu(form.menu.value)?.harga || 0) * form.gelas.value; $('#f-total').textContent = v > 0 ? rupiah(v) : '–'; }; for (const n of ['input', 'change']) form.addEventListener(n, taksir); taksir();
+  form.addEventListener('rt:submit', (e) => {
+    e.preventDefault(); // datanya diurus di sini, formulirnya nggak perlu terkirim
+    const { nama, menu: rasa, gelas } = e.detail.data, r = { id: `KY-${++nomor}`, nama, foto: ORANG.find((x) => x[0] === nama)[1], menu: rasa, gelas: +gelas, total: gelas * menu(rasa).harga, status: 'Antre', tanggal: hari(0) };
+    grid.add(r); gantung(r); susun(); hitung(); Raut.close('#pesanan-baru'); form.reset(); taksir(); location.hash = 'dapur';
+    Raut.toast.success({ title: `${r.id} udah digantung`, text: `${gelas} ${rasa} buat ${nama.split(' ')[0]}`, action: { text: 'Batalin', run: () => { copot(r); grid.remove(r.id); susun(); hitung(); } } });
+  });
+
+  /* Pindah layar lewat alamat, jadi tombol kembali di browser tetap jalan ------------------------------------- */
+  const JUDUL = { dapur: 'Dapur', pesanan: 'Pesanan', jadwal: 'Jadwal', gudang: 'Gudang' };
+  function pindah() {
+    layar = JUDUL[location.hash.slice(1)] ? location.hash.slice(1) : 'dapur'; for (const k in JUDUL) $(`#v-${k}`).hidden = k !== layar;
+    for (const a of $$('#navigasi a[href^="#"], #dok a')) { if (a.hash === `#${layar}`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+    $(layar === 'gudang' ? '#rak-sana' : '#rak-sini').append($('#rak')); $('#judul').textContent = JUDUL[layar]; document.title = `${JUDUL[layar]} · Kenyal`; $('#isi').scrollTop = 0; if (layar === 'dapur') susun();
+  }
+  addEventListener('hashchange', () => { pindah(); $('#isi').focus({ preventScroll: true }); });
+
+  Raut.command('#palet', { placeholder: 'Cari tiket, orang, atau perintah', items: [
+    { group: 'Suruh', items: [
+      { text: 'Pesanan baru', icon: 'plus', keywords: 'buat tambah order', run: () => Raut.open('#pesanan-baru') }, { text: 'Masak tiket paling lama', icon: 'fire', keywords: 'mulai koki', run: () => { location.hash = 'dapur'; const t = tiket.toSorted((a, b) => b.menit - a.menit)[0]; if (t) masak(t); } },
+      { text: 'Antar semua yang siap', icon: 'moped', keywords: 'kirim kurir', run: antar }, { text: 'Buka atau tutup dapur', icon: 'moon', keywords: 'tidur libur', run: () => { location.hash = 'dapur'; setBuka(!buka); } },
+      { text: 'Ekspor semua pesanan', icon: 'download-simple', keywords: 'csv unduh', run: () => grid.exportCsv() }, { text: 'Ganti terang atau gelap', icon: 'circle-half', keywords: 'tema dark light', run: () => Raut.theme.toggle() },
+    ] },
+    { group: 'Buka', items: Object.entries({ dapur: 'cooking-pot', pesanan: 'receipt', jadwal: 'calendar-dots', gudang: 'warehouse' }).map(([k, ic]) => ({ text: JUDUL[k], icon: ic, run: () => { location.hash = k; } })).concat({ text: 'Pengaturan', icon: 'gear-six', href: 'pengaturan.html' }) },
+    { group: 'Tiket', items: awal.slice(0, 400).map((r) => ({ text: `${r.id} ${r.nama}`, note: `${r.gelas} ${r.menu}`, icon: 'receipt', hidden: true, run: () => { location.hash = 'pesanan'; grid.search.value = r.id; grid.search.dispatchEvent(new Event('input', { bubbles: true })); } })) },
+  ] });
+  $('#warung').addEventListener('rt:select', (e) => Raut.toast(`Pindah ke dapur ${e.detail.value}`));
+
+  aktif.filter((r) => r.status === 'Antre').forEach((r, i) => gantung(r, [13, 9, 6, 3, 1][i])); aktif.filter((r) => r.status === 'Dimasak').forEach((r, i) => kerjakan(koki[i], r, [0.62, 0.25][i])); aktif.filter((r) => r.status === 'Siap').forEach((r) => taruh(r));
+  pindah(); susun(); hitung(); koki.forEach(laporkan);
+});
+</script>
+</body>
+</html>

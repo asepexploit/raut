@@ -1,0 +1,49 @@
+/* ==========================================================================
+   Slider
+   <input type="range" class="rt-slider" data-rt="slider">
+   Jempolnya berwajah: mengantuk di angka kecil, girang di angka besar.
+   Rentang dua ujung: .rt-range berisi dua .rt-slider. --plain tanpa wajah.
+   ========================================================================== */
+.rt-slider {
+  --_v: var(--rt-v, 50%); --_track: 16px; --_thumb: 34px; --_shine: 10px;
+  --_milk: radial-gradient(90% 78% at 50% 108%, #fff, transparent 74%), linear-gradient(oklch(.945 .03 var(--rt-tint-h)) 0 0);
+  --_knob: inset 0 0 0 1px oklch(.5 .12 var(--rt-tint-h) / .18), inset 0 2px 1px -.5px #fff, inset 0 -3px 4px -1px oklch(.8 .06 var(--rt-tint-h) / .5), 0 5px 10px -2px oklch(.3 .12 var(--rt-tint-h) / .5);
+  appearance: none; -webkit-appearance: none; inline-size: 100%; block-size: 38px; margin: 0; background: none; cursor: pointer; outline: 0; touch-action: pan-y;
+}
+.rt-slider::-webkit-slider-runnable-track {
+  block-size: var(--_track); border-radius: 99px;
+  background: linear-gradient(oklch(1 0 0 / calc(.5 * var(--rt-gloss))) 0 22%, transparent 22%) 7px 3px / calc(var(--_v) - 14px) 50% no-repeat, linear-gradient(90deg, var(--rt-accent) var(--_v), transparent var(--_v)), var(--rt-well);
+  box-shadow: var(--rt-sink-1);
+}
+.rt-slider::-moz-range-track { block-size: var(--_track); border-radius: 99px; background: var(--rt-well); box-shadow: var(--rt-sink-1); }
+.rt-slider::-moz-range-progress { block-size: var(--_track); border-radius: 99px; background: var(--rt-accent); }
+[dir="rtl"] .rt-slider::-webkit-slider-runnable-track { background: linear-gradient(270deg, var(--rt-accent) var(--_v), transparent var(--_v)), var(--rt-well); }
+.rt-slider::-webkit-slider-thumb {
+  appearance: none; -webkit-appearance: none; inline-size: var(--_thumb); block-size: var(--_thumb); margin-block-start: calc((var(--_track) - var(--_thumb)) / 2); border: 0; border-radius: 50%;
+  background: var(--rt-muka, var(--rt-muka-biasa)) center / 118% no-repeat, var(--rt-glint) 18% 10% / var(--_shine) auto no-repeat, var(--_milk); box-shadow: var(--_knob);
+  transition: scale var(--rt-t-4) var(--rt-spring), rotate var(--rt-t-3) var(--rt-ease);
+}
+.rt-slider::-moz-range-thumb { inline-size: var(--_thumb); block-size: var(--_thumb); border: 0; border-radius: 50%; background: var(--rt-muka, var(--rt-muka-biasa)) center / 118% no-repeat, var(--_milk); box-shadow: var(--_knob); transition: scale var(--rt-t-4) var(--rt-spring); }
+.rt-slider[data-level="low"] { --rt-muka: var(--rt-muka-tidur); } .rt-slider[data-level="high"] { --rt-muka: var(--rt-muka-girang); }
+.rt-slider:active { --rt-muka: var(--rt-muka-kaget); }
+.rt-slider--lg { --_track: 30px; --_thumb: 74px; --_shine: 24px; block-size: 82px; }
+.rt-slider--plain { --rt-muka: radial-gradient(circle, var(--rt-accent) 0 17%, transparent 18%) !important; }
+.rt-slider:hover::-webkit-slider-thumb { scale: 1.1; }
+.rt-slider:active::-webkit-slider-thumb { scale: 1.2 1.1; rotate: calc(var(--rt-tilt, 0) * 1deg); }
+.rt-slider:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--rt-on-focus, var(--rt-focus)); outline-offset: 3px; }
+.rt-slider:focus-visible::-moz-range-thumb { outline: 3px solid var(--rt-on-focus, var(--rt-focus)); outline-offset: 3px; }
+.rt-slider:focus-visible { outline: 0; }
+.rt-slider:disabled { opacity: .5; filter: saturate(.4); cursor: not-allowed; }
+
+.rt-slider-ticks { display: flex; justify-content: space-between; padding-inline: 17px; font-size: var(--rt-text-xs); font-weight: 600; color: var(--rt-on-3, var(--rt-ink-3)); font-variant-numeric: tabular-nums; }
+.rt-slider-ticks > * { inline-size: 0; display: flex; justify-content: center; white-space: nowrap; }
+
+.rt-range { position: relative; block-size: 38px; --_a: var(--rt-a, 25%); --_b: var(--rt-b, 75%); }
+.rt-range::before, .rt-range::after { content: ""; position: absolute; inset-block-start: 11px; block-size: 16px; border-radius: 99px; }
+.rt-range::before { inset-inline: 0; background: var(--rt-well); box-shadow: var(--rt-sink-1); }
+.rt-range::after { inset-inline: var(--_a) calc(100% - var(--_b)); background: var(--j-body); box-shadow: var(--j-thin); }
+.rt-range > input { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.rt-range > .rt-slider::-webkit-slider-runnable-track { background: none; box-shadow: none; }
+.rt-range > .rt-slider::-moz-range-track, .rt-range > .rt-slider::-moz-range-progress { background: none; box-shadow: none; }
+.rt-range > .rt-slider::-webkit-slider-thumb { pointer-events: auto; }
+.rt-range > .rt-slider::-moz-range-thumb { pointer-events: auto; }

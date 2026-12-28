@@ -1,0 +1,30 @@
+{
+  "name": "raut-ui",
+  "version": "1.0.0",
+  "description": "UI that gets moody. Chewy, accessible components for plain HTML, CSS and JavaScript, with no runtime dependencies.",
+  "keywords": ["ui", "components", "component-library", "design-system", "css", "vanilla-js", "no-dependencies", "accessibility", "dark-mode", "animation", "spring", "kawaii"],
+  "homepage": "https://asepexploit.github.io/raut/",
+  "repository": { "type": "git", "url": "git+https://github.com/asepexploit/raut.git" },
+  "bugs": "https://github.com/asepexploit/raut/issues",
+  "type": "module",
+  "license": "MIT",
+  "main": "dist/raut.js",
+  "module": "dist/raut.esm.js",
+  "style": "dist/raut.css",
+  "exports": {
+    ".": { "import": "./dist/raut.esm.js", "default": "./dist/raut.js" },
+    "./css": "./dist/raut.css",
+    "./dist/*": "./dist/*",
+    "./src/*": "./src/*"
+  },
+  "files": ["dist", "src", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs --watch",
+    "gambar": "node tools/gambar.mjs",
+    "potret": "node tools/potret.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

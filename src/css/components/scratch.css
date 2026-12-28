@@ -1,0 +1,10 @@
+/* ==========================================================================
+   Kartu gosok   .rt-scratch[data-rt="scratch"] [data-label] [data-at="0.5"]
+   ========================================================================== */
+.rt-scratch { --j: var(--rt-accent); --j-on: oklch(from var(--j) calc(.22 + .78 * clamp(0, (.62 - l) * 999, 1)) calc(.08 * clamp(0, (l - .62) * 999, 1)) h); --rt-foil-lit: oklch(from var(--j) calc(l + .13) c calc(h + 14)); --_foil-on: var(--j-on); position: relative; isolation: isolate; display: grid; min-block-size: 150px; border-radius: var(--rt-r-xl); corner-shape: squircle; overflow: clip; background: var(--rt-surface); box-shadow: var(--rt-raise-2); }
+.rt-scratch > :first-child { display: grid; place-content: center; justify-items: center; gap: 4px; padding: 24px; text-align: center; outline: 0; }
+.rt-scratch__foil { position: absolute; inset: 0; z-index: 1; inline-size: 100%; block-size: 100%; border-radius: inherit; corner-shape: inherit; touch-action: none; cursor: grab; } .rt-scratch[data-on] .rt-scratch__foil { cursor: grabbing; }
+.rt-scratch[data-open] .rt-scratch__foil { pointer-events: none; }
+.rt-scratch[data-open] > :first-child { animation: rt-goyang var(--rt-t-4) var(--rt-ease); }
+.rt-scratch__key { --rt-on-focus: var(--_foil-on); position: absolute; z-index: 2; inset-block-end: 11px; inset-inline-end: 11px; } .rt-scratch__key[hidden] { display: none; }
+.rt-scratch__key:focus-visible { --_shadow: var(--j-depth), 0 0 0 8px oklch(from var(--_foil-on) calc(1 - l) .06 h / .55); } /* lingkaran lawan warna, supaya cincinnya tetap jelas di garis foil yang terang */

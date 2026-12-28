@@ -1,0 +1,21 @@
+/* ==========================================================================
+   Obrolan   .rt-chat[data-rt="chat"] > .rt-chat__log > .rt-bubble [--me | --typing]
+   ========================================================================== */
+.rt-chat { display: flex; flex-direction: column; min-block-size: 0; min-inline-size: 0; }
+.rt-chat__log { flex: 1; min-block-size: 0; display: flex; flex-direction: column; gap: 5px; padding: 18px 16px 14px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--rt-line-2) transparent; outline-offset: -3px; }
+.rt-chat__log > .rt-bubble:first-child { margin-block-start: auto; }
+.rt-chat__form { display: flex; align-items: center; gap: 9px; padding: 9px 12px 15px; } .rt-chat__form > .rt-input { flex: 1; }
+.rt-chat__day { align-self: center; padding: 2px 12px; border-radius: 99px; background: var(--rt-on-soft, var(--rt-wash-2)); font-size: var(--rt-text-xs); font-weight: 650; color: var(--rt-on-2, var(--rt-ink-2)); margin-block: 6px; }
+.rt-bubble {
+  position: relative; align-self: flex-start; max-inline-size: min(78%, 420px); padding: 10px 17px 12px; --_q: calc(19px * var(--rt-squircle)); border-radius: var(--_q); border-end-start-radius: 8px; background: var(--rt-control); color: var(--rt-ink); box-shadow: var(--rt-raise-1); font-size: var(--rt-text-md); line-height: 1.45; overflow-wrap: anywhere; transform-origin: 0 100%;
+}
+.rt-bubble > b { display: block; font-size: var(--rt-text-xs); font-weight: 800; color: var(--rt-accent-ink); }
+.rt-bubble > .rt-muka { --rt-face: 34px; position: absolute; inset-block-end: -5px; inset-inline-start: -42px; } .rt-bubble:has(> .rt-muka) { margin-inline-start: 42px; }
+.rt-bubble--me { align-self: flex-end; border-radius: var(--_q); border-end-end-radius: 8px; background: var(--rt-glint) 9px 5px / calc(15px * var(--rt-gloss)) auto no-repeat, var(--j-body, var(--rt-accent)); color: var(--j-on, var(--rt-on-accent)); box-shadow: var(--j-thin); padding-inline: 20px 18px; transform-origin: 100% 100%; }
+.rt-bubble[data-in] { animation: rt-balon var(--rt-t-4) var(--rt-spring) backwards; } @keyframes rt-balon { from { opacity: 0; scale: .2 .3; } 26% { opacity: 1; } }
+.rt-bubble + .rt-bubble:not(.rt-bubble--me), .rt-bubble--me + .rt-bubble--me { margin-block-start: 0; } .rt-bubble--me + .rt-bubble:not(.rt-bubble--me), .rt-bubble:not(.rt-bubble--me) + .rt-bubble--me { margin-block-start: 9px; }
+.rt-bubble__time { display: block; margin-block-start: 1px; font-size: var(--rt-text-2xs); opacity: .84; font-variant-numeric: tabular-nums; }
+.rt-bubble__react { position: absolute; inset-block-end: -13px; inset-inline-end: 10px; display: inline-flex; align-items: center; gap: 3px; padding-block: 2px; padding-inline: 3px 8px; border-radius: 99px; background: var(--rt-float); color: var(--rt-ink); box-shadow: var(--rt-raise-1); font-size: 12px; font-weight: 800; } .rt-bubble__react > .rt-muka { --rt-face: 21px; } .rt-bubble:has(> .rt-bubble__react) { margin-block-end: 15px; }
+.rt-bubble--typing { padding: 14px 17px 16px; } .rt-bubble--typing > span { display: flex; gap: 5px; } .rt-bubble--typing > span > i { inline-size: 9px; block-size: 9px; border-radius: 50%; background: var(--rt-accent); animation: rt-ketik .95s ease-in-out infinite; } .rt-bubble--typing i:nth-child(2) { animation-delay: .13s; } .rt-bubble--typing i:nth-child(3) { animation-delay: .26s; }
+@keyframes rt-ketik { 0%, 70%, 100% { translate: 0 0; scale: 1; } 28% { translate: 0 -9px; scale: .9 1.14; } 52% { translate: 0 1px; scale: 1.24 .76; } }
+@media (prefers-reduced-motion: reduce) { .rt-bubble--typing > span > i { animation: rt-napas 1.6s ease-in-out infinite; } }

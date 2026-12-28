@@ -1,0 +1,37 @@
+/* ==========================================================================
+   Timeline   ol.rt-timeline > li.rt-timeline__item[data-state="done | now | next"]
+   .rt-timeline--row  mendatar bila wadah cukup lebar
+   ========================================================================== */
+.rt-timeline { display: grid; min-inline-size: 0; }
+.rt-timeline__item { position: relative; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 0 16px; padding-block-end: 26px; }
+.rt-timeline__item:last-child { padding-block-end: 0; }
+/* Sedotan yang terisi sampai langkah sekarang */
+.rt-timeline__item::before { content: ""; position: absolute; inset-block: 34px -4px; inset-inline-start: 14px; inline-size: 10px; background: var(--rt-well); box-shadow: inset 2px 0 2px -1px var(--rt-sunk), inset -1px 0 0 var(--rt-line); }
+.rt-timeline__item:last-child::before { display: none; }
+.rt-timeline__item[data-state="done"]::before { background: linear-gradient(90deg, oklch(1 0 0 / calc(.45 * var(--rt-gloss))) 0 3px, transparent 3px) 2px 0 no-repeat, var(--rt-accent); box-shadow: none; }
+.rt-timeline__item[data-state="now"]::before { background: linear-gradient(var(--rt-accent), var(--rt-accent-lit) 34%, transparent 34.5%), var(--rt-well); }
+.rt-timeline__node { position: relative; z-index: 1; display: grid; place-items: center; inline-size: 38px; block-size: 38px; border-radius: 50%; background: var(--rt-control); color: var(--rt-ink-2); box-shadow: var(--rt-raise-1); font-size: 15px; font-weight: 850; font-variant-numeric: tabular-nums; }
+.rt-timeline__node > .rt-avatar { --_s: 38px; } .rt-timeline__node > .rt-muka { --rt-face: 38px; }
+.rt-timeline__item[data-state="done"] .rt-timeline__node { background: var(--rt-glint) 18% 11% / calc(12px * var(--rt-gloss)) auto no-repeat, radial-gradient(92% 78% at 50% 108%, var(--rt-accent-lit), transparent 74%), var(--rt-accent); color: var(--rt-on-accent); box-shadow: inset 0 0 0 1px oklch(from var(--rt-accent-deep) l c h / .3), inset 0 1.5px 1px -.5px oklch(1 0 0 / calc(.66 * var(--rt-gloss))), 0 4px 7px -3px var(--rt-accent-deep); }
+.rt-timeline__item[data-state="now"] .rt-timeline__node { color: var(--rt-accent-ink); box-shadow: inset 0 0 0 4px var(--rt-accent), 0 0 0 5px var(--rt-accent-soft-2); animation: rt-napas 1.7s ease-in-out infinite; }
+.rt-timeline__item[data-state="next"] .rt-timeline__node { background: var(--rt-well); box-shadow: var(--rt-sink-1); color: var(--rt-ink-3); }
+.rt-timeline__node--dot { inline-size: 20px; block-size: 20px; margin: 9px; font-size: 0; }
+.rt-timeline__item:has(.rt-timeline__node--dot)::before { inset-block: 24px -14px; }
+.rt-timeline__body { padding-block-start: 7px; min-inline-size: 0; }
+.rt-timeline__title { font-weight: 800; line-height: 1.4; }
+.rt-timeline__item[data-state="next"] .rt-timeline__title { color: var(--rt-on-2, var(--rt-ink-2)); font-weight: 650; }
+.rt-timeline__time { font-size: var(--rt-text-sm); color: var(--rt-on-3, var(--rt-ink-3)); font-variant-numeric: tabular-nums; }
+.rt-timeline__text { margin-block-start: 3px; font-size: var(--rt-text-md); color: var(--rt-on-2, var(--rt-ink-2)); text-wrap: pretty; }
+.rt-timeline__body > .rt-card { margin-block-start: 12px; }
+@media (hover: hover) { .rt-timeline__item:hover > .rt-timeline__node { animation: rt-goyang var(--rt-t-4) var(--rt-ease); } }
+
+.rt-timeline-wrap { container: rt-timeline / inline-size; }
+@container rt-timeline (min-width: 620px) {
+  .rt-timeline--row { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .rt-timeline--row .rt-timeline__item { display: block; padding-block: 0; padding-inline: 0 16px; }
+  .rt-timeline--row .rt-timeline__item::before { inset-block: 14px auto; inset-inline: 34px -4px; inline-size: auto; block-size: 10px; box-shadow: inset 0 2px 2px -1px var(--rt-sunk); }
+  .rt-timeline--row .rt-timeline__item[data-state="done"]::before { background: linear-gradient(oklch(1 0 0 / calc(.45 * var(--rt-gloss))) 0 3px, transparent 3px) 0 2px no-repeat, var(--rt-accent); box-shadow: none; }
+  .rt-timeline--row .rt-timeline__item[data-state="now"]::before { background: linear-gradient(90deg, var(--rt-accent), var(--rt-accent-lit) 34%, transparent 34.5%), var(--rt-well); }
+  .rt-timeline--row .rt-timeline__body { padding-block-start: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .rt-timeline__item .rt-timeline__node { animation: none !important; } }

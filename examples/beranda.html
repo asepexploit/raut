@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="id" data-rasa="stroberi" data-rt-store="kenyal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Warung Kenyal · Es jeli yang ngelawan</title>
+<meta name="description" content="Racik es jelimu sendiri: pilih kuahnya, lempar isinya, kasih nama gelasnya.">
+<link rel="icon" href="../docs/assets/logo.svg" type="image/svg+xml">
+<script>/* Pasang mode tersimpan sebelum halaman digambar */
+try{var m=function(k){return JSON.parse(localStorage.getItem(k)||'{}').mode},t=m('raut-theme:kenyal')||m('raut-theme:kenyal-dapur')||m('raut-theme');if(t&&t!=='system')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../dist/raut.min.css">
+<link rel="stylesheet" href="../dist/raut-icons.css">
+<script src="../dist/raut.min.js" defer></script>
+<script src="kenyal.js" defer></script>
+<style>
+  html { scroll-padding-top: 104px; }
+  .besar { font-family: var(--rt-font-display); font-weight: 400; font-size: clamp(3rem, 1.4rem + 6.6vw, 7rem); line-height: .9; letter-spacing: -.035em; text-wrap: balance; }
+  .bagian { padding-block: clamp(96px, 11vw, 168px) 0; }
+  .bagian > .rt-container > header { max-width: 780px; margin-bottom: clamp(36px, 4.6vw, 64px); }
+  .bagian > .rt-container > header > p { margin-top: clamp(16px, 1.8vw, 26px); max-width: 30em; font-size: clamp(1.0625rem, .95rem + .45vw, 1.3125rem); font-weight: 550; color: var(--rt-ink-2); text-wrap: pretty; }
+
+  .nav { position: sticky; top: 0; z-index: 30; height: 0; }
+
+  /* Pembuka: gelas berdiri di tengah nama --------------------------------------------------- */
+  .buka { position: relative; isolation: isolate; display: grid; grid-template: auto 1fr auto / minmax(0, 1fr); min-height: max(100svh, 740px); padding-block: 112px 28px; overflow: clip; color: var(--rt-wall-ink); transition: color .6s; }
+  .dinding { position: absolute; inset: 0; z-index: -2; background: radial-gradient(46% 60% at 50% 52%, light-dark(oklch(1 0 0 / .6), oklch(from var(--rt-accent) l c h / .4)), transparent), var(--rt-wall); }
+  .buka__atas { display: flex; justify-content: space-between; gap: 24px 40px; width: 100%; }
+  .buka__atas h1 { max-width: 9.5em; font: 400 clamp(1.75rem, 2.7vw, 2.875rem)/1 var(--rt-font-display); letter-spacing: -.025em; text-wrap: balance; }
+  .buka__atas p { max-width: 21em; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.42; font-weight: 600; text-wrap: pretty; }
+
+  .papan { --g: clamp(110px, min(21vw, 35svh), 330px); position: relative; display: flex; align-items: flex-end; justify-content: center; gap: calc(var(--g) * .13); min-height: calc(var(--g) * 1.42); padding-inline: 1vw; }
+  .papan__huruf { flex: 1 1 0; display: flex; justify-content: flex-end; min-width: 0; font: 400 clamp(6rem, 18.3vw, 22rem)/.8 var(--rt-font-display); letter-spacing: -.02em; padding-bottom: .075em; user-select: none; -webkit-user-select: none; }
+  .papan__huruf:last-child { justify-content: flex-start; }
+  .papan__huruf > span {
+    --j: light-dark(var(--huruf-terang), var(--huruf-gelap)); flex: none; padding: .06em .04em .1em; margin: -.06em -.04em -.1em; color: transparent; transform-origin: 50% 90%; transition: scale var(--rt-t-4) var(--rt-spring), rotate var(--rt-t-4) var(--rt-spring); cursor: pointer;
+    background: radial-gradient(90% 46% at 50% 88%, oklch(from var(--j) calc(l + .13) calc(c * 1.05) calc(h + 12)), transparent 78%), linear-gradient(oklch(from var(--j) calc(l - .03) c h) 20%, var(--j) 62%); -webkit-background-clip: text; background-clip: text;
+    filter: drop-shadow(0 .012em 0 oklch(from var(--j) calc(l - .15) c h)) drop-shadow(0 .05em .04em oklch(from var(--j) calc(l - .2) c h / .4));
+  }
+  .papan__huruf > span:hover { scale: 1.07 .92; } .papan__huruf > span:nth-child(2):hover { rotate: -4deg; } .papan__huruf > span:active { scale: 1.16 .76; }
+
+  .gelas { --isi: 30; --lengkung: 0 0 calc(var(--g) * .33) calc(var(--g) * .33); position: relative; z-index: 1; flex: none; width: var(--g); height: calc(var(--g) * 1.3); margin-bottom: 8px; transform-origin: 50% 100%; }
+  .gelas__sedotan { position: absolute; z-index: -1; right: 17%; bottom: 14%; width: 9.5%; height: 112%; border-radius: 99px; transform-origin: 50% 100%; rotate: 12deg; background: linear-gradient(90deg, oklch(1 0 0 / .55), transparent 40% 70%, oklch(0 0 0 / .14)), repeating-linear-gradient(-38deg, #fff 0 14px, var(--rt-stroberi) 14px 28px); }
+  .gelas__badan { position: absolute; inset: 0; border-radius: var(--lengkung); background: oklch(1 0 0 / .26); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+  .gelas__badan::before { content: ""; position: absolute; inset: calc(var(--g) * -.028) calc(var(--g) * -.022) auto; height: calc(var(--g) * .056); border-radius: 99px; background: oklch(1 0 0 / .72); box-shadow: 0 3px 5px -2px oklch(from var(--rt-accent) calc(l - .25) c h / .45); }
+  .gelas__kuah { position: absolute; inset: 0 calc(var(--g) * .035) calc(var(--g) * .035); border-radius: var(--lengkung); overflow: clip; pointer-events: none; }
+  .gelas__kuah > i { --j: var(--rt-accent); position: absolute; inset: auto -16% -10%; height: calc((var(--isi) + 10) * 1%); transform-origin: 50% 0; transition: height 1.1s var(--rt-spring-soft), --j .5s; background: linear-gradient(oklch(from var(--j) calc(l + .06) c h / .92), oklch(from var(--j) calc(l - .07) c calc(h - 6))); }
+  .gelas__kuah > i::before { content: ""; position: absolute; inset: -13px 0 auto -120px; height: 14px; background: oklch(from var(--j) calc(l + .06) c h / .92); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0 7Q15 -5 30 7T60 7T90 7T120 7V14H0Z'/%3E%3C/svg%3E") 0 0 / 120px 100%; animation: ombak 2.6s linear infinite; will-change: transform; }
+  .gelas__kuah--depan > i { opacity: .22; }
+  @keyframes ombak { to { transform: translateX(120px); } }
+  @media (prefers-reduced-motion: reduce) { .gelas__kuah > i, .gelas__kuah > i::before { animation: none; transition: none; } }
+  .gelas__isi { position: absolute; inset: 0 calc(var(--g) * .035) calc(var(--g) * .035); border-radius: var(--lengkung); min-height: 0; overflow: visible; }
+  .gelas__isi > .rt-face { --rt-face: calc(var(--g) * .272); }
+  .es { width: calc(var(--g) * .17); aspect-ratio: 1; border-radius: 30%; background: var(--rt-glint) 16% 12% / 46% auto no-repeat, linear-gradient(145deg, oklch(1 0 0 / .85), oklch(1 0 0 / .3) 60%, oklch(1 0 0 / .6)); box-shadow: inset 0 0 0 1.5px oklch(1 0 0 / .8), 0 3px 6px -3px oklch(.3 .1 var(--rt-tint-h) / .4); }
+  .gelas__kaca { position: absolute; inset: 0; border: calc(var(--g) * .035) solid oklch(1 0 0 / .62); border-top: 0; border-radius: var(--lengkung); pointer-events: none; box-shadow: inset 0 -14px 26px -10px oklch(1 0 0 / .7), 0 26px 34px -22px oklch(from var(--rt-accent) calc(l - .25) c h / .8); }
+  .gelas__kaca::before, .gelas__kaca::after { content: ""; position: absolute; left: 6.5%; width: 5.4%; border-radius: 99px; background: #fff; }
+  .gelas__kaca::before { top: 9%; height: 44%; } .gelas__kaca::after { top: 57%; height: 5%; }
+  .gelas__nama { position: absolute; left: 54%; top: 9%; translate: -50% 0; max-width: 92%; --rt-sticker: calc(var(--g) * .165); --j: light-dark(var(--huruf-terang), var(--rt-stroberi)); pointer-events: none; white-space: nowrap; }
+  .gelas__nama small { display: block; font: 800 .34em/1 var(--rt-font); letter-spacing: 0; color: oklch(.3 .05 20); }
+
+  .meja { z-index: 2; width: min(1240px, calc(100% - 32px)); margin-inline: auto; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(230px, .62fr); gap: 22px 38px; align-items: center; padding: 20px 26px 28px; border-radius: 40px; }
+  .meja h2 { font-size: var(--rt-text-md); font-weight: 800; }
+  .meja__kuah { display: grid; justify-items: start; gap: 12px; } .meja__kuah .rt-react > label { opacity: 1 !important; filter: none !important; } .meja__kuah .rt-react > label:not(:has(:checked)) > .rt-face { scale: .82; } .meja__kuah .rt-react { --rt-face: 42px; background: var(--rt-well); box-shadow: var(--rt-sink-1); }
+  .meja__manis { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; width: 100%; font-weight: 750; }
+  .meja__isi { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px; }
+  .topping { position: relative; display: grid; justify-items: center; gap: 5px; padding: 8px 0 7px; border: 0; border-radius: 22px; corner-shape: squircle; background: none; color: inherit; font: 700 var(--rt-text-sm)/1.1 var(--rt-font); cursor: pointer; --rt-face: min(60px, 88%); transition: scale var(--rt-t-4) var(--rt-spring), background-color var(--rt-t-2); }
+  .topping:hover { background: var(--rt-wash); } .topping:active { scale: 1.08 .84; transition-duration: 60ms; } .topping:focus-visible { outline: 3px solid var(--rt-focus); } .topping > .rt-count { position: absolute; top: 2px; right: 6px; }
+  .meja__alat { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+  .meja__akhir { display: grid; gap: 13px; } .meja__akhir > .rt-row { flex-wrap: nowrap; justify-content: space-between; } .meja__akhir output { font: 400 1.875rem/1 var(--rt-font-display); letter-spacing: -.02em; white-space: nowrap; }
+
+  /* Dua pita bersilang */
+  .pita { position: relative; z-index: 3; overflow-x: clip; height: clamp(150px, 15vw, 214px); } .pita > .rt-marquee { position: absolute; inset: 50% -30px auto; } .pita > :first-child { rotate: 3deg; translate: 0 -50%; } .pita > :last-child { rotate: -2.4deg; translate: 0 -50%; box-shadow: 0 14px 22px -14px oklch(.3 .1 20 / .5); }
+
+  /* Menu ------------------------------------------------------------------------------------- */
+  .menu { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 92px 18px; padding-top: 74px; }
+  .minum { position: relative; display: grid; align-content: end; padding: 0 22px 20px; min-height: 350px; border-radius: 42px; corner-shape: squircle; background: radial-gradient(70% 60% at 50% 22%, light-dark(oklch(1 0 0 / .62), oklch(from var(--rt-accent) l c h / .5)), transparent), var(--rt-wall); color: var(--rt-wall-ink); --rt-on-focus: var(--rt-wall-ink); }
+  .minum[hidden] { display: none; }
+  .minum h3 { font: 400 1.875rem/1 var(--rt-font-display); letter-spacing: -.025em; } .minum p { min-height: 2.9em; margin-top: 7px; font-weight: 600; line-height: 1.38; text-wrap: pretty; }
+  .minum__kaki { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; font-size: 1.125rem; font-weight: 800; }
+  .gl { position: relative; display: block; width: 176px; margin: -74px auto 10px; transform-origin: 50% 96%; transition: rotate var(--rt-t-4) var(--rt-spring), translate var(--rt-t-4) var(--rt-spring), scale var(--rt-t-4) var(--rt-spring); }
+  .gl { --teduh: oklch(from var(--rt-accent) calc(l - .25) c h / .4); } .gl > svg { display: block; width: 100%; overflow: visible; } .gl__teduh { transform-box: fill-box; transform-origin: center; transition: opacity var(--rt-t-4) var(--rt-ease), scale var(--rt-t-4) var(--rt-spring); }
+  .gl > .rt-face { --rt-face: 62%; position: absolute; left: 19%; top: 41%; } .gl .rt-face__body, .gl .rt-face__cast { display: none; }
+  .minum:hover .gl { translate: 0 -16px; rotate: -6deg; scale: 1.06; } .minum:hover .gl__teduh { opacity: .5; scale: .78 1; } .minum:nth-child(even):hover .gl { rotate: 6deg; }
+  @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .minum, .tanya__kiri, .peta, .sewa > * { animation: naik linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; } @keyframes naik { from { transform: translateY(110px) rotate(2.5deg) scale(.94); } } } }
+
+  /* Kuis -------------------------------------------------------------------------------------- */
+  .tanya { margin: clamp(110px, 12vw, 180px) clamp(8px, 1.3vw, 20px) 0; padding-block: clamp(64px, 8vw, 116px); border-radius: clamp(40px, 5vw, 84px); corner-shape: squircle; }
+  .tanya > .rt-container { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; } .tanya__kiri p { max-width: 24em; margin-top: 34px; font-size: 1.25rem; font-weight: 550; line-height: 1.45; }
+  .tanya .rt-deck { --rt-deck-w: 340px; } .tanya .rt-deck__card { align-items: center; justify-content: space-between; padding: 40px 26px 34px; text-align: center; } .tanya .rt-deck__card b { font: 400 2.125rem/1.02 var(--rt-font-display); letter-spacing: -.025em; text-wrap: balance; }
+  .tanya .rt-deck__end { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 20px 22px 14px; background: var(--rt-surface); box-shadow: var(--rt-raise-3); color: var(--rt-ink); --rt-on: var(--rt-ink); --rt-on-2: var(--rt-ink-2); } .tanya .rt-deck__end .gl { flex: 1 1 64px; width: auto; min-height: 0; aspect-ratio: 200 / 250; margin: 24px 0 10px; } .tanya .rt-deck__end .rt-h1 { font-size: 2.5rem; text-wrap: balance; }
+
+  /* Peta --------------------------------------------------------------------------------------- */
+  .peta { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 380px; border-radius: 52px; corner-shape: squircle; overflow: clip; background: var(--rt-wall); }
+  .peta__gambar { position: relative; min-height: 480px; } .peta__gambar > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pin { position: absolute; left: var(--x); top: var(--y); translate: -50% -100%; display: grid; justify-items: center; padding: 0; border: 0; background: none; color: var(--rt-ink); font: 800 var(--rt-text-md)/1 var(--rt-font); cursor: pointer; --rt-face: 78px; transition: scale var(--rt-t-4) var(--rt-spring); transform-origin: 50% 100%; }
+  .pin > span { margin-top: -5px; padding: 7px 14px 9px; border-radius: 99px; background: var(--rt-float); box-shadow: var(--rt-raise-2); } .pin[aria-pressed="true"] > span { background: var(--rt-ink); color: var(--rt-bg); box-shadow: none; } .pin:hover, .pin[aria-pressed="true"] { scale: 1.14; z-index: 2; } .pin:focus-visible { outline: 3px solid var(--rt-focus); outline-offset: 5px; border-radius: 24px; }
+  .peta__info { display: grid; align-content: center; gap: 14px; margin: 16px; padding: 30px 32px 36px; border-radius: 40px; corner-shape: squircle; background: var(--rt-surface); color: var(--rt-ink); box-shadow: var(--rt-raise-2); } .peta__info h3 { font: 400 2.75rem/.95 var(--rt-font-display); letter-spacing: -.03em; }
+
+  /* Gerobak ------------------------------------------------------------------------------------ */
+  .sewa { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px 60px; align-items: center; }
+  .gerobak { position: relative; } .gerobak > svg { display: block; width: 100%; overflow: visible; } .gerobak > .rt-face { --rt-face: 21%; position: absolute; } .gerobak .roda { transform-box: fill-box; transform-origin: 50% 50%; }
+  @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .gerobak > * { animation: datang linear both; animation-timeline: view(); animation-range: entry 0% cover 46%; } .gerobak .roda { animation: gelinding linear both; animation-timeline: view(); animation-range: entry 0% cover 46%; } @keyframes datang { from { translate: -46vw 0; } } @keyframes gelinding { from { rotate: -2turn; } } } }
+
+  /* Penutup: muka raksasa ngintip ---------------------------------------------------------------- */
+  .tutup { position: relative; margin-top: clamp(110px, 12vw, 180px); padding-top: clamp(70px, 8vw, 120px); display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 30px; overflow: clip; text-align: center; background: var(--rt-wall); color: var(--rt-wall-ink); border-radius: clamp(48px, 8vw, 130px) clamp(48px, 8vw, 130px) 0 0; corner-shape: squircle; }
+  .tutup > .rt-face { --rt-face: min(760px, 118vw); margin-bottom: calc(min(760px, 118vw) * -.33); }
+  .kaki { position: relative; z-index: 1; background: light-dark(var(--rt-ink), oklch(.13 .035 8)); color: light-dark(var(--rt-bg), var(--rt-ink)); padding-block: 26px 30px; font-weight: 600; --rt-on-focus: currentcolor; } .kaki a { color: inherit; }
+
+  /* Keranjang ------------------------------------------------------------------------------------- */
+  .beli { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; align-items: center; gap: 2px 14px; padding: 12px 24px; } .beli + .beli { border-top: 1.5px solid var(--rt-line); } .beli > .gl { width: 50px; margin: 0 auto; grid-row: span 2; } .beli > .gl > svg { filter: none; } .beli small { display: block; color: var(--rt-ink-2); } .beli .rt-number { width: 118px; }
+  .cap { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; padding: 18px; border-radius: 30px; corner-shape: squircle; background: var(--rt-wall); --rt-face: 100%; } .cap > span { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: oklch(from var(--rt-wall) calc(l - .08) c h / .7); font-weight: 800; color: var(--rt-wall-ink); } .cap .rt-muka { block-size: 100%; }
+
+  @media (max-width: 1080px) {
+    .buka__atas p { max-width: 17em; } .meja { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .meja > :nth-child(2) { grid-column: 1 / -1; grid-row: 1; } .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); } .peta { grid-template-columns: minmax(0, 1fr); } .sewa, .tanya > .rt-container { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* Layar tegak: gelasnya turun ke bawah nama */
+  @media (max-width: 680px), (max-width: 1080px) and (orientation: portrait) {
+    .papan { --g: clamp(150px, 46vw, 25svh); display: grid; grid-template-columns: auto auto; justify-content: center; gap: 0; padding: 26px 0 0; } .papan__huruf { grid-row: 1; font-size: 24.4vw; line-height: .9; padding: 0; } .gelas { grid-column: 1 / -1; grid-row: 2; justify-self: center; margin-top: calc(var(--g) * .06); }
+  }
+  @media (max-width: 680px) {
+    .buka { padding-block: 96px 12px; } .buka__atas { flex-direction: column; gap: 10px; } .buka__atas h1 { font-size: 2rem; } .buka__atas p { font-size: 1.0625rem; }
+    .meja { grid-template-columns: minmax(0, 1fr); width: calc(100% - 20px); padding: 16px 16px 24px; gap: 18px; border-radius: 32px; } .meja > :nth-child(2) { grid-column: auto; } .meja__isi { grid-template-columns: repeat(4, minmax(0, 1fr)); } .lega { display: none; } .meja__alat h2::first-letter { text-transform: uppercase; }
+    .menu { gap: 78px 10px; } .minum { padding: 0 14px 14px; min-height: 290px; border-radius: 30px; } .minum h3 { font-size: 1.5rem; } .minum p { font-size: var(--rt-text-sm); } .minum__kaki { font-size: 1rem; } .gl { width: 132px; }
+    .tanya .rt-deck { --rt-deck-w: 290px; } .peta { border-radius: 34px; } .peta__gambar { min-height: 380px; } .peta__info { margin: 10px; padding: 24px 22px 28px; border-radius: 26px; } .pin { --rt-face: 60px; }
+  }
+  @media (forced-colors: active) { .besar, .papan__huruf, .papan__huruf > span, .buka__atas h1, .minum h3 { forced-color-adjust: none; color: CanvasText; background: none; } .gelas, .gl, .topping > .rt-face { forced-color-adjust: none; } .minum, .peta__info, .pin > span { border: 1px solid CanvasText; } }
+</style>
+</head>
+<body class="rt">
+<a class="rt-skip" href="#utama">Langsung ke isi</a>
+
+<div class="nav">
+  <header class="rt-navbar rt-navbar--float" data-rt="navbar">
+    <div class="rt-navbar__in">
+      <a class="rt-navbar__brand" href="#utama"><i class="rt-face rt-face--flat" data-rt="face" data-shape="permen" data-mood="senang" style="--rt-face: 40px" aria-hidden="true"></i> Kenyal</a>
+      <nav class="rt-navbar__links" aria-label="Utama">
+        <a class="rt-navbar__link" href="#menu">Menu</a>
+        <a class="rt-navbar__link" href="#kuis">Bingung?</a>
+        <a class="rt-navbar__link" href="#cabang">Cabang</a>
+        <a class="rt-navbar__link" href="#gerobak">Sewa gerobak</a>
+      </nav>
+      <div class="rt-navbar__actions">
+        <button class="rt-btn rt-btn--ghost rt-btn--icon rt-btn--pill" type="button" data-rt-theme="toggle" aria-label="Mode gelap"><i class="rt-icon rt-i-circle-half" aria-hidden="true"></i></button>
+        <button class="rt-btn rt-btn--solid rt-btn--pill" type="button" id="buka-keranjang" data-rt-open="#keranjang"><i class="rt-icon rt-i-tote-simple" aria-hidden="true"></i> <span class="rt-navbar__wide">Keranjang</span> <span class="rt-btn__count" id="jumlah" hidden>0</span></button>
+        <button class="rt-navbar__toggle" type="button" aria-label="Menu"></button>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main id="utama" tabindex="-1">
+  <section class="buka rt-theme" id="racik" data-rasa="karet" aria-labelledby="judul">
+    <div class="dinding rt-theme" data-rasa="karet"></div>
+    <div class="rt-container buka__atas" style="--rt-container: 1240px">
+      <h1 id="judul">Es jeli yang ngelawan waktu dikunyah</h1>
+      <p>Pilih kuahnya, lempar isinya, kasih nama gelasnya. Sisanya kami yang ngaduk.</p>
+    </div>
+
+    <div class="papan">
+      <b class="papan__huruf" aria-hidden="true"><span>K</span><span>E</span><span>N</span></b>
+      <div class="gelas" id="gelas" aria-hidden="true">
+        <i class="gelas__sedotan"></i>
+        <div class="gelas__badan"></div>
+        <div class="gelas__kuah"><i></i></div>
+        <div class="rt-pit gelas__isi" data-rt="pit" data-upright="0.8" data-bounce="0.3"></div>
+        <div class="gelas__kuah gelas__kuah--depan"><i></i></div>
+        <div class="gelas__kaca"></div>
+        <span class="rt-sticker rt-sticker--word gelas__nama" style="--tilt: -5deg"><small>buat</small><span id="nama-gelas">kamu</span></span>
+      </div>
+      <b class="papan__huruf" aria-hidden="true"><span>Y</span><span>A</span><span>L</span></b>
+    </div>
+
+    <form class="rt-card meja" id="meja" aria-label="Racik gelasmu" novalidate>
+      <div class="meja__kuah">
+        <fieldset class="rt-react rt-react--sm" data-rt="react" id="kuah"><legend>Kuahnya</legend></fieldset>
+        <label class="meja__manis">Manis <input class="rt-slider" type="range" data-rt="slider" id="manis" min="0" max="100" value="60" step="10"></label>
+      </div>
+      <div>
+        <div class="meja__alat"><h2><span class="lega">Colek isinya, </span><span id="sisa">masih muat 12</span></h2><span class="rt-row rt-row--nowrap" style="--gap: 2px"><button class="rt-btn rt-btn--ghost rt-btn--sm" type="button" id="keluarin">Keluarin</button><button class="rt-btn rt-btn--ghost rt-btn--sm" type="button" id="aduk"><i class="rt-icon rt-i-shuffle" aria-hidden="true"></i> Aduk</button></span></div>
+        <div class="meja__isi" id="isi" role="group" aria-label="Isi gelas"></div>
+      </div>
+      <div class="meja__akhir">
+        <div class="rt-row"><label class="rt-sr" for="nama">Nama di gelas</label><input class="rt-input" id="nama" maxlength="9" placeholder="Buat siapa?" autocomplete="off" style="max-width: 150px"><output id="harga" for="isi kuah">Rp 0</output></div>
+        <button class="rt-btn rt-btn--solid rt-btn--lg rt-btn--block" type="submit" data-rasa="stroberi">Masukin keranjang</button>
+      </div>
+    </form>
+  </section>
+
+  <div class="pita" aria-hidden="true">
+    <div class="rt-marquee rt-marquee--band" data-rt="marquee" data-speed="60" data-rasa="lemon"><div class="rt-marquee__row"><span>dingin</span><i class="rt-muka" data-mood="girang" data-rasa="stroberi"></i><span>licin</span><i class="rt-muka" data-mood="intip" data-rasa="apel"></i><span>goyang</span><i class="rt-muka" data-mood="pusing" data-rasa="soda"></i><span>nggak bisa diam</span><i class="rt-muka" data-mood="keren" data-rasa="anggur"></i></div></div>
+    <div class="rt-marquee rt-marquee--band" data-rt="marquee" data-speed="-80"><div class="rt-marquee__row"><span>dikunyah malah joget</span><i class="rt-muka" data-mood="mangap" data-rasa="lemon"></i><span>es jeli Bandung</span><i class="rt-muka" data-mood="naksir" data-rasa="karet"></i><span>buka tiap hari</span><i class="rt-muka" data-mood="tidur" data-rasa="soda"></i></div></div>
+  </div>
+
+  <section class="bagian" id="menu" aria-labelledby="menu-judul" style="padding-top: clamp(60px, 7vw, 110px)">
+    <div class="rt-container" style="--rt-container: 1240px">
+      <header><h2 class="besar rt-letters" data-rt="letters" id="menu-judul">Males ngeracik?</h2><p>Ambil yang udah jadi. Kedelapannya melek semua, jadi hati-hati sama tatapannya.</p></header>
+      <div class="rt-chips" role="radiogroup" aria-label="Saring menu" id="saring">
+        <label class="rt-chip"><input type="radio" name="saring" value="" checked>Semua</label>
+        <label class="rt-chip"><input type="radio" name="saring" value="susu">Bersusu</label>
+        <label class="rt-chip"><input type="radio" name="saring" value="seger">Seger</label>
+        <label class="rt-chip"><input type="radio" name="saring" value="kunyah">Banyak kunyahnya</label>
+      </div>
+      <div class="menu" id="daftar"></div>
+    </div>
+  </section>
+
+  <section class="tanya rt-sky rt-grad-taro" id="kuis" aria-labelledby="kuis-judul">
+    <div class="rt-container" style="--rt-container: 1160px">
+      <div class="tanya__kiri"><h2 class="besar" id="kuis-judul">Kamu es yang mana?</h2><p>Lima kartu. Lempar ke kanan kalau itu kamu banget, ke kiri kalau bukan. Hasilnya nggak ilmiah sama sekali.</p></div>
+      <div class="rt-deck" data-rt="deck" data-left="Bukan" data-right="Aku!" id="kartu">
+        <div class="rt-deck__pile" aria-label="Kuis es"><div class="rt-deck__end" id="hasil-kuis"></div></div>
+        <div class="rt-deck__acts"><button class="rt-btn rt-btn--icon rt-btn--pill rt-btn--lg" type="button" data-swipe="left" aria-label="Bukan aku"><i class="rt-icon rt-i-x" aria-hidden="true"></i></button><button class="rt-btn rt-btn--icon rt-btn--pill" type="button" data-swipe="undo" aria-label="Tarik lagi"><i class="rt-icon rt-i-arrow-counter-clockwise" aria-hidden="true"></i></button><button class="rt-btn rt-btn--solid rt-btn--icon rt-btn--pill rt-btn--lg" type="button" data-swipe="right" aria-label="Itu aku"><i class="rt-icon rt-i-heart" aria-hidden="true"></i></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian" id="cabang" aria-labelledby="cabang-judul">
+    <div class="rt-container" style="--rt-container: 1240px">
+      <header><h2 class="besar rt-letters" data-rt="letters" id="cabang-judul">Yang tidur berarti tutup</h2><p>Empat warung, jam bukanya beda-beda. Mukanya ngikut jam di perangkatmu.</p></header>
+      <div class="peta rt-theme" data-rasa="apel">
+        <div class="peta__gambar" id="peta">
+          <svg viewBox="0 0 860 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <g fill="light-dark(oklch(.76 .17 140), oklch(.4 .13 142))"><path d="M-10 150C30 60 130 40 200 104C250 30 380 30 430 100C490 40 610 44 660 112C716 62 810 66 880 130V-10H-10Z"/><path d="M620 540C610 440 700 396 774 428C820 392 880 404 900 440V540Z"/></g>
+            <g stroke="oklch(1 0 0 / .8)" stroke-width="9"><path d="M66 92C84 74 108 66 134 68M156 74h.1M286 76C304 60 330 54 356 58M376 64h.1M528 86C546 72 572 68 594 72M700 452C716 440 738 438 756 444M774 452h.1"/></g>
+            <path d="M-20 392C90 330 160 440 280 388S440 262 560 306s150 96 330 30" stroke="var(--rt-soda)" stroke-width="42"/><path d="M40 368C70 356 100 362 126 376M452 306C476 296 500 292 526 296" stroke="oklch(1 0 0 / .75)" stroke-width="7"/>
+            <g stroke="light-dark(#fff, oklch(.24 .05 142))" stroke-width="20"><path d="M392 550V404Q392 330 320 296T232 170V-20M-20 236H230Q360 240 400 196T560 150T890 186M610 550V400Q610 330 664 290T890 252M392 452H890M112 550V236M560 150V-20"/></g>
+            <g fill="light-dark(oklch(.93 .09 130), oklch(.33 .09 142))"><rect x="28" y="266" width="58" height="50" rx="16"/><rect x="140" y="262" width="74" height="44" rx="16"/><rect x="436" y="226" width="80" height="48" rx="16"/><rect x="448" y="388" width="62" height="38" rx="14"/><rect x="532" y="384" width="50" height="42" rx="14"/><rect x="668" y="330" width="86" height="0" rx="16"/><rect x="600" y="196" width="66" height="50" rx="16"/><rect x="700" y="208" width="54" height="32" rx="12"/><rect x="260" y="438" width="90" height="56" rx="18"/><rect x="156" y="462" width="66" height="44" rx="16"/></g>
+            <g fill="var(--rt-apel)"><circle cx="150" cy="196" r="17"/><circle cx="182" cy="204" r="12"/><circle cx="470" cy="190" r="13"/><circle cx="690" cy="150" r="15"/><circle cx="40" cy="470" r="19"/><circle cx="74" cy="484" r="13"/><circle cx="560" cy="486" r="15"/></g>
+          </svg>
+        </div>
+        <div class="peta__info" id="info" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian" id="gerobak" aria-labelledby="sewa-judul">
+    <div class="rt-container sewa" style="--rt-container: 1240px">
+      <div class="gerobak" aria-hidden="true">
+        <svg viewBox="0 0 560 470">
+          <g class="roda"><circle cx="150" cy="394" r="62" fill="var(--rt-kola)"/><circle cx="150" cy="394" r="42" fill="var(--rt-lemon)"/><path d="M150 352v84M108 394h84M120 364l60 60M180 364l-60 60" stroke="var(--rt-kola)" stroke-width="9"/><circle cx="150" cy="394" r="13" fill="var(--rt-kola)"/></g>
+          <g class="roda"><circle cx="404" cy="394" r="62" fill="var(--rt-kola)"/><circle cx="404" cy="394" r="42" fill="var(--rt-lemon)"/><path d="M404 352v84M362 394h84M374 364l60 60M434 364l-60 60" stroke="var(--rt-kola)" stroke-width="9"/><circle cx="404" cy="394" r="13" fill="var(--rt-kola)"/></g>
+          <path d="M474 262C520 262 540 250 552 226" stroke="var(--rt-kola)" stroke-width="17" stroke-linecap="round" fill="none"/>
+          <rect x="84" y="96" width="15" height="150" fill="var(--rt-kola)"/><rect x="457" y="96" width="15" height="150" fill="var(--rt-kola)"/>
+          <path d="M62 226H494Q508 226 507 242L494 352Q490 376 466 376H90Q66 376 62 352L49 242Q48 226 62 226Z" fill="var(--rt-soda)"/><path d="M49 240Q48 226 62 226H494Q508 226 507 240L504 268H52Z" fill="oklch(from var(--rt-soda) calc(l + .1) c h)"/>
+          <path d="M86 294C90 316 92 330 98 344M103 358h.1" stroke="#fff" stroke-width="12" stroke-linecap="round" fill="none"/>
+          <g fill="none"><path d="M42 108L78 22Q82 12 94 12H462Q474 12 478 22L514 108Z" fill="#fff"/><path d="M42 108L78 22Q82 12 94 12H133L110 108ZM177 108L190 12H249L245 108ZM311 108L307 12H366L379 108ZM446 108L423 12H462Q474 12 478 22L514 108Z" fill="var(--rt-stroberi)"/></g>
+          <g><path d="M42 106h68v14a34 34 0 0 1-68 0ZM177 106h67v14a33.500 33.500 0 0 1-67 0ZM311 106h68v14a34 34 0 0 1-68 0ZM446 106h68v14a34 34 0 0 1-68 0Z" fill="oklch(from var(--rt-stroberi) calc(l - .06) c h)"/><path d="M110 106h67v14a33.500 33.500 0 0 1-67 0ZM244 106h67v14a33.500 33.500 0 0 1-67 0ZM379 106h67v14a33.500 33.500 0 0 1-67 0Z" fill="oklch(.95 .02 20)"/></g>
+          <path d="M94 62C98 46 104 38 118 34M138 31h.1" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <text x="278" y="334" text-anchor="middle" font-family="var(--rt-font-display)" font-size="58" fill="#fff" letter-spacing="-1">kenyal</text>
+        </svg>
+        <i class="rt-face rt-face--flat" data-rt="face" data-shape="bunga" data-rasa="karet" data-mood="girang" style="left: 21%; top: 29.500%"></i><i class="rt-face rt-face--flat" data-rt="face" data-shape="bulat" data-rasa="lemon" data-mood="keren" style="left: 41%; top: 30.500%"></i><i class="rt-face rt-face--flat" data-rt="face" data-shape="awan" data-rasa="apel" data-mood="intip" style="left: 60%; top: 30%"></i>
+      </div>
+      <div>
+        <h2 class="besar" id="sewa-judul" style="font-size: clamp(2.75rem, 5.4vw, 5rem)">Gerobaknya bisa dibawa ke nikahan</h2>
+        <form class="rt-stack" data-rt="form" id="sewa" style="--gap: 16px; margin-top: 32px" novalidate>
+          <div class="rt-field"><label class="rt-label" for="tanggal">Tanggal acara</label><input class="rt-input" id="tanggal" name="tanggal" data-rt="datepicker" data-range data-min="today" placeholder="Dari kapan sampai kapan" required></div>
+          <div class="rt-form__grid">
+            <div class="rt-field"><label class="rt-label" for="gelas-n">Jumlah gelas</label><div class="rt-input rt-number" data-rt="number"><input id="gelas-n" name="gelas" type="number" value="150" min="50" max="1000" step="50"></div></div>
+            <div class="rt-field"><label class="rt-label" for="dari">Berangkat dari</label><select id="dari" name="dari" data-rt="select"><option>Dago</option><option>Setiabudi</option><option>Lembang</option><option>Braga</option></select></div>
+          </div>
+          <button class="rt-btn rt-btn--solid rt-btn--lg" type="submit" style="justify-self: start">Cek tanggalnya</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian" id="tanya" aria-labelledby="tanya-judul">
+    <div class="rt-container" style="--rt-container: 900px">
+      <header><h2 class="besar rt-letters" data-rt="letters" id="tanya-judul">Yang sering ditanya</h2></header>
+      <div class="rt-accordion rt-accordion--split">
+        <details class="rt-accordion__item" name="tanya" open><summary>Jelinya dari apa?</summary><div class="rt-accordion__body">Rumput laut, bukan gelatin. Aman buat yang vegetarian.</div></details>
+        <details class="rt-accordion__item" name="tanya"><summary>Tahan berapa lama?</summary><div class="rt-accordion__body">Dua jam di jalan, dua hari di kulkas. Lewat dari itu dia mulai murung.</div></details>
+        <details class="rt-accordion__item" name="tanya"><summary>Bisa nggak pakai gula?</summary><div class="rt-accordion__body">Bisa. Geser manisnya ke paling kiri waktu ngeracik. Mukanya memang jadi begitu, tapi rasanya aman.</div></details>
+        <details class="rt-accordion__item" name="tanya"><summary>Kalau batal sewa gerobak?</summary><div class="rt-accordion__body">Uang muka balik penuh sampai tujuh hari sebelum acara. Setelah itu tanggalnya bisa digeser sekali.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="tutup rt-theme" data-rasa="lemon" aria-labelledby="tutup-judul">
+    <h2 class="besar rt-letters" data-rt="letters" id="tutup-judul" style="font-size: clamp(4rem, 14vw, 13rem)">Haus, kan?</h2>
+    <a class="rt-btn rt-btn--solid rt-btn--xl" href="#racik" data-rasa="stroberi" id="haus">Racik gelasmu</a>
+    <i class="rt-face rt-face--flat" data-rt="face" data-shape="bulat" data-rasa="jeruk" data-mood="senang" id="raksasa" aria-hidden="true"></i>
+  </section>
+</main>
+
+<footer class="kaki">
+  <div class="rt-container rt-row rt-row--between" style="--rt-container: 1240px"><span>© 2026 Warung Kenyal, Bandung</span><nav class="rt-row" style="--gap: 20px" aria-label="Kaki"><a href="dasbor.html">Dapur</a><a href="masuk.html">Masuk</a><a href="../index.html">Dibuat dengan Raut</a></nav></div>
+</footer>
+
+<dialog class="rt-drawer" id="keranjang" aria-labelledby="k-judul">
+  <div class="rt-dialog__head"><h2 class="rt-dialog__title" id="k-judul">Keranjang</h2><button class="rt-btn rt-btn--ghost rt-btn--icon rt-btn--sm rt-dialog__close" type="button" data-rt-close aria-label="Tutup"><i class="rt-icon rt-i-x" aria-hidden="true"></i></button></div>
+  <div class="rt-dialog__body" style="padding-inline: 0" id="k-isi"></div>
+  <div class="rt-dialog__foot rt-dialog__foot--stack" id="k-kaki">
+    <div class="rt-row rt-row--between"><span>Ambil di <b id="k-cabang">Dago</b></span><a class="rt-link" href="#cabang" id="k-ganti">Ganti warung</a></div>
+    <div class="rt-row rt-row--between"><b>Total</b><b class="rt-h2 rt-num" id="k-total">Rp 0</b></div>
+    <div class="rt-slide" data-rt="slide" data-busy="Lagi diaduk" data-done="Lunas!" id="bayar" style="max-width: none">Geser buat bayar</div>
+  </div>
+</dialog>
+
+<dialog class="rt-dialog" id="lunas" aria-labelledby="l-judul">
+  <div class="rt-dialog__head"><i class="rt-face rt-face--flat" data-rt="face" data-shape="bunga" data-rasa="lemon" data-mood="girang" style="--rt-face: 92px; margin: 0 auto 8px" aria-hidden="true"></i><h2 class="rt-dialog__title" id="l-judul" style="text-align: center">Lunas!</h2><p class="rt-dialog__desc" id="l-teks" style="text-align: center"></p></div>
+  <div class="rt-dialog__body rt-stack" style="--gap: 16px"><div class="cap rt-theme" data-rasa="lemon" id="cap" role="img"></div><p class="rt-small" id="l-cap" style="text-align: center; font-weight: 650"></p><div id="l-hadiah"></div></div>
+  <div class="rt-dialog__foot"><button class="rt-btn rt-btn--solid rt-btn--block" type="button" data-rt-close>Mantap</button></div>
+</dialog>
+
+<dialog class="rt-dialog" id="kosong" aria-labelledby="h-judul">
+  <div class="rt-dialog__head"><h2 class="rt-dialog__title" id="h-judul">Gerobaknya nganggur</h2><p class="rt-dialog__desc" id="h-teks"></p></div>
+  <div class="rt-dialog__body"><dl class="rt-dl" id="h-rinci"></dl></div>
+  <div class="rt-dialog__foot"><button class="rt-btn" type="button" data-rt-close>Nanti dulu</button><button class="rt-btn rt-btn--solid" type="button" id="kunci">Kunci tanggal ini</button></div>
+</dialog>
+
+<script>
+addEventListener('DOMContentLoaded', () => {
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], { h } = Raut, rupiah = Raut.format.make('idr');
+  const diam = matchMedia('(prefers-reduced-motion: reduce)').matches, ikon = (n) => h(`i.rt-icon.rt-i-${n}`, { 'aria-hidden': 'true' });
+  const simpan = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* penyimpanan diblokir */ } }, ambil = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+
+  const { MENU, gambarGelas } = Kenyal; // dari kenyal.js
+
+  /* Keranjang ---------------------------------------------------------------------------------------- */
+  let beli = ambil('kenyal-keranjang', []), cabang = ambil('kenyal-cabang', 'Dago');
+  const banyak = () => beli.reduce((a, b) => a + b.n, 0), total = () => beli.reduce((a, b) => a + b.n * b.harga, 0);
+  function tambah(b, dari, n = 1) {
+    const ada = beli.find((x) => x.id === b.id); if (ada) ada.n = Math.min(20, ada.n + n); else beli.push({ ...b, n });
+    terbang(dari, b.gelas).then(() => { gambar(); const t = $('#buka-keranjang'); t.classList.remove('rt-wobble'); void t.offsetWidth; t.classList.add('rt-wobble'); Raut.burst(t, { count: 12, power: .6 }); });
+    Raut.blip('hore'); Raut.announce(`${b.nama} masuk keranjang`); simpan('kenyal-keranjang', beli);
+  }
+  /* Gelasnya lompat ke keranjang: sumbu datar dan tegak digerakkan terpisah supaya jalurnya melengkung */
+  function terbang(dari, g) {
+    if (diam || !dari) return Promise.resolve(); const a = dari.getBoundingClientRect(), b = $('#buka-keranjang').getBoundingClientRect(), isi = gambarGelas(g), luar = h('div', { style: { position: 'fixed', zIndex: 99, left: 0, top: 0, pointerEvents: 'none' } }, isi);
+    isi.style.cssText = 'width:84px;margin:0'; document.body.append(luar); const x0 = a.left + a.width / 2 - 42, y0 = a.top + a.height / 2 - 52, x1 = b.left + b.width / 2 - 42, y1 = b.top + b.height / 2 - 52, atas = Math.min(y0, y1) - 90, d = { duration: 780, fill: 'forwards' };
+    luar.animate([{ transform: `translateX(${x0}px)` }, { transform: `translateX(${x1}px)` }], { ...d, easing: 'cubic-bezier(.3,0,.6,1)' });
+    return isi.animate([{ transform: `translateY(${y0}px) scale(1.1)`, easing: 'cubic-bezier(.2,.7,.4,1)' }, { transform: `translateY(${atas}px) scale(1.25) rotate(-14deg)`, offset: .42, easing: 'cubic-bezier(.6,0,.9,.4)' }, { transform: `translateY(${y1}px) scale(.3) rotate(20deg)` }], d).finished.then(() => luar.remove(), () => luar.remove());
+  }
+  function gambar() {
+    const n = banyak(); $('#jumlah').hidden = !n; $('#jumlah').textContent = n; $('#k-total').textContent = rupiah(total()); $('#k-kaki').hidden = !n; $('#k-cabang').textContent = cabang;
+    $('#k-isi').replaceChildren(...(n ? beli.map((b) => h('div.beli', null, gambarGelas(b.gelas), h('b', null, b.nama), h('b.rt-num', null, rupiah(b.harga * b.n)), h('small', null, b.teks), h('div.rt-input.rt-input--sm.rt-number', { dataset: { rt: 'number' } }, h('input', { type: 'number', value: b.n, min: 0, max: 20, 'aria-label': `Jumlah ${b.nama}`, onInput: (e) => { b.n = Number(e.target.value) || 0; hitung(e.target.closest('.beli'), b); } }))))
+      : [h('div.rt-empty', null, h('div.rt-empty__art', null, h('i.rt-face', { dataset: { rt: 'face', shape: 'tetes', mood: 'sedih', rasa: 'soda' } })), h('p.rt-empty__title', null, 'Kosong, kayak gelasku'), h('p.rt-empty__text', null, 'Racik satu, atau ambil dari menu.'), h('div.rt-empty__actions', null, h('a.rt-btn.rt-btn--solid', { href: '#menu', onClick: () => Raut.close('#keranjang') }, 'Lihat menu')))]));
+    Raut.init($('#k-isi'));
+  }
+  function hitung(baris, b) {
+    simpan('kenyal-keranjang', beli.filter((x) => x.n)); if (b.n) { baris.children[2].textContent = rupiah(b.harga * b.n); $('#jumlah').textContent = banyak(); $('#k-total').textContent = rupiah(total()); return; }
+    beli = beli.filter((x) => x !== b); if (diam) return gambar(); baris.animate([{ height: `${baris.offsetHeight}px`, opacity: 1 }, { height: 0, paddingBlock: 0, opacity: 0 }], { duration: 260, easing: 'ease-in' }).finished.then(gambar);
+  }
+  $('#k-ganti').addEventListener('click', () => Raut.close('#keranjang'));
+  $('#bayar').addEventListener('rt:slide', (e) => e.detail.wait(new Promise((ok) => setTimeout(ok, 1400))));
+  $('#bayar').addEventListener('rt:done', () => setTimeout(() => { const n = banyak(); beli = []; simpan('kenyal-keranjang', beli); gambar(); Raut.close('#keranjang'); Raut.slide('#bayar').reset(); lunas(n); }, 700));
+
+  /* Sepuluh gelas, satu gosokan ------------------------------------------------------------------------- */
+  function lunas(n) {
+    const dulu = ambil('kenyal-cap', 7), jadi = Math.min(10, dulu + n), penuh = jadi >= 10; simpan('kenyal-cap', penuh ? (dulu + n) % 10 : jadi);
+    $('#l-teks').textContent = `Nomor KY-2082. Ambil di ${cabang} kira-kira sepuluh menit lagi.`; $('#l-cap').textContent = penuh ? 'Capnya penuh. Gosok hadiahnya!' : `Kurang ${10 - jadi} cap lagi buat dapat hadiah.`; $('#cap').setAttribute('aria-label', `${jadi} dari 10 cap`);
+    const RASA = ['stroberi', 'soda', 'apel', 'anggur', 'jeruk'], MOOD = ['girang', 'senang', 'naksir', 'keren', 'malu'];
+    $('#cap').replaceChildren(...Array.from({ length: 10 }, (_, k) => h('span', null, k < jadi ? h('i.rt-muka', { dataset: { rasa: RASA[k % 5], mood: MOOD[(k * 3) % 5] }, style: k >= dulu && !diam ? { animation: `rt-jatuh .7s ${500 + (k - dulu) * 260}ms backwards` } : {} }) : String(k + 1))));
+    $('#l-hadiah').replaceChildren(...(penuh ? [h('div.rt-scratch', { dataset: { rt: 'scratch', label: 'Gosok aku', rasa: 'anggur' }, style: { minHeight: '150px' } }, h('div', null, h('p.rt-muted', null, 'Gelas berikutnya'), h('p.rt-h1', null, 'Gratis tape')))] : []));
+    Raut.open('#lunas'); Raut.init($('#lunas')); setTimeout(() => Raut.burst('#l-judul', { count: 40, power: 1.2 }), 420);
+  }
+
+  /* Meja racik --------------------------------------------------------------------------------------------- */
+  const KUAH = [['Doger', 'karet', 'naksir', 'oklch(.565 .235 17)', 'oklch(.77 .17 350)'], ['Lemon', 'lemon', 'mikir', 'oklch(.64 .2 42)', 'oklch(.875 .18 94)'], ['Pandan', 'apel', 'intip', 'oklch(.5 .15 145)', 'oklch(.81 .225 136)'], ['Blau', 'soda', 'kaget', 'oklch(.51 .27 268)', 'oklch(.775 .14 222)'], ['Taro', 'anggur', 'malu', 'oklch(.5 .26 300)', 'oklch(.76 .17 318)']];
+  const ISI = [['Stroberi', 'hati', 'stroberi', 'naksir'], ['Tape', 'awan', 'lemon', 'senang'], ['Nata', 'kotak', 'soda', 'girang'], ['Cendol', 'tetes', 'apel', 'intip'], ['Mangga', 'bulat', 'jeruk', 'kaget'], ['Cincau', 'kotak', 'kola', 'keren'], ['Mutiara', 'bulat', 'karet', 'malu'], ['Anggur', 'permen', 'anggur', 'mangap']];
+  const MUAT = 12, buka = $('#racik'), gelas = $('#gelas'), pit = Raut.pit($('.gelas__isi')); let kuah = 0, isi = [];
+  $('#kuah').append(...KUAH.map(([nama, rasa, mood], k) => h('label', null, h('input', { type: 'radio', name: 'kuah', value: k, checked: !k }), h('i.rt-face.rt-face--flat', { dataset: { rt: 'face', poke: 'false', mood, rasa } }), h('span', null, nama)))); Raut.destroy($('#kuah'), 'react'); Raut.init($('#kuah').parentElement);
+  $('#isi').append(...ISI.map(([nama, shape, rasa, mood], k) => h('button.topping', { type: 'button', dataset: { isi: k } }, h('i.rt-face.rt-face--flat', { dataset: { rt: 'face', poke: 'false', shape, rasa, mood } }), nama, ' ', h('span.rt-count', { hidden: true }, h('b', null, '0'), h('span.rt-sr', null, ' di gelas'))))); Raut.init($('#isi'));
+
+  /* Kuah bergoyang mengikuti benturan dan gerak kursor */
+  const cairan = $$('.gelas__kuah > i'), goyang = Raut.spring({ m: 0 }, (v) => cairan.forEach((c) => { c.style.transform = `rotate(${v.m.toFixed(2)}deg)`; }), { stiff: 60, damp: 3.4 }); let xLama = 0;
+  gelas.addEventListener('rt:land', (e) => goyang.kick({ m: (e.detail.x < pit.w / 2 ? -1 : 1) * 46 * e.detail.power }));
+  buka.addEventListener('pointermove', (e) => { const d = e.clientX - xLama; xLama = e.clientX; if (Math.abs(d) < 80 && !diam) goyang.kick({ m: Math.max(-9, Math.min(9, d * .32)) }); }, { passive: true });
+
+  function lempar(node, x) { const b = pit.add(node); if (b) { b.x = Math.max(b.reach, Math.min(pit.w - b.reach, pit.w * x)); b.y = -pit.w * .42 - Math.random() * 40; b.vy = 340; b.draw(); if (diam) pit.settle(); } }
+  function isikan(k) {
+    if (isi.length >= MUAT) { Raut.toast.warning({ title: 'Udah penuh', text: 'Satu lagi bisa tumpah.' }); pit.shake(.5); return; }
+    const [, shape, rasa, mood] = ISI[k], el = h('i.rt-face.rt-face--flat', { dataset: { rt: 'face', shape, rasa, mood } }); isi.push({ k, el }); Raut.init(h('div', null, el)); lempar(el, .24 + Math.random() * .52); Raut.blip('cipak'); hargai();
+  }
+  const harga = () => 15000 + isi.length * 2000;
+  function hargai() {
+    const o = $('#harga'), teks = rupiah(harga()); if (o.textContent !== teks) { o.textContent = teks; if (!diam) o.animate([{ scale: '1' }, { scale: '1.12 .86' }, { scale: '.96 1.06' }, { scale: '1' }], { duration: 420 }); }
+    gelas.style.setProperty('--isi', 34 + isi.length * 4.2); $('#sisa').textContent = isi.length < MUAT ? `masih muat ${MUAT - isi.length}` : 'udah penuh'; $('#keluarin').disabled = !isi.length;
+    $$('.topping').forEach((t, k) => { const n = isi.filter((x) => x.k === k).length, c = t.lastElementChild; c.hidden = !n; c.firstChild.textContent = n; });
+  }
+  function kuahi(k, dari) {
+    kuah = k; const [, rasa, , terang, gelap] = KUAH[k]; buka.style.setProperty('--huruf-terang', terang); buka.style.setProperty('--huruf-gelap', gelap); buka.dataset.rasa = rasa;
+    const lama = $$('.dinding', buka), baru = h('div.dinding.rt-theme', { dataset: { rasa } }); if (diam || !dari) { lama[0].dataset.rasa = rasa; return; }
+    const r = dari.getBoundingClientRect(), b = buka.getBoundingClientRect(), x = r.left + r.width / 2 - b.left, y = r.top + r.height / 2 - b.top; lama.at(-1).after(baru);
+    baru.animate([{ clipPath: `circle(0 at ${x}px ${y}px)` }, { clipPath: `circle(${Math.hypot(b.width, b.height)}px at ${x}px ${y}px)` }], { duration: 900, easing: 'cubic-bezier(.5,0,.2,1)' }).finished.then(() => lama.forEach((l) => l.remove()), () => {});
+    goyang.kick({ m: 70 }); pit.shake(.45);
+  }
+  $('#kuah').addEventListener('change', (e) => kuahi(Number(e.target.value), e.target.closest('label')));
+  $('#isi').addEventListener('click', (e) => { const t = e.target.closest('.topping'); if (!t) return; Raut.get($('.rt-face', t), 'face')?.hop(1.1); isikan(Number(t.dataset.isi)); });
+  $('#keluarin').addEventListener('click', () => { const x = isi.pop(); if (!x) return; pit.remove(x.el); hargai(); Raut.blip('lepas'); });
+  $('#aduk').addEventListener('click', () => { pit.shake(1.25); goyang.kick({ m: 120 }); Raut.blip('cipak'); });
+  $('#nama').addEventListener('input', (e) => { const s = $('.gelas__nama'); $('#nama-gelas').textContent = e.target.value.trim() || 'kamu'; s.style.setProperty('--rt-sticker', `calc(var(--g) * ${Math.min(.165, 1.05 / Math.max(5, e.target.value.trim().length)).toFixed(3)})`); if (!diam) s.animate([{ scale: '1' }, { scale: '1.12 .9' }, { scale: '1' }], { duration: 260 }); });
+  $('#meja').addEventListener('submit', (e) => {
+    e.preventDefault(); const nama = $('#nama').value.trim(), [k, rasa] = KUAH[kuah], jumlah = new Map(); isi.forEach((x) => jumlah.set(ISI[x.k][0], (jumlah.get(ISI[x.k][0]) || 0) + 1));
+    const teks = [`kuah ${k.toLowerCase()}`, ...[...jumlah].map(([a, n]) => (n > 1 ? `${n} ${a.toLowerCase()}` : a.toLowerCase()))].join(', ') + `, manis ${$('#manis').value}%`, warna = [...new Set(isi.map((x) => x.k))].slice(0, 4).map((x, n) => [62 + n * 26, 212 + (n % 2) * 8, 12, `var(--rt-${ISI[x][2]})`]);
+    tambah({ id: `racik|${nama}|${teks}`, nama: nama ? `Gelas ${nama}` : 'Racikanmu', teks, harga: harga(), gelas: { kuah: [`oklch(from var(--rt-${rasa}) calc(l + .1) c h)`, `var(--rt-${rasa})`], puncak: '#fff', butir: warna } }, gelas);
+    if (!diam) gelas.animate([{ transform: 'none' }, { transform: 'scale(1.1,.88)' }, { transform: 'translateY(-46px) scale(.95,1.07)' }, { transform: 'scale(1.06,.93)' }, { transform: 'none' }], { duration: 640 }); goyang.kick({ m: 90 });
+  });
+  $$('.papan__huruf > span').forEach((x) => x.addEventListener('pointerdown', () => { Raut.blip('colek'); pit.shake(.6); }));
+  kuahi(0); for (let n = 0; n < 3; n++) pit.add(h('i.es')); [0, 1, 2, 4, 7].forEach((k, n) => setTimeout(() => isikan(k), diam ? 0 : 500 + n * 190)); hargai();
+
+  /* Menu: saringan memindahkan petaknya, bukan mengganti halaman ------------------------------------------- */
+  $('#daftar').append(...MENU.map((m) => { const g = gambarGelas(m.gelas, m.mood); return h('article.minum.rt-theme', { dataset: { rasa: m.rasa, tag: m.tag }, 'aria-label': m.nama, onPointerenter: () => Raut.get($('.rt-face', g), 'face')?.mood('girang', 900) }, g, h('h3', null, m.nama), h('p', null, m.teks), h('div.minum__kaki', null, h('span.rt-num', null, rupiah(m.harga)), h('button.rt-btn.rt-btn--solid.rt-btn--icon.rt-btn--pill', { type: 'button', 'aria-label': `Tambah ${m.nama} ke keranjang`, onClick: () => { Raut.get($('.rt-face', g), 'face')?.hop(1); tambah(m, g); } }, ikon('plus')))); })); Raut.init($('#daftar'));
+  $('#saring').addEventListener('change', (e) => {
+    const semua = $$('.minum'), awal = new Map(semua.filter((x) => !x.hidden).map((x) => [x, x.getBoundingClientRect()])); semua.forEach((x) => { x.hidden = !!e.target.value && !x.dataset.tag.includes(e.target.value); }); Raut.announce(`${semua.filter((x) => !x.hidden).length} minuman`); if (diam) return;
+    semua.filter((x) => !x.hidden).forEach((x, n) => { const a = awal.get(x), b = x.getBoundingClientRect(), pegas = getComputedStyle(x).getPropertyValue('--rt-spring-soft') || 'ease-out'; x.animate(a ? [{ translate: `${a.left - b.left}px ${a.top - b.top}px` }, { translate: '0 0' }] : [{ scale: '.5', opacity: 0 }, { scale: '1', opacity: 1 }], { duration: 640, delay: a ? 0 : n * 30, fill: 'backwards', easing: pegas }); });
+  });
+
+  /* Kuis ------------------------------------------------------------------------------------------------------ */
+  const TANYA = [['Chat dibales, tapi dalam hati', 'malu', 'bunga', 'karet', ['doger', 'leci'], ['blau', 'mangga']], ['Pesan yang biasa. Selalu.', 'tidur', 'awan', 'soda', ['cincau', 'cendol'], ['markisa', 'blau']], ['Nambah sambal terus nyesel', 'pusing', 'permen', 'jeruk', ['markisa', 'lemon'], ['cincau', 'leci']], ['Foto dulu, makan belakangan', 'keren', 'bintang', 'lemon', ['blau', 'leci'], ['mangga', 'cendol']], ['Nangis nonton kartun', 'sedih', 'hati', 'stroberi', ['doger', 'mangga'], ['lemon', 'cincau']]];
+  const WARNA = ['doger', 'blau', 'cendol', 'gembira', 'doger'], kartu = $('#kartu'); let nilai = {}, jawab = [];
+  $('.rt-deck__pile', kartu).prepend(...TANYA.map(([t, mood, shape, rasa], k) => h(`div.rt-deck__card.rt-grad-${WARNA[k]}`, { dataset: { value: k } }, h('i.rt-face', { dataset: { rt: 'face', shape, mood, rasa }, style: { '--rt-face': '176px' } }), h('b', null, t)))); Raut.init(kartu); Raut.deck(kartu).sync();
+  const skor = () => { nilai = {}; jawab.forEach(([k, ya]) => TANYA[k][ya ? 4 : 5].forEach((id) => { nilai[id] = (nilai[id] || 0) + 1; })); };
+  kartu.addEventListener('rt:swipe', (e) => { jawab.push([Number(e.detail.value), e.detail.dir === 'right']); if (jawab.length === TANYA.length) hasil(); }); kartu.addEventListener('rt:undo', () => { jawab.pop(); });
+  function hasil() {
+    skor(); const m = MENU.find((x) => x.id === Object.entries(nilai).sort((a, b) => b[1] - a[1])[0][0]), g = gambarGelas(m.gelas, m.mood);
+    $('#hasil-kuis').replaceChildren(g, h('p.rt-small', null, 'Kamu tuh'), h('p.rt-h1', null, m.nama), h('p.rt-small', { style: { maxWidth: '16em' } }, m.teks), h('button.rt-btn.rt-btn--solid', { type: 'button', style: { marginTop: '10px' }, dataset: { rasa: m.rasa }, onClick: () => tambah(m, g) }, 'Masukin keranjang'), h('button.rt-btn.rt-btn--ghost.rt-btn--sm', { type: 'button', onClick: ulang }, 'Ulangi')); Raut.init($('#hasil-kuis')); setTimeout(() => Raut.burst('#hasil-kuis', { count: 40 }), 420);
+  }
+  async function ulang() { const d = Raut.deck(kartu); for (let n = 0; n < TANYA.length; n++) { d.undo(); await new Promise((ok) => setTimeout(ok, 90)); } jawab = []; $('.rt-deck__pile', kartu).focus({ preventScroll: true }); }
+
+  /* Cabang ------------------------------------------------------------------------------------------------------- */
+  const CABANG = [['Lembang', 27, 27, 'tetes', 'soda', [8, 18], 'Jl. Raya Lembang 210', 'Paling dingin. Bawa jaket, jangan bawa gengsi.'], ['Setiabudi', 38, 58, 'kotak', 'stroberi', [10, 22], 'Jl. Setiabudi 88', 'Parkir motor gampang. Mobil, sabar ya.'], ['Dago', 66, 32, 'bunga', 'jeruk', [10, 23], 'Jl. Ir. H. Juanda 121', 'Yang pertama buka. Mesin gulanya masih yang lama.'], ['Braga', 47, 89, 'hati', 'anggur', [11, 24], 'Jl. Braga 45', 'Ada kursinya cuma enam. Rebutannya sportif.']];
+  const jam = (n) => `${String(n % 24).padStart(2, '0')}.00`;
+  const lihat = (nama) => {
+    const kini = new Date().getHours(), [n, , , shape, rasa, [a, b], alamat, teks] = CABANG.find((c) => c[0] === nama), ada = kini >= a && kini < b;
+    $$('.pin').forEach((p) => { const pas = p.dataset.cabang === nama; p.setAttribute('aria-pressed', pas); if (pas) Raut.get($('.rt-face', p), 'face')?.hop(1.1); });
+    $('#info').replaceChildren(h('div', null, h(`span.rt-badge${ada ? '.rt-tone-success' : '.rt-tone-neutral'}`, null, ada ? `Buka sampai ${jam(b)}` : `Tutup, buka lagi ${jam(a)}`)), h('h3', null, n), h('p', null, teks), h('dl.rt-dl', null, h('div', null, h('dt', null, 'Alamat'), h('dd', null, alamat)), h('div', null, h('dt', null, 'Jam buka'), h('dd', null, `${jam(a)}–${jam(b)}`))),
+      h('button.rt-btn.rt-btn--solid.rt-btn--lg', { type: 'button', dataset: { rasa }, onClick: () => { cabang = n; simpan('kenyal-cabang', n); gambar(); Raut.toast.success({ title: `Ambil di ${n}`, text: ada ? 'Kami tunggu.' : `Bukanya jam ${jam(a)}, jangan kepagian.` }); } }, 'Ambil di sini'));
+  };
+  $('#peta').append(...CABANG.map(([n, x, y, shape, rasa, [a, b], , ], k) => { const kini = new Date().getHours(); return h('button.pin', { type: 'button', dataset: { cabang: n }, style: { '--x': `${x}%`, '--y': `${y}%` }, onClick: () => lihat(n) }, h('i.rt-face', { dataset: { rt: 'face', poke: 'false', shape, rasa, mood: kini >= a && kini < b ? ['senang', 'girang', 'keren', 'naksir'][k] : 'tidur' } }), h('span', null, n)); })); Raut.init($('#peta')); lihat(cabang);
+
+  /* Sewa gerobak ---------------------------------------------------------------------------------------------------- */
+  $('#sewa').addEventListener('rt:submit', (e) => {
+    const { tanggal, gelas: n, dari } = e.detail.data, [a, b] = tanggal.split('/').map((x) => new Date(`${x}T00:00`)), hari = Math.round((b - a) / 864e5) + 1;
+    e.detail.waitUntil(new Promise((ok) => setTimeout(ok, 700)).then(() => {
+      $('#h-teks').textContent = `Berangkat dari ${dari}, siap ${hari} hari penuh.`;
+      $('#h-rinci').replaceChildren(...[['Mulai', Raut.format.date(a)], ['Selesai', Raut.format.date(b)], ['Gelas', `${n} per hari`], ['Total', rupiah((n * 16000 + 350000) * hari)]].map(([k, v]) => h('div', null, h('dt', null, k), h('dd', null, v)))); Raut.open('#kosong');
+    }));
+  });
+  $('#kunci').addEventListener('click', () => { Raut.close('#kosong'); Raut.toast.success({ title: 'Tanggalnya dikunci 24 jam', text: 'Tautan bayarnya nyusul lewat WhatsApp.' }); });
+
+  /* Muka raksasa ------------------------------------------------------------------------------------------------------ */
+  const besar = () => Raut.get($('#raksasa'), 'face'); $('#haus').addEventListener('pointerenter', () => besar()?.mood('naksir')); $('#haus').addEventListener('pointerleave', () => besar()?.mood('senang'));
+  gambar();
+});
+</script>
+</body>
+</html>

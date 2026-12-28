@@ -1,0 +1,33 @@
+/* ==========================================================================
+   File uploader   data-rt="uploader" [data-url] [data-accept] [data-max-size] [data-max-files]
+   Zona jatuhnya makhluk lapar: mulutnya menganga saat berkas mendekat.
+   ========================================================================== */
+.rt-upload { container-type: inline-size; display: grid; gap: 13px; min-inline-size: 0; }
+.rt-upload__zone {
+  position: relative; display: grid; justify-items: center; gap: 3px; padding: 26px 22px 28px; border-radius: var(--rt-r-2xl); corner-shape: squircle; background: var(--rt-well); color: var(--rt-ink-2); text-align: center; cursor: pointer; font-size: var(--rt-text-md); line-height: 1.5;
+  box-shadow: var(--rt-sink-2); transition: box-shadow var(--rt-t-3) var(--rt-ease), background-color var(--rt-t-3) var(--rt-ease), scale var(--rt-t-4) var(--rt-spring);
+}
+.rt-upload__zone > input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; cursor: pointer; font-size: 0; }
+.rt-upload__zone:has(input:focus-visible) { outline: 3px solid var(--rt-on-focus, var(--rt-focus)); outline-offset: 3px; }
+.rt-upload__zone > .rt-face { --rt-face: 108px; margin-block-end: 18px; transition: scale var(--rt-t-4) var(--rt-spring), translate var(--rt-t-4) var(--rt-spring); }
+.rt-upload__zone b { color: var(--rt-ink); font-size: var(--rt-text-lg); font-weight: 800; } .rt-upload__zone u { color: var(--rt-accent-ink); text-decoration-color: var(--rt-accent-line); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+@media (hover: hover) { .rt-upload__zone:hover { background: color-mix(in oklab, var(--rt-well), var(--rt-surface) 45%); } .rt-upload__zone:hover > .rt-face { translate: 0 -5px; } }
+.rt-upload__zone:active { scale: 1.01 .97; }
+.rt-upload[data-drag] .rt-upload__zone { background: color-mix(in oklab, var(--rt-accent) 20%, var(--rt-well)); box-shadow: inset 0 0 0 4px var(--rt-accent), inset 0 10px 30px color-mix(in oklab, var(--rt-accent) 24%, transparent); scale: 1.02; }
+.rt-upload[data-drag] .rt-upload__zone > .rt-face { scale: 1.32; translate: 0 8px; }
+/* Berkas yang ditelan: terbang ke mulut lalu mengecil */
+.rt-upload__fly { position: fixed; z-index: 999; inset: 0 auto auto 0; display: grid; place-items: center; inline-size: 46px; block-size: 54px; border-radius: 11px; background: var(--rt-control); color: var(--rt-accent-ink); box-shadow: var(--rt-raise-3); font-family: var(--rt-font); font-size: 11px; font-weight: 850; pointer-events: none; }
+.rt-upload__list { display: grid; gap: 9px; }
+.rt-upload__item { position: relative; display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding-block: 11px 14px; padding-inline: 13px 11px; border-radius: var(--rt-r-lg); corner-shape: squircle; background: var(--rt-surface); box-shadow: var(--rt-raise-2); animation: rt-jatuh calc(760ms * var(--rt-speed)) var(--rt-ease); }
+.rt-upload__thumb { display: grid; place-items: center; inline-size: 50px; block-size: 50px; border-radius: 17px; corner-shape: squircle; background: var(--rt-accent-soft); color: var(--rt-accent-ink); font-size: 12px; font-weight: 850; overflow: hidden; }
+.rt-upload__thumb > img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.rt-upload__name { font-weight: 750; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rt-upload__meta { display: flex; gap: 6px; font-size: var(--rt-text-sm); color: var(--rt-ink-3); font-variant-numeric: tabular-nums; }
+.rt-upload__item .rt-progress { margin-block-start: 7px; } .rt-upload__item:not([data-state="uploading"]) .rt-progress { display: none; }
+.rt-upload__item[data-state="error"] { box-shadow: inset 0 0 0 3px var(--rt-danger), var(--rt-raise-2); animation: rt-geleng calc(460ms * var(--rt-speed)) var(--rt-ease); } .rt-upload__item[data-state="error"] .rt-upload__meta { color: var(--rt-danger-ink); font-weight: 650; }
+.rt-upload__item[data-state="done"] .rt-upload__meta::before { content: ""; align-self: center; inline-size: 20px; block-size: 20px; border-radius: 50%; background: var(--rt-muka-senang) center / 118% no-repeat, radial-gradient(92% 78% at 50% 108%, oklch(.94 .2 146), transparent 74%), var(--rt-apel); animation: rt-pop var(--rt-t-4) var(--rt-spring); }
+.rt-upload__acts { display: flex; gap: 2px; }
+.rt-upload__summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: var(--rt-text-sm); font-weight: 600; color: var(--rt-on-2, var(--rt-ink-2)); }
+/* Petak: untuk galeri foto */
+.rt-upload--grid .rt-upload__list { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); }
+.rt-upload--grid .rt-upload__item { grid-template-columns: minmax(0, 1fr); gap: 7px; padding: 8px 8px 13px; } .rt-upload--grid .rt-upload__thumb { inline-size: 100%; block-size: auto; aspect-ratio: 1; font-size: 15px; } .rt-upload--grid .rt-upload__name { font-size: var(--rt-text-sm); padding-inline: 5px; } .rt-upload--grid .rt-upload__meta { padding-inline: 5px; font-size: var(--rt-text-xs); } .rt-upload--grid .rt-upload__acts > .rt-btn { border-radius: 99px; } .rt-upload--grid .rt-upload__acts > .rt-btn:focus-visible { outline-offset: -3px; } .rt-upload--grid .rt-upload__acts { position: absolute; inset-block-start: 13px; inset-inline-end: 13px; padding: 2px; border-radius: 99px; background: var(--rt-float); box-shadow: var(--rt-raise-1); }

@@ -1,0 +1,12 @@
+/* ==========================================================================
+   Pita berjalan   .rt-marquee[data-rt="marquee"] [data-speed="60"] > .rt-marquee__row > butir
+   ========================================================================== */
+.rt-marquee { position: relative; min-inline-size: 0; overflow-x: auto; overflow-y: clip; scrollbar-width: none; }
+.rt-marquee:has(.rt-marquee__stop) { overflow-x: clip; overflow-y: visible; }
+.rt-marquee__row { display: flex; align-items: center; gap: var(--rt-marquee-gap, 28px); inline-size: max-content; padding-block: 8px; will-change: transform; } .rt-marquee__row > * { flex: none; }
+.rt-marquee--fade { -webkit-mask: linear-gradient(90deg, transparent, #000 9% 91%, transparent); mask: linear-gradient(90deg, transparent, #000 9% 91%, transparent); }
+.rt-marquee--band { --_on: var(--rt-on-accent); padding-block: 9px; background: var(--rt-accent); color: var(--rt-on-accent); font-family: var(--rt-font-display); font-size: clamp(1.5rem, 1rem + 2vw, 2.75rem); line-height: 1; }
+.rt-marquee:focus-visible { outline-color: currentcolor; outline-offset: -5px; -webkit-mask: none; mask: none; }
+.rt-marquee__stop { position: absolute; inset-block-end: 8px; inset-inline-end: 12px; display: grid; place-items: center; inline-size: 32px; block-size: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--rt-float); color: var(--rt-ink); box-shadow: var(--rt-raise-1); font-size: 14px; cursor: pointer; opacity: 0; scale: .6; transition: opacity var(--rt-t-2), scale var(--rt-t-4) var(--rt-spring); }
+.rt-marquee:is(:hover, :focus-within) > .rt-marquee__stop, .rt-marquee__stop[aria-label]:focus-visible { opacity: 1; scale: 1; } @media (hover: none) { .rt-marquee__stop { opacity: .92; scale: .82; } }
+@media (prefers-reduced-motion: reduce) { .rt-marquee:has(.rt-marquee__stop) { overflow-x: auto; } .rt-marquee__stop { display: none; } .rt-marquee__row { padding-inline: 20px; } }

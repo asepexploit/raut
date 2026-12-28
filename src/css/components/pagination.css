@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Pagination   data-rt="pagination" data-pages="24" data-page="3"
+   Bola jeli melompat ke nomor yang dipilih.
+   ========================================================================== */
+.rt-pages { container-type: inline-size; inline-size: 100%; flex: 1 1 0; min-inline-size: min(100%, 190px); }
+.rt-pages--center { --rt-pages-align: center; } .rt-pages--end { --rt-pages-align: flex-end; }
+.rt-pages > ul, .rt-pages__list { position: relative; display: flex; align-items: center; justify-content: var(--rt-pages-align, flex-start); gap: 3px; flex-wrap: wrap; }
+.rt-pages__item {
+  --j-gx: 20%; --j-gy: 12%; --j-gw: 14px;
+  position: relative; z-index: 1; display: inline-grid; place-items: center; min-inline-size: calc(var(--rt-h-sm) + 3px); block-size: calc(var(--rt-h-sm) + 3px); padding: 0 6px; border: 0; border-radius: 99px; background: none; cursor: pointer;
+  color: var(--rt-on-2, var(--rt-ink-2)); font: inherit; font-size: var(--rt-text-md); font-weight: 750; font-variant-numeric: tabular-nums; text-decoration: none; transition: background-color var(--rt-t-1), color var(--rt-t-2), scale var(--rt-t-4) var(--rt-spring);
+}
+.rt-pages__item:hover { background: var(--rt-on-soft, var(--rt-wash-2)); color: var(--rt-on, var(--rt-ink)); }
+.rt-pages__item:active { scale: 1.12 .82; transition-duration: 60ms; }
+.rt-pages__item[aria-current="page"], .rt-pages__item[aria-current="page"]:hover { background: var(--j-fill); color: var(--j-on); box-shadow: var(--j-thin); }
+.rt-pages > ul::before { content: ""; position: absolute; z-index: 0; inset: 0 auto auto 0; inline-size: var(--rt-ind-w, 0); block-size: var(--rt-ind-h, 0); translate: var(--rt-ind-x, 0) var(--rt-ind-y, 0); border-radius: 99px; opacity: var(--rt-ind-on, 0); background: var(--rt-glint) 20% 12% / calc(14px * var(--rt-gloss)) auto no-repeat, var(--j-body); box-shadow: var(--j-thin); }
+.rt-pages > ul[data-ready]::before { transition: translate var(--rt-t-4) var(--rt-spring-soft), inline-size var(--rt-t-3) var(--rt-ease); }
+.rt-pages > ul[data-ready] .rt-pages__item[aria-current="page"] { background: none; box-shadow: none; }
+.rt-pages__item:disabled, .rt-pages__item[aria-disabled="true"] { opacity: .38; pointer-events: none; }
+.rt-pages__item--nav { grid-auto-flow: column; gap: 6px; padding-inline: 13px; background: var(--rt-on-soft, var(--rt-wash)); }
+.rt-pages__item--nav > .rt-icon { font-size: 12px; }
+[dir="rtl"] .rt-pages__item--nav > .rt-icon { rotate: 180deg; }
+.rt-pages__gap { inline-size: 24px; text-align: center; color: var(--rt-on-3, var(--rt-ink-3)); user-select: none; }
+.rt-pages__info { font-size: var(--rt-text-md); font-weight: 650; color: var(--rt-on-2, var(--rt-ink-2)); font-variant-numeric: tabular-nums; padding-inline: 8px; }
+@container (max-width: 500px) { .rt-pages__item--nav > span { display: none; } }
+@container (max-width: 400px) { .rt-pages > ul, .rt-pages__list { flex-wrap: nowrap; gap: 1px; } .rt-pages li { flex: 0 1 auto; min-inline-size: 0; } .rt-pages__item { min-inline-size: min(39px, 10.4cqi); padding-inline: 0; } .rt-pages__gap { inline-size: 18px; } }
+
+/* Titik: untuk galeri dan onboarding */
+.rt-dots { display: inline-flex; align-items: center; gap: 12px; }
+.rt-dots > button { position: relative; inline-size: 12px; block-size: 12px; padding: 0; border: 0; border-radius: 99px; background: var(--rt-lip); cursor: pointer; transition: inline-size var(--rt-t-4) var(--rt-spring), background-color var(--rt-t-2), scale var(--rt-t-4) var(--rt-spring); }
+.rt-dots > button::after { content: ""; position: absolute; inset: -10px -6px; }
+.rt-dots > button:hover { scale: 1.2; }
+/* Bermuka: satu kepala yang loncat dari titik ke titik (data-rt="carousel" memasangnya sendiri) */
+.rt-dots--muka { position: relative; min-block-size: 36px; }
+.rt-dots > button[aria-current="true"] { inline-size: 36px; background: var(--j-body); box-shadow: inset 0 1.5px 1px -.5px oklch(1 0 0 / calc(.7 * var(--rt-gloss))); }
+.rt-dots--muka > button[aria-current="true"] { inline-size: 34px; background: none; box-shadow: none; }
+.rt-dots--muka::before {
+  content: ""; position: absolute; z-index: 1; inset: calc(50% - 17px) auto auto 0; inline-size: 34px; block-size: 34px; border-radius: 50%; pointer-events: none; translate: var(--rt-ind-x, 0) 0; opacity: var(--rt-ind-on, 0);
+  background: var(--rt-muka, var(--rt-muka-senang)) center / 104% no-repeat, var(--rt-glint) 17% 9% / calc(11px * var(--rt-gloss)) auto no-repeat, var(--j-body); box-shadow: var(--j-thin);
+}
+.rt-dots--muka[data-ready]::before { transition: translate var(--rt-t-4) var(--rt-spring-soft); }
+.rt-dots--muka:active { --rt-muka: var(--rt-muka-kaget); }

@@ -1,0 +1,16 @@
+/* ==========================================================================
+   Empty state   .rt-empty > .rt-empty__art + judul + teks + tindakan
+   .rt-empty__art berisi satu wajah: ia duduk menunggu di mangkuk yang kosong.
+   ========================================================================== */
+.rt-empty { display: grid; justify-items: center; gap: 7px; padding: 44px 26px 48px; text-align: center; }
+.rt-empty__title { font-family: var(--rt-font-display); font-size: 1.75rem; line-height: 1.02; font-weight: 400; letter-spacing: -.02em; text-wrap: balance; }
+.rt-empty__text { max-inline-size: 40ch; color: var(--rt-on-2, var(--rt-ink-2)); font-size: var(--rt-text-md); text-wrap: balance; }
+.rt-empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-block-start: 16px; }
+.rt-empty--drop { border-radius: var(--rt-r-xl); corner-shape: squircle; background: var(--rt-well); box-shadow: var(--rt-sink-2); }
+
+.rt-empty__art { --rt-face: 116px; position: relative; display: grid; justify-items: center; inline-size: 190px; padding-block: 10px 46px; margin-block-end: 14px; }
+.rt-empty__art > .rt-face { transition: translate var(--rt-t-4) var(--rt-spring); } .rt-empty__art > .rt-face .rt-face__cast { display: none; }
+/* Bibir belakang dan badan mangkuk */
+.rt-empty__art::before { content: ""; position: absolute; inset-inline: 4px; inset-block-end: 58px; block-size: 34px; border-radius: 50%; background: var(--rt-lip); box-shadow: inset 0 6px 10px -3px var(--rt-sunk); }
+.rt-empty__art::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 78px; border-radius: 16px 16px 95px 95px / 14px 14px 64px 64px; background: var(--rt-glint) 20px 15px / calc(38px * var(--rt-gloss)) auto no-repeat, radial-gradient(90% 74% at 50% 108%, var(--rt-hi), transparent 74%), var(--rt-control); box-shadow: inset 0 0 0 1.5px var(--rt-lip), inset 0 3px 1px -1px var(--rt-hi), inset 0 -8px 12px -4px var(--rt-lip), 0 22px 24px -20px var(--rt-cast-3); }
+@media (hover: hover) { .rt-empty:hover .rt-empty__art > .rt-face { translate: 0 -14px; } }

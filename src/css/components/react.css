@@ -1,0 +1,17 @@
+/* ==========================================================================
+   Reaksi   fieldset.rt-react[data-rt="react"] > label > input + .rt-face + span
+   Radio asli, jadi ikut terkirim bersama formulir dan bisa dipakai tanpa JS.
+   ========================================================================== */
+.rt-react { --rt-face: 54px; display: inline-flex; align-items: flex-end; gap: 4px; min-inline-size: 0; margin: 0; padding: 9px 13px 13px; border: 0; border-radius: 999px; background: var(--rt-float); box-shadow: var(--rt-raise-3); }
+.rt-react > legend { float: inline-start; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; }
+.rt-react > label { position: relative; display: grid; justify-items: center; cursor: pointer; border-radius: 50%; transform-origin: 50% 100%; transform: translateY(calc(var(--near, 0) * -13px)) scale(calc(1 + var(--near, 0) * .42)); transition: opacity var(--rt-t-3), filter var(--rt-t-3); }
+.rt-react > label > input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.rt-react > label > span { position: absolute; inset-block-end: calc(100% + 8px); padding: 2px 11px 3px; border-radius: 99px; background: var(--rt-ink); color: var(--rt-bg); font-size: 12px; font-weight: 750; white-space: nowrap; pointer-events: none; opacity: 0; scale: .4; transform-origin: 50% 130%; transition: opacity var(--rt-t-2), scale var(--rt-t-4) var(--rt-spring); }
+.rt-react > label > .rt-face { pointer-events: none; transition: scale var(--rt-t-4) var(--rt-spring); }
+.rt-react > label > .rt-face :is(.rt-face__rig, .rt-face__art, .rt-face__cast) { will-change: auto; } /* membesar saat didekati, jadi harus digambar ulang supaya tetap tajam */
+@media (hover: hover) { .rt-react > label:hover > span { opacity: 1; scale: 1; } .rt-react:has(label:hover) > label:not(:hover) > span { opacity: 0; scale: .4; } }
+.rt-react > label:has(:checked) > span, .rt-react > label:has(:focus-visible) > span { opacity: 1; scale: 1; }
+.rt-react > label:has(:focus-visible) { outline: 3px solid var(--rt-on-focus, var(--rt-focus)); outline-offset: 3px; }
+.rt-react:has(:checked) > label:not(:has(:checked), :hover) { opacity: .66; filter: saturate(.85); } .rt-react > label:has(:checked) > .rt-face { scale: 1.16; }
+.rt-react--sm { --rt-face: 38px; padding: 6px 9px 9px; }
+@media (max-width: 420px) { .rt-react { --rt-face: 46px; gap: 0; } }

@@ -1,0 +1,50 @@
+/* ==========================================================================
+   Date picker   <input data-rt="datepicker" [data-range] [data-min] [data-max]>
+   .rt-cal dipakai di popover maupun langsung di halaman (data-rt="minical").
+   ========================================================================== */
+.rt-date { position: relative; }
+.rt-datepop { padding: 0; overflow: hidden; }
+.rt-datepop:is(:popover-open, .rt-pop--inline) { display: flex; }
+.rt-datepop__presets { display: flex; flex-direction: column; gap: 3px; padding: 14px 10px 18px; min-inline-size: 162px; background: var(--rt-surface-2); }
+.rt-datepop__presets > button { padding: 8px 14px; border: 0; border-radius: 99px; background: none; color: var(--rt-ink-2); font: inherit; font-size: var(--rt-text-sm); font-weight: 650; text-align: start; cursor: pointer; transition: scale var(--rt-t-4) var(--rt-spring); }
+.rt-datepop__presets > button:hover { background: var(--rt-wash-2); color: var(--rt-ink); } .rt-datepop__presets > button:active { scale: 1.06 .84; transition-duration: 60ms; }
+.rt-datepop__presets > button[aria-pressed="true"] { background: radial-gradient(92% 78% at 50% 108%, var(--rt-accent-lit), transparent 74%), var(--rt-accent); color: var(--rt-on-accent); font-weight: 750; box-shadow: inset 0 1.5px 1px -.5px oklch(1 0 0 / .6); }
+.rt-datepop__months { display: flex; }
+.rt-datepop__main { display: flex; flex-direction: column; }
+.rt-datepop__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 9px 13px; padding-block: 8px 9px; padding-inline: 16px 9px; border-radius: var(--rt-r-md); background: var(--rt-surface-2); font-size: var(--rt-text-sm); font-weight: 600; color: var(--rt-ink-2); }
+@media (max-width: 620px) { .rt-datepop:popover-open { flex-direction: column; } .rt-datepop__presets { flex-direction: row; overflow-x: auto; padding: 10px; max-inline-size: 324px; scrollbar-width: none; } .rt-datepop__presets > button { white-space: nowrap; } .rt-datepop__months > :nth-child(2) { display: none; } }
+
+.rt-cal { --_c: calc(42px * var(--rt-density)); display: grid; gap: 10px; padding: 16px 15px 18px; inline-size: calc(var(--_c) * 7 + 30px); max-inline-size: 100%; user-select: none; }
+.rt-cal__head { display: flex; align-items: center; gap: 2px; }
+.rt-cal__title { flex: 1; display: flex; gap: 0; justify-content: center; }
+.rt-cal__title > button, .rt-cal__title > span { padding: 5px 7px 6px; border: 0; border-radius: 12px; background: none; color: var(--rt-ink); font: inherit; font-family: var(--rt-font-display); font-size: 1.3125rem; font-weight: 400; line-height: 1; letter-spacing: -.02em; cursor: pointer; transition: scale var(--rt-t-4) var(--rt-spring); }
+.rt-cal__title > button:hover { background: var(--rt-wash-2); } .rt-cal__title > button:active { scale: 1.08 .86; transition-duration: 60ms; }
+.rt-cal__nav { display: grid; place-items: center; inline-size: 36px; block-size: 36px; padding: 0; border: 0; border-radius: 50%; background: var(--rt-wash); color: var(--rt-ink); cursor: pointer; font-size: 13px; transition: scale var(--rt-t-4) var(--rt-spring), background-color var(--rt-t-1); }
+.rt-cal__nav:hover { background: var(--rt-wash-2); scale: 1.1; } .rt-cal__nav:active { scale: 1.2 .8; transition-duration: 60ms; } .rt-cal__nav:disabled { opacity: .3; pointer-events: none; } .rt-cal__nav[data-hide] { visibility: hidden; }
+[dir="rtl"] .rt-cal__nav > .rt-icon { rotate: 180deg; }
+.rt-cal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 3px; } .rt-cal__row { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; min-block-size: calc(var(--_c) - 4px); } .rt-cal__row:first-child { min-block-size: 0; }
+.rt-cal__grid[data-move="next"] { animation: rt-geser var(--rt-t-4) var(--rt-spring-soft); } .rt-cal__grid[data-move="prev"] { --_dx: -26px; animation: rt-geser var(--rt-t-4) var(--rt-spring-soft); }
+@keyframes rt-geser { from { opacity: 0; translate: var(--_dx, 26px) 0; } }
+.rt-cal__dow { display: grid; place-items: center; block-size: 28px; font-size: var(--rt-text-xs); font-weight: 750; color: var(--rt-ink-3); }
+.rt-cal__day { position: relative; isolation: isolate; display: grid; place-items: center; block-size: calc(var(--_c) - 4px); padding: 0; border: 0; background: none; color: var(--rt-ink); font: inherit; font-size: var(--rt-text-md); font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; outline: 0; }
+/* Bola di belakang angka */
+.rt-cal__day::before { content: ""; position: absolute; z-index: -1; inset-block: 0; left: 50%; inline-size: calc(var(--_c) - 4px); max-inline-size: 100%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; transition: background-color var(--rt-t-1), scale var(--rt-t-4) var(--rt-spring); }
+.rt-cal__day:hover::before { background: var(--rt-wash-2); } .rt-cal__day:active::before { scale: 1.16 .84; transition-duration: 60ms; }
+.rt-cal__day[data-out] { color: var(--rt-ink-3); }
+.rt-cal__day[data-today]::after { content: ""; position: absolute; inset-block-end: 4px; inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--rt-accent); }
+/* Rentang: tabung jeli lembut dari ujung ke ujung */
+.rt-cal__day[data-in] { background: var(--rt-accent-soft-2); }
+.rt-cal__day[data-in]:nth-child(7n + 1) { border-start-start-radius: 99px; border-end-start-radius: 99px; } .rt-cal__day[data-in]:nth-child(7n) { border-start-end-radius: 99px; border-end-end-radius: 99px; }
+.rt-cal__day[data-from] { background: linear-gradient(90deg, transparent 50%, var(--rt-accent-soft-2) 50%); } .rt-cal__day[data-to] { background: linear-gradient(90deg, var(--rt-accent-soft-2) 50%, transparent 50%); } .rt-cal__day[data-from][data-to] { background: none; }
+[dir="rtl"] .rt-cal__day[data-from]:not([data-to]) { background: linear-gradient(270deg, transparent 50%, var(--rt-accent-soft-2) 50%); } [dir="rtl"] .rt-cal__day[data-to]:not([data-from]) { background: linear-gradient(270deg, var(--rt-accent-soft-2) 50%, transparent 50%); }
+.rt-cal__day[aria-selected="true"] { color: var(--rt-on-accent); font-weight: 800; }
+.rt-cal__day[aria-selected="true"]::before {
+  background: var(--rt-glint) 20% 12% / calc(36% * var(--rt-gloss)) auto no-repeat, radial-gradient(92% 78% at 50% 108%, var(--rt-accent-lit), transparent 74%), var(--rt-accent);
+  box-shadow: inset 0 0 0 1px oklch(from var(--rt-accent-deep) l c h / .3), inset 0 1.5px 1px -.5px oklch(1 0 0 / .6), 0 4px 7px -3px var(--rt-accent-deep); animation: rt-bulat var(--rt-t-4) var(--rt-ease);
+}
+@keyframes rt-bulat { from { scale: .5; } 22% { scale: 1.16 .84; } 44% { scale: .92 1.1; } 66% { scale: 1.05 .95; } 84% { scale: .985 1.01; } }
+.rt-cal__day[aria-selected="true"][data-today]::after { background: currentColor; }
+.rt-cal__day:focus-visible::before { outline: 3px solid var(--rt-on-focus, var(--rt-focus)); outline-offset: 2px; }
+.rt-cal__day:disabled { color: var(--rt-ink-off); text-decoration: line-through; cursor: not-allowed; } .rt-cal__day:disabled::before { background: none !important; }
+.rt-cal__pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; inline-size: calc(var(--_c) * 7); max-inline-size: 100%; min-block-size: calc(var(--_c) * 6); align-content: center; }
+.rt-cal__pick > button { block-size: 50px; border: 0; border-radius: var(--rt-r-md); corner-shape: squircle; background: var(--rt-wash); color: var(--rt-ink); font: inherit; font-size: var(--rt-text-md); font-weight: 750; cursor: pointer; transition: scale var(--rt-t-4) var(--rt-spring); } .rt-cal__pick > button:hover { background: var(--rt-wash-2); scale: 1.05; } .rt-cal__pick > button:active { scale: 1.08 .84; transition-duration: 60ms; } .rt-cal__pick > button[aria-pressed="true"] { background: radial-gradient(92% 78% at 50% 108%, var(--rt-accent-lit), transparent 74%), var(--rt-accent); color: var(--rt-on-accent); box-shadow: inset 0 1.5px 1px -.5px oklch(1 0 0 / .6); }

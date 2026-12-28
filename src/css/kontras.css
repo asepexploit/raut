@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Raut · kontras tinggi
+   Berlaku di "Tema kontras" Windows dan setelan serupa (forced-colors: active).
+   Sistem mengganti semua warna dengan palet pilihan orangnya, lalu membuang
+   bayangan dan gradasi. Tepi, alur, dan status terpilih digambar ulang di sini
+   dengan warna sistem: Highlight = terpilih, CanvasText = tepi.
+   ========================================================================== */
+/* Yang meminta layar tanpa tembus pandang mendapat es yang padat */
+@media (prefers-reduced-transparency: reduce) {
+  :is(.rt-card, .rt-btn, .rt-badge)[class*="--glass"], .rt-navbar--glass > .rt-navbar__in { background: oklch(.95 calc(.03 * var(--rt-tint)) var(--rt-tint-h)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (forced-colors: active) {
+  /* Kilau tanpa url(), supaya latar jeli ikut diganti warna sistem */
+  :root { --rt-glint: linear-gradient(#0000, #0000); --rt-focus: Highlight; }
+  .rt, .rt * { --rt-on-focus: Highlight; }
+
+  /* Ikon dan centang bertopeng: ikut warna teks di sekitarnya --------------------- */
+  .rt-icon { color: inherit !important; }
+  .rt-icon, .rt-delta::before, .rt-btn[data-state="done"]::after, .rt-table__sort::after, .rt-select__opt::after,
+  .rt-menu__item[aria-haspopup="menu"]::after, .rt-menu__item:is([role="menuitemcheckbox"], [role="menuitemradio"])::before,
+  .rt-navbar__toggle::before, .rt-navbar__toggle::after {
+    forced-color-adjust: preserve-parent-color; background-color: currentColor !important;
+  }
+
+  /* Warnanya adalah isinya, jadi dibiarkan ----------------------------------------- */
+  .rt-muka, .rt-avatar, .rt-chip-icon, .rt-dot, .rt-swatch, .rt-split > *, .rt-loader, .rt-strength > i, .rt-sticker,
+  .rt-switch::before, .rt-error::before, .rt-select__none::before, .rt-upload__meta::before, .rt-dots--muka::before, .rt-toc::after, .rt-bubble--typing > span > i,
+  .rt-chart svg, .rt-chart__legend i, .rt-chart__tip i, .rt-chart__key::before, .rt-checklist li::before, .rt-crumbs li + li::before, .rt-topbar::before {
+    forced-color-adjust: none;
+  }
+  .rt-chart text { fill: CanvasText !important; } .rt-chart :is(.c-grid, .c-base) { stroke: CanvasText; opacity: .32; } .rt-chart :is(.c-cross, .c-ref) { stroke: CanvasText; } .rt-chart .c-dot { stroke: Canvas; }
+  .rt-avatars > *, .rt-pin > :is(.rt-count, .rt-dot) { outline-color: Canvas; }
+
+  /* Tepi pengganti bayangan ---------------------------------------------------------- */
+  .rt-jelly, .rt-card, .rt-tray, .rt-grid, .rt-calendar, .rt-code, .rt-app__main, .rt-board, .rt-scratch, .rt-empty--drop, .rt-upload__item,
+  .rt-accordion:not(.rt-accordion--split, .rt-accordion--plain), .rt-accordion--split > .rt-accordion__item,
+  .rt-dialog, .rt-drawer, .rt-command, .rt-pop, .rt-tip, .rt-chart__tip, .rt-toast, .rt-alert:not(.rt-alert--line),
+  .rt-seg, .rt-chip, .rt-tabs--pill > .rt-tabs__list, .rt-tabs--folder > .rt-tabs__panel, .rt-crumbs--track li, .rt-navbar--float > .rt-navbar__in,
+  .rt-dock, .rt-react, .rt-dock__item > span, .rt-react > label > span, .rt-bubble, .rt-bubble__react, .rt-slide,
+  .rt-badge, .rt-tag, .rt-count, .rt-kbd, .rt-event, .rt-skeleton, .rt-progress, .rt-dots > button, code.rt-inline, .rt-deck__pile > *, .rt-empty__art::before, .rt-empty__art::after,
+  .rt-steps__node, .rt-timeline__node:not(:has(> .rt-avatar, > .rt-muka)), .rt-grid__bulk { border: 1px solid CanvasText; background-color: Canvas !important; }
+  .rt-strength > i { border: 1px solid CanvasText; }
+  .rt-btn, .rt-input, .rt-otp > input, .rt-check, .rt-radio, .rt-switch, .rt-cal__nav { border: 1px solid ButtonText; }
+  .rt-btn--link { border: 0; }
+  .rt-upload__zone { border: 2px dashed CanvasText; } .rt-upload[data-drag] .rt-upload__zone { border-color: Highlight; }
+  .rt-navbar:not(.rt-navbar--float) { border-block-end: 1px solid CanvasText; }
+  :is(.rt-card, .rt-btn, .rt-badge)[class*="--glass"], .rt-navbar--glass > .rt-navbar__in { background: Canvas !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+  /* Huruf besar: tanpa kotak latar di belakang tiap baris, yang bisa menutupi baris di atasnya */
+  :is(.rt-display, .rt-h1, .rt-h2, .rt-h3, .rt-stat__value, .rt-plan__price, .rt-letters, .rt-marquee--band):not(a *) { forced-color-adjust: none; color: CanvasText; }
+  :is(.rt-display, .rt-h1, .rt-h2, .rt-h3) .rt-badge { forced-color-adjust: auto; } .rt-stat__value small, .rt-plan__price small { color: inherit; } .rt-marquee--band { background: Canvas; border-block: 1px solid CanvasText; }
+
+  /* Garis pemisah */
+  .rt-divider, .rt-divider--label::before, .rt-divider--label::after, .rt-menu__sep, .rt-dock__sep, .rt-sidebar__sub::before { background: CanvasText; }
+  .rt-divider, .rt-menu__sep { block-size: 1px; } .rt-dock__sep, .rt-sidebar__sub::before { inline-size: 1px; }
+  .rt-table tbody tr + tr > *, .rt-table tfoot :is(th, td), .rt-list > * + * { border-block-start: 1px solid CanvasText; }
+  .rt-calendar__day { border: 0 solid CanvasText; border-inline-end-width: 1px; border-block-end-width: 1px; } .rt-calendar__day:nth-child(7n) { border-inline-end-width: 0; }
+  .rt-grid__cell { border-block-end-width: 1px; } .rt-settings > * + *, .rt-dl > * + *, .rt-accordion:not(.rt-accordion--split) > .rt-accordion__item + .rt-accordion__item, .rt-sidebar__foot { border-width: 1px 0 0; }
+
+  /* Terpilih, aktif, dan aksi utama -------------------------------------------------- */
+  :is(.rt-btn--solid, .rt-btn--gradient):not(:disabled, [aria-disabled="true"]), .rt-btn[aria-pressed="true"], .rt-chip:has(input:checked),
+  .rt-seg > :is([aria-selected="true"], [aria-pressed="true"], :has(input:checked)), .rt-tabs--pill > .rt-tabs__list > .rt-tabs__tab[aria-selected="true"],
+  .rt-navbar__link[aria-current="page"], .rt-sidebar__item[aria-current="page"], .rt-pages__item[aria-current="page"], .rt-crumbs--track li[aria-current="page"], .rt-dock__item[aria-current],
+  .rt-dots:not(.rt-dots--muka) > button[aria-current="true"], .rt-menu__item:is(:focus, [data-active], [aria-expanded="true"]), .rt-select__opt[data-active], .rt-command__item[aria-selected="true"],
+  .rt-cal__day[aria-selected="true"], .rt-cal__pick > button[aria-pressed="true"], .rt-datepop__presets > button[aria-pressed="true"], .rt-calendar__day[data-today] .rt-calendar__num,
+  .rt-check:is(:checked, :indeterminate), .rt-radio:checked, .rt-switch:checked, .rt-steps__item[data-state="done"] .rt-steps__node, .rt-timeline__item[data-state="done"] > .rt-timeline__node:not(:has(> .rt-avatar, > .rt-muka)) {
+    forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; box-shadow: none !important;
+  }
+  :is(.rt-btn, .rt-chip, .rt-seg > *, .rt-tabs__tab, .rt-navbar__link, .rt-sidebar__item, .rt-crumbs--track li, .rt-menu__item, .rt-select__opt, .rt-command__item) :is(small, b, a, .rt-kbd, .rt-keys, .rt-count, .rt-badge, .rt-menu__end, .rt-btn__count) { color: inherit !important; background: none !important; }
+  .rt-select__opt mark, .rt-command mark { color: CanvasText; text-decoration: underline 2px; text-underline-offset: 3px; } :is(.rt-select__opt[data-active], .rt-command__item[aria-selected="true"]) mark { color: HighlightText; }
+  .rt-cal__day[aria-selected="true"], .rt-pages__item[aria-current="page"] { border-radius: 99px; corner-shape: round; }
+  /* Jeli yang meluncur diganti warna di butirnya sendiri, kecuali garis di bawah tab */
+  .rt-seg::before, .rt-pages > ul::before, .rt-sidebar__nav::before, .rt-navbar__links::before, .rt-tabs__list::before, .rt-tabs--pill > .rt-tabs__list::after, .rt-cal__day::before { background: none !important; box-shadow: none !important; }
+  .rt-tabs:not(.rt-tabs--pill, .rt-tabs--folder) > .rt-tabs__list { border-block-end: 1px solid CanvasText; border-radius: 0; }
+  .rt-tabs--vertical:not([data-narrow]) > .rt-tabs__list { border-block-end: 0; border-inline-start: 1px solid CanvasText; }
+  .rt-tabs:not(.rt-tabs--pill, .rt-tabs--folder) > .rt-tabs__list::after { forced-color-adjust: none; background: Highlight; box-shadow: none; }
+  .rt-tabs--folder > .rt-tabs__list > .rt-tabs__tab[aria-selected="true"] { border: 1px solid CanvasText; border-block-end: 0; text-decoration: underline 3px Highlight; text-underline-offset: 6px; }
+  .rt-card--pick:has(input:checked), .rt-table tr[aria-selected="true"], .rt-grid__row[aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .rt-swatch:has(input:checked), .rt-react > label:has(:checked), .rt-rating--muka > input:checked + label { outline: 3px solid Highlight; outline-offset: 2px; border-radius: 50%; }
+  .rt-calendar__day[aria-selected="true"]:not([data-today]) .rt-calendar__num { border: 2px solid Highlight; }
+  .rt-cal__day[data-in], .rt-cal__day[data-from], .rt-cal__day[data-to] { border-block: 1px solid Highlight; } .rt-cal__day[data-today] { text-decoration: underline 2px; text-underline-offset: 4px; }
+  :is(.rt-steps__item, .rt-timeline__item)[data-state="now"] > :is(.rt-steps__node, .rt-timeline__node) { border: 3px solid Highlight; }
+
+  /* Isian dan alur -------------------------------------------------------------------- */
+  .rt-progress::before, .rt-range::after, .rt-slide__fill, .rt-steps__item::after, .rt-timeline__item:is([data-state="done"], [data-state="now"])::before, .rt-notif__item::after {
+    forced-color-adjust: none; background: Highlight !important; box-shadow: none !important;
+  }
+  .rt-progress--live::after, .rt-switch:checked::after { display: none; }
+  .rt-steps__item::before, .rt-timeline__item:not([data-state="done"], [data-state="now"])::before, .rt-toc::before, .rt-range::before { border: 1px solid CanvasText; }
+  .rt-ring::before, .rt-ring::after { forced-color-adjust: none; box-shadow: none; } .rt-ring::before { background: CanvasText; opacity: .32; }
+  .rt-ring::after { background: conic-gradient(Highlight calc(min(100, var(--rt-value)) * 1%), transparent 0); }
+  .rt-slide[data-state] .rt-slide__text { forced-color-adjust: none; color: HighlightText; }
+  .rt-slider { forced-color-adjust: none; }
+  .rt-slider::-webkit-slider-runnable-track { background: linear-gradient(90deg, Highlight var(--_v), Canvas var(--_v)); box-shadow: 0 0 0 1px CanvasText; }
+  [dir="rtl"] .rt-slider::-webkit-slider-runnable-track { background: linear-gradient(270deg, Highlight var(--_v), Canvas var(--_v)); }
+  .rt-slider::-moz-range-track { background: Canvas; box-shadow: 0 0 0 1px CanvasText; } .rt-slider::-moz-range-progress { background: Highlight; }
+  .rt-rating:not(.rt-rating--muka) > label::before { forced-color-adjust: none; background: color-mix(in srgb, CanvasText 35%, Canvas); } .rt-rating:not(.rt-rating--muka) > :is(input:checked ~ label, label:hover, label:hover ~ label)::before { background: Highlight; }
+  .rt-accordion__item > summary::after { forced-color-adjust: none; color: CanvasText; background-color: Canvas; box-shadow: inset 0 0 0 1px CanvasText; }
+  .rt-accordion__item[open] > summary::after { background: linear-gradient(CanvasText 0 0) 50% 50% / 15px 3.4px no-repeat, Canvas; box-shadow: inset 0 0 0 1px CanvasText; }
+  select.rt-input:not([multiple]) { appearance: auto; -webkit-appearance: auto; background-image: none; padding-inline-end: 10px; } /* panah bawaan ikut warna teks */
+  .rt-shimmer { color: CanvasText; background: none; }
+  .rt-scratch :is(.rt-scratch__foil, .rt-scratch__key) { display: none; } /* isinya langsung kelihatan */
+
+  /* Fokus yang biasanya digambar dengan bayangan */
+  .rt-input:focus, .rt-input:focus-within, .rt-otp > input:focus, .rt-select__btn[aria-expanded="true"], .rt-grid__input, .rt-select__search:focus-within, .rt-command__search:focus-within { outline: 2px solid Highlight; outline-offset: 1px; }
+  .rt-grid__cell:focus-visible, .rt-grid__cell[data-focus]:focus, .rt-calendar__day:focus-visible, .rt-calendar__day[data-drop] { outline: 3px solid Highlight; outline-offset: -3px; }
+  .rt-btn:hover:not(:disabled), .rt-input:hover, .rt-chip:hover { border-color: Highlight; }
+}

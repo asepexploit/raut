@@ -1,0 +1,30 @@
+/* ==========================================================================
+   Stepper   data-rt="stepper"
+   .rt-steps [--vertical]   Sedotan terisi jeli saat langkah selesai.
+   ========================================================================== */
+.rt-steps { container: rt-steps / inline-size; display: grid; gap: 26px; min-inline-size: 0; }
+.rt-steps__list { display: flex; counter-reset: s; }
+.rt-steps__item { position: relative; flex: 1; display: grid; justify-items: center; gap: 10px; text-align: center; counter-increment: s; min-inline-size: 0; padding-inline: 6px; }
+.rt-steps__item::before, .rt-steps__item::after { content: ""; position: absolute; inset-block-start: 17px; inset-inline-start: calc(-50% + 16px); inline-size: calc(100% - 32px); block-size: 12px; }
+.rt-steps__item::before { background: var(--rt-well); box-shadow: inset 0 2.5px 3px -1px var(--rt-sunk), inset 0 -1px 0 var(--rt-line); }
+.rt-steps__item::after { background: linear-gradient(oklch(1 0 0 / calc(.45 * var(--rt-gloss))) 0 3px, transparent 3px) 0 2px no-repeat, linear-gradient(90deg, var(--rt-accent), var(--rt-accent)); clip-path: inset(0 100% 0 0); transition: clip-path var(--rt-t-4) var(--rt-ease); } [dir="rtl"] .rt-steps__item::after { clip-path: inset(0 0 0 100%); }
+.rt-steps__item:is([data-state="done"], [data-state="now"])::after { clip-path: inset(0); }
+.rt-steps__item:first-child::before, .rt-steps__item:first-child::after { display: none; }
+.rt-steps__node { position: relative; z-index: 1; display: grid; place-items: center; inline-size: 46px; block-size: 46px; padding: 0; border: 0; border-radius: 50%; background: var(--rt-well); color: var(--rt-ink-3); box-shadow: var(--rt-sink-1), 0 0 0 4px var(--rt-steps-bg, transparent); font-family: var(--rt-font-display); font-size: 1.25rem; font-weight: 400; cursor: pointer; transition: color var(--rt-t-3), box-shadow var(--rt-t-3) var(--rt-ease), scale var(--rt-t-4) var(--rt-spring); }
+.rt-steps__node:disabled { cursor: default; } .rt-steps__node:not(:disabled):hover { scale: 1.1; } .rt-steps__node:not(:disabled):active { scale: 1.2 .8; transition-duration: 60ms; }
+.rt-steps__node::before { content: counter(s); }
+.rt-steps__item[data-state="now"] .rt-steps__node { background: var(--rt-control); color: var(--rt-accent-ink); box-shadow: inset 0 0 0 4.5px var(--rt-accent), 0 0 0 6px var(--rt-accent-soft-2); animation: rt-jatuh calc(860ms * var(--rt-speed)) calc(180ms * var(--rt-speed)) var(--rt-ease) backwards; }
+.rt-steps__item[data-state="done"] .rt-steps__node { background: var(--rt-glint) 18% 11% / calc(15px * var(--rt-gloss)) auto no-repeat, radial-gradient(92% 78% at 50% 108%, var(--rt-accent-lit), transparent 74%), var(--rt-accent); color: var(--rt-on-accent); box-shadow: inset 0 0 0 1.5px oklch(from var(--rt-accent-deep) l c h / .26), inset 0 2px 1.5px -.5px oklch(1 0 0 / calc(.66 * var(--rt-gloss))), 0 6px 10px -4px var(--rt-accent-deep); animation: rt-goyang var(--rt-t-4) var(--rt-ease); }
+.rt-steps__item[data-state="done"] .rt-steps__node::before { content: ""; inline-size: 19px; block-size: 19px; background: currentColor; -webkit-mask: var(--rt-i-check) center / contain no-repeat; mask: var(--rt-i-check) center / contain no-repeat; animation: rt-pop var(--rt-t-4) var(--rt-spring); }
+.rt-steps__item[data-state="error"] .rt-steps__node { background: var(--rt-muka-sedih) center / 100% no-repeat, radial-gradient(92% 78% at 50% 108%, oklch(.72 .23 30), transparent 74%), var(--rt-danger); color: transparent; box-shadow: 0 0 0 6px var(--rt-danger-soft); animation: rt-geleng calc(460ms * var(--rt-speed)) var(--rt-ease); }
+.rt-steps__label { font-size: var(--rt-text-md); font-weight: 700; line-height: 1.3; color: var(--rt-on-3, var(--rt-ink-3)); transition: color var(--rt-t-2); } .rt-steps__label small { display: block; font-size: var(--rt-text-sm); font-weight: 500; color: var(--rt-on-3, var(--rt-ink-3)); }
+.rt-steps__item:is([data-state="now"], [data-state="done"]) .rt-steps__label { color: var(--rt-on, var(--rt-ink)); }
+.rt-steps__panel[hidden] { display: none; } .rt-steps__panel:not([hidden]) { animation: rt-step-in var(--rt-t-4) var(--rt-spring-soft); }
+@keyframes rt-step-in { from { opacity: 0; translate: calc(var(--rt-step-dir, 1) * 44px) 0; scale: .97; } }
+.rt-steps__foot { display: flex; align-items: center; gap: 10px; } .rt-steps__foot > :nth-child(2) { margin-inline-start: auto; }
+@container rt-steps (max-width: 440px) { .rt-steps:not(.rt-steps--vertical) .rt-steps__label { display: none; } .rt-steps:not(.rt-steps--vertical) .rt-steps__item[data-state="now"] .rt-steps__label { display: block; white-space: nowrap; } }
+
+.rt-steps--vertical .rt-steps__list { flex-direction: column; }
+.rt-steps--vertical .rt-steps__item { grid-template-columns: 46px minmax(0, 1fr); justify-items: start; gap: 16px; text-align: start; padding: 0 0 26px; flex: none; } .rt-steps--vertical .rt-steps__item:last-child { padding-block-end: 0; }
+.rt-steps--vertical .rt-steps__item::before, .rt-steps--vertical .rt-steps__item::after { display: block; inset: auto; inset-block-start: 42px; inset-inline-start: 17px; inline-size: 12px; block-size: calc(100% - 38px); } .rt-steps--vertical .rt-steps__item::after { background: linear-gradient(90deg, oklch(1 0 0 / calc(.45 * var(--rt-gloss))) 0 3px, transparent 3px) 2px 0 no-repeat, var(--rt-accent); clip-path: inset(0 0 100% 0); } .rt-steps--vertical .rt-steps__item[data-state="done"]::after { clip-path: inset(0); } .rt-steps--vertical .rt-steps__item[data-state="now"]::after { clip-path: inset(0 0 100% 0); }
+.rt-steps--vertical .rt-steps__item:last-child::before, .rt-steps--vertical .rt-steps__item:last-child::after { display: none; } .rt-steps--vertical .rt-steps__label { padding-block-start: 11px; }

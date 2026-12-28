@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Choice: checkbox, radio, switch, segmented, chip pilihan
+   Semuanya input asli, jadi ikut terkirim dalam form dan terbaca pembaca layar.
+   ========================================================================== */
+.rt-check, .rt-radio {
+  appearance: none; -webkit-appearance: none; position: relative; flex: none; display: inline-grid; place-content: center; margin: 0; cursor: pointer;
+  --_s: 24px; --j-gx: 4px; --j-gy: 2.5px; --j-gw: 11px; inline-size: var(--_s); block-size: var(--_s); border: 0; border-radius: calc(var(--rt-r-md) * .44); outline-offset: 3px;
+  background: var(--rt-well); color: var(--j-on); box-shadow: var(--rt-sink-1);
+  transition: background-color var(--rt-t-2) var(--rt-ease), box-shadow var(--rt-t-2) var(--rt-ease), scale var(--rt-t-4) var(--rt-spring);
+}
+.rt-radio { border-radius: 50%; --j-gx: 5px; }
+:is(.rt-check--sm, .rt-radio--sm) { --_s: 19px; --j-gx: 3px; --j-gy: 2px; --j-gw: 8px; } :is(.rt-check--lg, .rt-radio--lg) { --_s: 32px; --j-gx: 6px; --j-gy: 3.5px; --j-gw: 15px; }
+.rt-check:active, .rt-radio:active { scale: 1.18 .74; transition-duration: 60ms; }
+@media (hover: hover) { :is(.rt-check, .rt-radio):hover:not(:checked, :indeterminate, :disabled) { box-shadow: var(--rt-sink-1), 0 0 0 4px var(--rt-accent-soft); } }
+:is(.rt-check:checked, .rt-check:indeterminate, .rt-radio:checked) { background: var(--j-fill); box-shadow: var(--j-thin); animation: rt-goyang var(--rt-t-4) var(--rt-ease); }
+.rt-check::before {
+  content: ""; inline-size: calc(var(--_s) * .7); block-size: calc(var(--_s) * .7); background: currentColor; scale: 0; rotate: -40deg;
+  -webkit-mask: var(--rt-i-check) center / contain no-repeat; mask: var(--rt-i-check) center / contain no-repeat; transition: scale var(--rt-t-4) var(--rt-spring), rotate var(--rt-t-4) var(--rt-spring);
+}
+.rt-check:is(:checked, :indeterminate)::before { scale: 1; rotate: 0deg; }
+.rt-check:indeterminate::before { -webkit-mask-image: var(--rt-i-minus); mask-image: var(--rt-i-minus); }
+/* Bola jatuh ke dalam mangkuk */
+.rt-radio::before { content: ""; inline-size: calc(var(--_s) * .42); block-size: calc(var(--_s) * .42); border-radius: 50%; background: currentColor; scale: 0; translate: 0 -9px; transition: scale var(--rt-t-4) var(--rt-spring), translate var(--rt-t-4) var(--rt-spring); }
+.rt-radio:checked::before { scale: 1; translate: 0 0; }
+:is(.rt-check, .rt-radio, .rt-switch):disabled { opacity: .45; filter: saturate(.4); cursor: not-allowed; }
+.rt-check[aria-invalid="true"], .rt-radio[aria-invalid="true"] { box-shadow: var(--rt-sink-1), 0 0 0 2.5px var(--rt-danger); }
+
+/* Saklar: tidur saat mati, bangun saat nyala. --plain tanpa wajah --------------------- */
+.rt-switch {
+  --_w: 58px; --_hh: 34px; --_pad: 4px; --_t: calc(var(--_hh) - var(--_pad) * 2);
+  appearance: none; -webkit-appearance: none; position: relative; flex: none; margin: 0; cursor: pointer; border: 0; outline-offset: 3px;
+  inline-size: var(--_w); block-size: var(--_hh); border-radius: 99px; background: var(--rt-well); box-shadow: var(--rt-sink-1);
+  transition: background-color var(--rt-t-3) var(--rt-ease), box-shadow var(--rt-t-3) var(--rt-ease);
+}
+.rt-switch::before {
+  content: ""; position: absolute; inset-block-start: var(--_pad); inset-inline-start: var(--_pad); inline-size: var(--_t); block-size: var(--_t); border-radius: 99px;
+  background: var(--rt-muka-tidur) center / auto 118% no-repeat, var(--rt-glint) 18% 10% / 9px auto no-repeat, radial-gradient(90% 78% at 50% 108%, #fff, transparent 74%), oklch(.945 .03 var(--rt-tint-h));
+  box-shadow: inset 0 0 0 1px oklch(.5 .12 var(--rt-tint-h) / .16), inset 0 1.5px 1px -.5px #fff, 0 3px 6px -1px oklch(.3 .12 var(--rt-tint-h) / .5);
+  transition: inset-inline-start var(--rt-t-4) var(--rt-spring), inline-size var(--rt-t-2) var(--rt-ease), rotate var(--rt-t-4) var(--rt-spring-soft);
+}
+.rt-switch:checked { background: var(--j-body); box-shadow: var(--j-thin); }
+.rt-switch:checked::before { inset-inline-start: calc(100% - var(--_t) - var(--_pad)); rotate: 360deg; background-image: var(--rt-muka-senang), var(--rt-glint), radial-gradient(90% 78% at 50% 108%, #fff, transparent 74%), linear-gradient(oklch(.945 .03 var(--rt-tint-h)) 0 0); }
+.rt-switch--plain::before, .rt-switch--plain:checked::before { background-image: none, var(--rt-glint), radial-gradient(90% 78% at 50% 108%, #fff, transparent 74%), linear-gradient(oklch(.945 .03 var(--rt-tint-h)) 0 0); }
+.rt-switch:active:not(:disabled)::before { inline-size: calc(var(--_t) + 8px); }
+.rt-switch:checked:active:not(:disabled)::before { inset-inline-start: calc(100% - var(--_t) - var(--_pad) - 8px); }
+.rt-switch--sm { --_w: 42px; --_hh: 25px; --_pad: 3px; }
+.rt-switch--lg { --_w: 86px; --_hh: 50px; --_pad: 5px; }
+
+/* Label + keterangan di samping kontrol */
+.rt-choice { display: flex; align-items: flex-start; gap: 11px; cursor: pointer; font-size: var(--rt-text-md); line-height: 1.4; }
+.rt-choice > :is(.rt-check, .rt-radio) { margin-block-start: -1px; }
+.rt-choice > :is(.rt-check, .rt-radio, .rt-switch):focus-visible { outline: 3px solid var(--rt-on-focus, var(--rt-focus)); }
+.rt-choice__text { flex: 1; min-inline-size: 0; font-weight: 650; }
+.rt-choice__text small { display: block; margin-block-start: 1px; font-size: var(--rt-text-sm); font-weight: 450; line-height: 1.45; color: var(--rt-on-3, var(--rt-ink-3)); }
+.rt-choice:has(:disabled) { color: var(--rt-on-3, var(--rt-ink-3)); cursor: not-allowed; }
+.rt-choice--end { justify-content: space-between; }
+.rt-choice:has(> .rt-switch) { align-items: center; } /* saklarnya lebih tinggi dari satu baris teks */
+.rt-choices { display: grid; gap: 14px; }
+
+/* Baris pengaturan */
+.rt-settings { display: grid; }
+.rt-settings > * { padding-block: 16px; }
+.rt-settings > * + * { border-block-start: 2px solid var(--rt-line); }
+.rt-card:not(.rt-card--pad) > .rt-settings { padding: 4px 22px 8px; }
+
+/* Chip pilihan (checkbox/radio berbentuk pil) */
+.rt-chips { display: flex; flex-wrap: wrap; gap: 9px; }
+.rt-chip {
+  --j: var(--rt-control); --j-gx: 11px; --j-gy: 4.5px; --j-gw: 18px;
+  position: relative; display: inline-flex; align-items: center; gap: 7px; min-block-size: var(--rt-h-sm); padding: 0 16px; border-radius: 99px; cursor: pointer; user-select: none;
+  background: var(--j-fill); color: var(--j-on); box-shadow: var(--j-thin); font-size: var(--rt-text-sm); font-weight: 700; transform-origin: var(--rt-ox, 50%) 60%;
+  transition: --j var(--rt-t-3) var(--rt-ease), color var(--rt-t-2) var(--rt-ease), scale var(--rt-t-4) var(--rt-spring);
+}
+.rt-chip > input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; inline-size: 100%; block-size: 100%; }
+@media (hover: hover) { .rt-chip:hover { animation: rt-kenyal var(--rt-t-4) var(--rt-ease); } }
+.rt-chip:active { scale: 1.09 .84; transition-duration: 70ms; }
+.rt-chip:has(input:checked) { --j: var(--rt-accent); }
+.rt-chip:has(input:focus-visible) { outline: 3px solid var(--rt-on-focus, var(--rt-focus)); outline-offset: 3px; }
+
+/* Segmented: jeli susu meluncur di dalam mangkuk ------------------------------------- */
+.rt-seg {
+  --j: var(--rt-control); --_h: var(--rt-h-md); --_pad: 4px;
+  position: relative; isolation: isolate; display: inline-flex; max-inline-size: 100%; min-block-size: var(--_h); padding: var(--_pad); border: 0;
+  border-radius: calc(var(--rt-r-md) + 2px); background: var(--rt-well); box-shadow: var(--rt-sink-2);
+}
+.rt-seg--block { display: flex; }
+.rt-seg--sm { --_h: var(--rt-h-sm); --_pad: 3px; border-radius: calc(var(--rt-r-md) * .84); }
+.rt-seg > * {
+  position: relative; z-index: 1; flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 16px; border: 0; cursor: pointer; user-select: none;
+  border-radius: calc(var(--rt-r-md) - 2px); background: none; color: var(--rt-ink-2); font: inherit; font-size: var(--rt-text-sm); font-weight: 700; line-height: 1.2; white-space: nowrap; transition: color var(--rt-t-2) var(--rt-ease), scale var(--rt-t-4) var(--rt-spring);
+}
+.rt-seg--sm > * { padding: 0 12px; font-size: var(--rt-text-xs); border-radius: calc(var(--rt-r-md) * .7); }
+.rt-seg > *:hover { color: var(--rt-ink); } .rt-seg > *:active { scale: .92; transition-duration: 60ms; }
+.rt-seg > * > input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; inline-size: 100%; block-size: 100%; }
+.rt-seg > :is([aria-selected="true"], [aria-pressed="true"], :has(input:checked)) { color: var(--rt-ink); }
+.rt-seg > :has(input:focus-visible) { outline: 3px solid var(--rt-on-focus, var(--rt-focus)); outline-offset: 2px; }
+.rt-seg::before {
+  content: ""; position: absolute; z-index: 0; inset-block-start: var(--_pad); left: 0; block-size: calc(100% - var(--_pad) * 2); inline-size: var(--rt-ind-w, 0px);
+  border-radius: calc(var(--rt-r-md) - 2px); background: var(--j-body); box-shadow: var(--j-thin); translate: var(--rt-ind-x, 0px) 0; opacity: var(--rt-ind-on, 0);
+}
+.rt-seg--sm::before { border-radius: calc(var(--rt-r-md) * .7); }
+.rt-seg[data-ready]::before { transition: translate var(--rt-t-4) var(--rt-spring-soft), inline-size var(--rt-t-4) var(--rt-spring-soft); }
+/* Tanpa JS: jempol tampil di tempat, tidak meluncur */
+.rt-seg:not([data-ready]) > :is([aria-selected="true"], [aria-pressed="true"], :has(input:checked)) { background: var(--rt-control); box-shadow: var(--rt-raise-1); }

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="id" data-rasa="anggur" data-rt-store="kenyal-dapur">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Masuk · Kenyal</title>
+<meta name="description" content="Halaman masuk dengan penonton: sandi, kode OTP, formulir bertahap, dan pemulihan sandi.">
+<link rel="icon" href="../docs/assets/logo.svg" type="image/svg+xml">
+<script>/* Pasang tema tersimpan sebelum halaman digambar */
+try{var d=document.documentElement,b=function(k){return JSON.parse(localStorage.getItem(k)||'{}')},s=b('raut-theme:kenyal-dapur'),t=s.mode||b('raut-theme:kenyal').mode||b('raut-theme').mode;if(t&&t!=='system')d.dataset.theme=t;if(s.rasa)d.dataset.rasa=s.rasa}catch(e){}</script>
+<link rel="stylesheet" href="../dist/raut.min.css">
+<link rel="stylesheet" href="../dist/raut-icons.css">
+<script src="../dist/raut.min.js" defer></script>
+<style>
+  .arena { position: relative; isolation: isolate; display: grid; grid-template: auto 1fr / minmax(0, 1fr); min-height: 100dvh; overflow: clip; background: radial-gradient(70% 60% at 50% 100%, light-dark(oklch(.72 .2 318 / .75), oklch(.45 .24 312 / .9)), transparent), var(--rt-wall); }
+  .atas { z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 18px clamp(16px, 3vw, 34px); }
+
+  /* Lampu sorot yang mengayun pelan */
+  .sorot { position: absolute; z-index: -2; top: -16vh; width: 62vw; height: 132vh; transform-origin: 50% 0; clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%); background: linear-gradient(light-dark(oklch(1 0 0 / .62), oklch(.85 .12 310 / .26)), transparent 78%); animation: ayun 7s ease-in-out infinite alternate; pointer-events: none; }
+  .sorot:nth-of-type(1) { left: -8vw; --a: -34deg; --b: -14deg; } .sorot:nth-of-type(2) { right: -8vw; --a: 32deg; --b: 12deg; animation-delay: -3s; }
+  @keyframes ayun { from { transform: rotate(var(--a)); } to { transform: rotate(var(--b)); } }
+
+  /* Penonton: tiga baris, makin depan makin besar */
+  .penonton { position: absolute; inset: auto 0 0; z-index: -1; display: grid; justify-content: center; }
+  .baris { display: flex; justify-content: center; gap: calc(var(--rt-face) * var(--renggang, .06)); margin-bottom: calc(var(--rt-face) * -.36); }
+  .baris:nth-child(1) { --rt-face: clamp(56px, 5.8vw, 92px); } .baris:nth-child(2) { --rt-face: clamp(80px, 9vw, 142px); } .baris:nth-child(3) { --rt-face: clamp(116px, 14.6vw, 230px); margin-bottom: calc(var(--rt-face) * -.3); }
+  .baris > .rt-face:nth-child(odd) { translate: 0 11%; } .baris > .rt-face:nth-child(3n) { translate: 0 -5%; }
+
+  .celetuk { position: absolute; z-index: 2; left: clamp(12px, 6.4vw, 130px); bottom: calc(clamp(116px, 14.6vw, 230px) * .7 + clamp(80px, 9vw, 142px) * .64 + clamp(56px, 5.8vw, 92px) + 34px); max-width: min(330px, 24vw); padding: 17px 28px 23px; border-radius: 34px; font: 400 clamp(1.625rem, 2.5vw, 2.375rem)/1.02 var(--rt-font-display); letter-spacing: -.02em; text-wrap: balance; background: var(--rt-float); color: var(--rt-ink); box-shadow: var(--rt-raise-3); transform-origin: 22% 118%; pointer-events: none; }
+  .celetuk::after { content: ""; position: absolute; left: 44px; top: calc(100% - 9px); width: 40px; height: 32px; background: var(--rt-float); clip-path: path('M0 0H40C30 6 20 16 8 31C10 18 7 8 0 0Z'); }
+
+  .panel { width: min(438px, calc(100% - 24px)); margin: auto; padding: 14px 0 34px; }
+  .kartu { position: relative; padding: 20px 26px 32px; border-radius: 40px; box-shadow: var(--rt-raise-4); overflow: clip; }
+  .kartu > .rt-seg { margin-bottom: 22px; }
+  .kartu > section:not([hidden]) { display: grid; gap: 19px; animation: rt-tab-in var(--rt-t-4) var(--rt-spring-soft) both; }
+  .kartu h1 { font-size: clamp(2.25rem, 5.4vw, 2.875rem); outline: 0; } .kartu header p { margin-top: 10px; color: var(--rt-ink-2); font-weight: 550; text-wrap: pretty; }
+  .kartu :is(form, .rt-field) { min-width: 0; }
+
+  @media (max-width: 1080px) { .celetuk { display: none; } }
+  @media (max-width: 720px) { .kartu { padding: 16px 18px 26px; border-radius: 32px; } .baris:nth-child(1) { --renggang: -.1; } .panel { padding-bottom: 150px; } }
+  @media (max-height: 760px) and (min-width: 721px) { .baris:nth-child(1) { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .sorot { animation: none; transform: rotate(var(--b)); } }
+  @media (forced-colors: active) { .sorot { display: none; } .celetuk { border: 1px solid CanvasText; } }
+</style>
+</head>
+<body class="rt">
+<div class="arena">
+  <i class="sorot" aria-hidden="true"></i><i class="sorot" aria-hidden="true"></i>
+  <div class="penonton" id="penonton" aria-hidden="true"></div>
+  <div class="celetuk" id="celetuk" aria-hidden="true">Halo lagi!</div>
+
+  <header class="atas">
+    <a class="rt-navbar__brand" href="beranda.html"><i class="rt-face rt-face--flat" data-rt="face" data-shape="permen" data-mood="senang" data-rasa="stroberi" style="--rt-face: 42px" aria-hidden="true"></i> Kenyal</a>
+    <button class="rt-btn rt-btn--icon rt-btn--pill" type="button" data-rt-theme="toggle" aria-label="Mode gelap"><i class="rt-icon rt-i-circle-half" aria-hidden="true"></i></button>
+  </header>
+
+  <main class="panel" id="panel">
+    <div class="rt-card kartu" id="kartu">
+      <div class="rt-seg rt-seg--block" data-rt="segmented" aria-label="Pilih formulir" id="pilih"><label><input type="radio" name="pilih" value="masuk" checked>Masuk</label><label><input type="radio" name="pilih" value="daftar">Akun baru</label></div>
+
+      <!-- Masuk -->
+      <section data-tampil="masuk" aria-labelledby="j-masuk">
+        <header><h1 class="rt-h1" id="j-masuk" tabindex="-1">Eh, kamu lagi</h1><p>Mereka nggak ngintip waktu kamu ngetik sandi. Kayaknya.</p></header>
+        <form class="rt-form" id="f-masuk" data-rt="form" novalidate>
+          <div class="rt-field"><label class="rt-label" for="email">Email</label><input class="rt-input rt-input--lg" id="email" name="email" type="email" autocomplete="username" required placeholder="nama@contoh.id"></div>
+          <div class="rt-field">
+            <div class="rt-field__row"><label class="rt-label" for="sandi">Kata sandi</label><button class="rt-link rt-small" type="button" data-rt-open="#lupa">Lupa?</button></div>
+            <div class="rt-input rt-input--lg" data-rt="password"><input id="sandi" name="sandi" type="password" autocomplete="current-password" required></div>
+            <p class="rt-hint">Cuma contoh, isi apa aja boleh. Coba ketik <code class="rt-inline">salah</code> dan lihat mereka.</p>
+          </div>
+          <button class="rt-btn rt-btn--solid rt-btn--xl rt-btn--block" type="submit">Masuk</button>
+        </form>
+        <div class="rt-row rt-row--center" style="--gap: 10px"><span class="rt-small rt-muted">atau pakai</span>
+          <button class="rt-btn" type="button" data-lewat="Google"><i class="rt-icon rt-i-google-logo" aria-hidden="true"></i> Google</button>
+          <button class="rt-btn" type="button" data-lewat="WhatsApp"><i class="rt-icon rt-i-whatsapp-logo" aria-hidden="true"></i> WhatsApp</button>
+        </div>
+      </section>
+
+      <!-- Kode -->
+      <section data-tampil="kode" aria-labelledby="j-kode" hidden>
+        <header><h1 class="rt-h1" id="j-kode" tabindex="-1">Cek WA-mu</h1><p>Ada enam angka yang baru kami kirim ke nomor berakhiran 4821.</p></header>
+        <div class="rt-otp" id="otp" data-rt="otp" data-length="6" data-split="3" data-name="kode" aria-labelledby="j-kode"></div>
+        <p class="rt-small rt-muted" id="otp-ket" aria-live="polite">Di contoh ini semua kode diterima, kecuali 000000.</p>
+        <div class="rt-row rt-row--between"><button class="rt-btn rt-btn--ghost" type="button" data-ke="masuk"><i class="rt-icon rt-i-arrow-left" aria-hidden="true"></i> Balik</button><button class="rt-btn" type="button" id="ulang" disabled>Kirim ulang</button></div>
+      </section>
+
+      <!-- Daftar -->
+      <section data-tampil="daftar" aria-labelledby="j-daftar" hidden>
+        <header><h1 class="rt-h1" id="j-daftar" tabindex="-1">Buka warung baru</h1><p>Tiga langkah. Yang di belakang udah nggak sabar.</p></header>
+        <form data-rt="form" id="f-daftar" novalidate onsubmit="return false">
+          <div class="rt-steps" data-rt="stepper" id="langkah">
+            <ol class="rt-steps__list">
+              <li class="rt-steps__item"><button class="rt-steps__node" type="button" aria-label="Warung"></button><span class="rt-steps__label">Warung</span></li>
+              <li class="rt-steps__item"><button class="rt-steps__node" type="button" aria-label="Akun"></button><span class="rt-steps__label">Akun</span></li>
+              <li class="rt-steps__item"><button class="rt-steps__node" type="button" aria-label="Teman"></button><span class="rt-steps__label">Teman</span></li>
+            </ol>
+            <section class="rt-steps__panel rt-stack">
+              <div class="rt-field"><label class="rt-label" for="d-toko">Nama warung</label><input class="rt-input rt-input--lg" id="d-toko" name="toko" required minlength="3" autocomplete="organization" placeholder="Es Pagi"></div>
+              <fieldset class="rt-field"><legend class="rt-label" style="margin-bottom: 8px">Jualannya apa?</legend><div class="rt-chips"><label class="rt-chip"><input type="radio" name="jenis" value="jeli" checked>Es jeli</label><label class="rt-chip"><input type="radio" name="jenis" value="serut">Es serut</label><label class="rt-chip"><input type="radio" name="jenis" value="campur">Campur-campur</label></div></fieldset>
+            </section>
+            <section class="rt-steps__panel rt-stack">
+              <div class="rt-field"><label class="rt-label" for="d-email">Email</label><input class="rt-input rt-input--lg" id="d-email" name="email" type="email" required autocomplete="email"></div>
+              <div class="rt-field"><label class="rt-label" for="d-sandi">Kata sandi</label><div class="rt-input rt-input--lg" data-rt="password" data-meter="#d-kuat" data-label="#d-ket"><input id="d-sandi" name="sandi" type="password" required minlength="8" autocomplete="new-password"></div><div class="rt-strength" id="d-kuat"></div><p class="rt-hint" id="d-ket">Minimal delapan huruf.</p></div>
+            </section>
+            <section class="rt-steps__panel rt-stack">
+              <div class="rt-field"><label class="rt-label" for="d-rekan">Ajak siapa?</label><select id="d-rekan" name="rekan" multiple data-rt="select" data-creatable data-placeholder="Ketik email, terus Enter"></select><p class="rt-hint">Boleh dilewatin. Nanti juga bisa dari Pengaturan.</p></div>
+            </section>
+            <div class="rt-steps__foot"><button class="rt-btn rt-btn--lg" type="button" data-step="back">Balik</button><button class="rt-btn rt-btn--solid rt-btn--lg" type="button" data-step="next" data-done="Buka warung">Lanjut</button></div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Selesai -->
+      <section data-tampil="selesai" aria-labelledby="j-selesai" hidden style="text-align: center; justify-items: center">
+        <i class="rt-face" data-rt="face" data-shape="bunga" data-mood="girang" data-rasa="lemon" id="tuan" style="--rt-face: 168px" aria-hidden="true"></i>
+        <header><h1 class="rt-h1" id="j-selesai" tabindex="-1">Masuk, masuk!</h1><p id="t-selesai"></p></header>
+        <a class="rt-btn rt-btn--solid rt-btn--xl rt-btn--block" href="dasbor.html">Buka dapur</a>
+        <button class="rt-btn rt-btn--ghost" type="button" data-ke="masuk">Ulang dari awal</button>
+      </section>
+    </div>
+  </main>
+</div>
+
+<dialog class="rt-dialog rt-dialog--sm" id="lupa" aria-labelledby="l-judul">
+  <form data-rt="form" id="f-lupa" novalidate style="display: contents">
+    <div class="rt-dialog__head"><i class="rt-face rt-face--flat" data-rt="face" data-shape="awan" data-rasa="soda" data-mood="mikir" data-watch="#f-lupa" style="--rt-face: 76px" aria-hidden="true"></i><h2 class="rt-dialog__title" id="l-judul">Lupa itu manusiawi</h2><p class="rt-dialog__desc">Tulis emailmu, kami kirim tautan yang berlaku 30 menit.</p></div>
+    <div class="rt-dialog__body"><div class="rt-field"><label class="rt-label" for="l-email">Email</label><input class="rt-input" id="l-email" name="email" type="email" required autocomplete="email" autofocus></div></div>
+    <div class="rt-dialog__foot"><button class="rt-btn" type="button" data-rt-close>Eh, inget</button><button class="rt-btn rt-btn--solid" type="submit">Kirim tautan</button></div>
+  </form>
+</dialog>
+
+<script>
+addEventListener('DOMContentLoaded', () => {
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], { h } = Raut, tunggu = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  const diam = matchMedia('(prefers-reduced-motion: reduce)').matches, JUDUL = { masuk: 'Masuk', kode: 'Cek kode', daftar: 'Akun baru', selesai: 'Berhasil' };
+
+  /* Penonton ------------------------------------------------------------------------------------- */
+  const BENTUK = ['bunga', 'kotak', 'tetes', 'awan', 'bulat', 'hati', 'bintang', 'permen'], RASA = ['karet', 'lemon', 'soda', 'stroberi', 'apel', 'jeruk', 'blueberry', 'kola'], MOOD = ['senang', 'biasa', 'girang', 'mikir', 'senang', 'keren', 'biasa'];
+  const lebar = innerWidth, BARIS = lebar < 720 ? [7, 5, 3] : [15, 10, 7]; let k = 0;
+  $('#penonton').append(...BARIS.map((n) => h('div.baris', null, Array.from({ length: n }, () => { const i = k++; return h('i.rt-face.rt-face--flat', { dataset: { rt: 'face', watch: '#kartu', shape: BENTUK[(i * 5 + 2) % 8], rasa: RASA[(i * 3) % 8], mood: MOOD[(i * 4) % 7] } }); }))));
+  Raut.init($('#penonton')); const muka = $$('#penonton .rt-face').map((e) => Raut.get(e, 'face'));
+  /* Ombak: suasana hati merambat dari kiri ke kanan */
+  function ombak(mood, ms, gerak, jeda = 26) { const L = innerWidth; muka.forEach((f) => { const x = f.el.getBoundingClientRect(); setTimeout(() => { f.mood(mood, ms); if (gerak && !diam) f[gerak](gerak === 'hop' ? .7 + Math.random() * .6 : undefined); }, diam ? 0 : ((x.left + x.width / 2) / L) * jeda * 28); }); }
+
+  /* Celetukan di pojok, mengikuti yang sedang kamu lakukan */
+  let kini = '';
+  function celetuk(teks) { if (teks === kini) return; kini = teks; const c = $('#celetuk'); c.textContent = teks; if (!diam) c.animate([{ scale: '.6', rotate: '-6deg' }, { scale: '1.08', rotate: '2deg', offset: .5 }, { scale: '1', rotate: '0deg' }], { duration: 380, easing: 'ease-out' }); }
+  $('#kartu').addEventListener('focusin', (e) => { const i = e.target; if (i.type === 'email') celetuk('Email yang mana nih?'); else if (i.closest('[data-rt~="password"]')) celetuk('Nggak lihat, sumpah'); else if (i.id === 'd-toko') celetuk('Namanya yang gampang diteriakin ya'); });
+  $('#kartu').addEventListener('keyup', (e) => { if (e.target.closest?.('[data-rt~="password"]') && e.getModifierState?.('CapsLock')) celetuk('Capslock-mu nyala lho'); });
+  $('#kartu').addEventListener('rt:peek', (e) => celetuk(e.detail.shown ? 'Eh, kelihatan' : 'Nah, gitu dong'));
+
+  /* Ganti isi kartu; tingginya ikut membal ------------------------------------------------------------ */
+  let detik;
+  function tampil(nama, fokus = true) {
+    const kartu = $('#kartu'), dulu = kartu.offsetHeight; $$('[data-tampil]').forEach((el) => { el.hidden = el.dataset.tampil !== nama; });
+    $('#pilih').hidden = nama === 'kode' || nama === 'selesai'; const r = $(`#pilih [value="${nama}"]`); if (r) { r.checked = true; Raut.get('#pilih')?.sync?.(); }
+    document.title = `${JUDUL[nama]} · Kenyal`; clearInterval(detik);
+    if (!diam && dulu !== kartu.offsetHeight) kartu.animate([{ height: `${dulu}px` }, { height: `${kartu.offsetHeight}px` }], { duration: 560, easing: getComputedStyle(kartu).getPropertyValue('--rt-spring-soft') || 'ease-out' });
+    if (nama === 'kode') { Raut.otp('#otp').clear(); hitungMundur(); $('#otp input').focus(); celetuk('Enam angka. Aku hafal, tapi rahasia'); } else if (fokus) $(`[data-tampil="${nama}"] h1`).focus({ preventScroll: true });
+    if (nama === 'daftar') celetuk('Ada yang baru!'); if (nama === 'masuk') celetuk('Halo lagi!');
+  }
+  function hitungMundur() {
+    let n = 30; const b = $('#ulang'); b.disabled = true; b.textContent = `Kirim ulang (${n})`;
+    detik = setInterval(() => { n -= 1; b.textContent = n ? `Kirim ulang (${n})` : 'Kirim ulang'; if (!n) { b.disabled = false; clearInterval(detik); } }, 1000);
+  }
+  function selesai(teks) {
+    $('#t-selesai').textContent = teks; tampil('selesai'); celetuk('Yes! Dia masuk'); ombak('girang', 3200, 'hop'); Raut.burst('#tuan', { count: 46, power: 1.25 }); Raut.blip('hore'); setTimeout(() => ombak('naksir', 2400, 'hop'), 1100);
+  }
+
+  $('#f-masuk').addEventListener('rt:submit', (e) => {
+    const { sandi } = e.detail.data; celetuk('Bentar, dicek dulu'); muka.forEach((f) => f.mood('mikir', 900));
+    e.detail.waitUntil(tunggu(900).then(() => {
+      if (sandi !== 'salah') return tampil('kode');
+      Raut.form('#f-masuk').errors({ sandi: 'Bukan itu. Coba inget-inget, atau pencet Lupa.' }); celetuk('Yah, bukan itu'); ombak('kaget', 700, null, 16); setTimeout(() => ombak('sedih', 1900, 'shake', 12), 720); Raut.blip('yah');
+    }));
+  });
+  $$('[data-lewat]').forEach((b) => b.addEventListener('click', async () => { await Raut.busy(b, tunggu(900)); selesai(`Lewat akun ${b.dataset.lewat}.`); }));
+
+  $('#otp').addEventListener('input', () => { muka[Math.floor(Math.random() * muka.length)].hop(1.2); });
+  $('#otp').addEventListener('rt:complete', async (e) => {
+    const otp = Raut.otp('#otp'), ket = $('#otp-ket'); ket.textContent = 'Lagi dicek'; await tunggu(600);
+    if (e.detail.value === '000000') { otp.state('error'); ket.textContent = 'Kodenya nggak cocok. Coba lagi.'; celetuk('Salah, tapi berani'); ombak('sedih', 1600, 'shake', 12); return; }
+    otp.state('ok'); ket.textContent = 'Cocok'; await tunggu(420); selesai('Perangkat ini kami inget 30 hari.');
+  });
+  $('#ulang').addEventListener('click', () => { hitungMundur(); Raut.toast.success('Kode baru udah dikirim'); });
+
+  $('#langkah').addEventListener('rt:change', () => { celetuk(['Ada yang baru!', 'Lanjut, lanjut', 'Tinggal dikit lagi'][Raut.stepper('#langkah').index ?? 0] || 'Lanjut, lanjut'); muka.slice(0, 15).forEach((f, n) => setTimeout(() => f.hop(.5), n * 22)); });
+  $('#langkah').addEventListener('rt:finish', (e) => e.detail.waitUntil(tunggu(1000).then(() => { selesai(`${$('#d-toko').value} resmi buka. Pesanan pertama bisa langsung dibuat.`); Raut.stepper('#langkah').reset(); $('#f-daftar').reset(); })));
+  $('#f-lupa').addEventListener('rt:submit', (e) => e.detail.waitUntil(tunggu(700).then(() => { Raut.close('#lupa'); Raut.toast.success({ title: 'Tautannya dikirim', text: `Cek kotak masuk ${e.detail.data.email}` }); $('#f-lupa').reset(); })));
+
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-ke]'); if (b) tampil(b.dataset.ke); });
+  $('#pilih').addEventListener('change', (e) => { history.replaceState(null, '', `#${e.target.value}`); tampil(e.target.value, false); });
+  addEventListener('hashchange', () => tampil(location.hash === '#daftar' ? 'daftar' : 'masuk'));
+  if (location.hash === '#daftar') tampil('daftar', false);
+  if (!diam) muka.forEach((f, n) => { f.el.animate([{ transform: 'translateY(120%)' }, { transform: 'none' }], { duration: 760, delay: 90 + (n % 9) * 55, fill: 'backwards', easing: getComputedStyle(f.el).getPropertyValue('--rt-spring') || 'ease-out' }); });
+});
+</script>
+</body>
+</html>

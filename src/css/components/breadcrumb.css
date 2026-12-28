@@ -1,0 +1,25 @@
+/* ==========================================================================
+   Breadcrumb   <nav class="rt-crumbs" aria-label="Lokasi"><ol><li><a>…
+   ========================================================================== */
+.rt-crumbs > ol { display: flex; flex-wrap: wrap; align-items: center; gap: 1px; font-size: var(--rt-text-md); }
+.rt-crumbs li { display: inline-flex; align-items: center; gap: 1px; min-inline-size: 0; color: var(--rt-on-3, var(--rt-ink-3)); font-weight: 650; }
+/* Remah: tiga butir yang mengecil */
+.rt-crumbs li + li::before { content: ""; flex: none; inline-size: 17px; block-size: 8px; margin-inline: 2px; background: radial-gradient(circle at 3.5px 50%, var(--rt-accent) 0 3px, transparent 3.6px), radial-gradient(circle at 10px 50%, var(--rt-accent) 0 2.2px, transparent 2.8px), radial-gradient(circle at 15px 50%, var(--rt-accent) 0 1.4px, transparent 2px); opacity: .55; }
+[dir="rtl"] .rt-crumbs li + li::before { rotate: 180deg; }
+.rt-crumbs a, .rt-crumbs button {
+  display: inline-flex; align-items: center; gap: 7px; min-block-size: 32px; padding: 0 10px; border: 0; border-radius: 99px; background: none; cursor: pointer;
+  color: var(--rt-on-2, var(--rt-ink-2)); font: inherit; text-decoration: none; transition: background-color var(--rt-t-1), color var(--rt-t-1), scale var(--rt-t-4) var(--rt-spring);
+}
+.rt-crumbs a:hover, .rt-crumbs button:hover { background: var(--rt-on-soft, var(--rt-wash-2)); color: var(--rt-on, var(--rt-ink)); } .rt-crumbs :is(a, button):active { scale: 1.08 .84; transition-duration: 60ms; }
+.rt-crumbs [aria-current="page"] { padding-inline: 10px; color: var(--rt-on, var(--rt-ink)); font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rt-crumbs li[aria-current="page"]::before { margin-inline: -8px 11px; }
+
+/* Untaian: setiap tingkat manik jeli yang bertumpuk */
+.rt-crumbs--track > ol { flex-wrap: nowrap; gap: 0; overflow-x: auto; scrollbar-width: none; padding: 5px 5px 7px; border-radius: 99px; background: var(--rt-well); box-shadow: var(--rt-sink-2); inline-size: fit-content; max-inline-size: 100%; }
+.rt-crumbs--track li { position: relative; flex: none; min-block-size: 36px; padding-block: 0; padding-inline: 30px 22px; margin-inline-start: -18px; border-radius: 99px; background: var(--rt-control); color: var(--rt-ink-2); box-shadow: inset 0 1.5px 0 var(--rt-hi), inset 0 -2.5px 0 -.5px var(--rt-lip), 4px 0 7px -3px var(--rt-cast-2); font-weight: 750; transition: translate var(--rt-t-4) var(--rt-spring); }
+.rt-crumbs--track li:first-child { margin: 0; padding-inline-start: 18px; z-index: 5; } .rt-crumbs--track li:nth-child(2) { z-index: 4; } .rt-crumbs--track li:nth-child(3) { z-index: 3; } .rt-crumbs--track li:nth-child(4) { z-index: 2; } .rt-crumbs--track li:nth-child(5) { z-index: 1; }
+.rt-crumbs--track li::before { display: none !important; }
+@media (hover: hover) { .rt-crumbs--track li:hover { translate: 5px 0; } }
+.rt-crumbs--track li a { padding: 0; min-block-size: 36px; } .rt-crumbs--track li a:hover { background: none; }
+.rt-crumbs--track li[aria-current="page"] { padding-inline: 30px 20px; background: radial-gradient(92% 78% at 50% 108%, var(--rt-accent-lit), transparent 74%), var(--rt-accent); color: var(--rt-on-accent); box-shadow: inset 0 1.5px 1px -.5px oklch(1 0 0 / calc(.66 * var(--rt-gloss))), inset 0 0 0 1px oklch(from var(--rt-accent-deep) l c h / .3); }
+[dir="rtl"] .rt-crumbs--track li:hover { translate: -5px 0; }

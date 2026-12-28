@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.woff2 binary
+*.webp binary
+*.jpg binary
+
+# hasil build: jangan ikut dihitung di statistik bahasa GitHub
+dist/** linguist-generated
+docs/assets/sources.js linguist-generated
+src/css/faces.css linguist-generated
+src/css/icons-core.css linguist-generated

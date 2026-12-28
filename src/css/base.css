@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Raut · base
+   Reset bertarget: hanya menyentuh elemen di dalam .rt atau komponen rt-*,
+   jadi aman dipasang di situs yang sudah punya CSS sendiri.
+   ========================================================================== */
+
+:where([class*="rt-"], [class*="rt-"] *, .rt, .rt *),
+:where([class*="rt-"], [class*="rt-"] *, .rt *)::before,
+:where([class*="rt-"], [class*="rt-"] *, .rt *)::after { box-sizing: border-box; }
+
+/* Atribut hidden selalu menang, apa pun display komponennya */
+[class*="rt-"][hidden], [class*="rt-"] > [hidden]:not([hidden="until-found"]) { display: none !important; }
+
+:where(.rt, [class*="rt-"]) :where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ul, ol, fieldset, legend) { margin: 0; }
+:where(.rt, [class*="rt-"]) :where(ul, ol, fieldset, legend) { padding: 0; }
+:where(.rt, [class*="rt-"]) :where(ul, ol) { list-style: none; }
+:where(.rt, [class*="rt-"]) :where(fieldset) { border: 0; min-inline-size: 0; }
+:where(.rt, [class*="rt-"]) :where(button, input, select, textarea) { font: inherit; color: inherit; letter-spacing: inherit; }
+:where(.rt, [class*="rt-"]) :where(img, svg, video) { display: block; max-inline-size: 100%; }
+:where(.rt, [class*="rt-"]) :where(table) { border-collapse: collapse; }
+
+/* Akar: pasang di <body class="rt"> atau pembungkus mana pun ------------------ */
+.rt, .rt-theme {
+  font-family: var(--rt-font);
+  color: var(--rt-ink);
+  accent-color: var(--rt-accent);
+}
+.rt {
+  margin: 0;
+  background: var(--rt-bg);
+  font-size: var(--rt-text-md);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+}
+.rt ::selection { background: var(--rt-accent-soft-2); }
+
+/* Yang kecil-kecil tetap sepas isinya, tidak ikut melar di dalam grid atau tumpukan */
+:where(.rt-badge, .rt-tag, .rt-kbd, .rt-keys, .rt-chip, .rt-avatars, .rt-rating, .rt-react, .rt-dock:not(.rt-dock--bar), .rt-dots, .rt-sticker) { inline-size: fit-content; }
+
+/* Fokus: satu bentuk untuk semua komponen ------------------------------------- */
+:where([class*="rt-"]):focus-visible,
+:where(.rt, [class*="rt-"]) :where(a, button, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--rt-on-focus, var(--rt-focus));
+  outline-offset: 3px;
+}
+
+/* Huruf ------------------------------------------------------------------------ */
+/* Tinta mengikuti bidangnya. Permukaan polos memakai tinta tema, bidang berwarna mengisi --rt-on* dari --_on miliknya,
+   jadi komponen apa pun tetap terbaca di atas gradasi. Cincin fokus digambar di luar elemen, maka ia ikut bidang induknya. */
+:where(.rt-card, .rt-tray, .rt-pop, .rt-dialog, .rt-drawer, .rt-navbar, .rt-toast, .rt-alert:not(.rt-alert--line, .rt-alert--solid), .rt-accordion:not(.rt-accordion--split, .rt-accordion--plain), .rt-accordion--split > .rt-accordion__item, .rt-grid, .rt-calendar, .rt-command, .rt-input, .rt-seg, .rt-tabs--pill > .rt-tabs__list, .rt-tabs--folder > .rt-tabs__panel, .rt-crumbs--track, .rt-upload__zone, .rt-upload__item, .rt-empty--drop, .rt-dock, .rt-react, .rt-slide, .rt-scratch, .rt-bubble, .rt-deck__card, .rt-deck__end) { color: var(--rt-ink); --rt-on: initial; --rt-on-2: initial; --rt-on-3: initial; --rt-on-soft: initial; --rt-on-line: initial; }
+:where(.rt-card, .rt-tray, .rt-pop, .rt-dialog, .rt-drawer, .rt-navbar, .rt-toast, .rt-alert:not(.rt-alert--line, .rt-alert--solid), .rt-accordion:not(.rt-accordion--split, .rt-accordion--plain), .rt-accordion--split > .rt-accordion__item, .rt-grid, .rt-calendar, .rt-command, .rt-input, .rt-seg, .rt-tabs--pill > .rt-tabs__list, .rt-tabs--folder > .rt-tabs__panel, .rt-crumbs--track, .rt-upload__zone, .rt-upload__item, .rt-empty--drop, .rt-dock, .rt-react, .rt-slide, .rt-scratch, .rt-bubble, .rt-deck__card, .rt-deck__end) > * { --rt-on-focus: initial; }
+:where(.rt-jelly, .rt-wall, .rt-sky, .rt-alert--solid, .rt-marquee--band, .rt-card--gradient, .rt-card--jelly, .rt-card--glass, .rt-plan--featured, .rt-deck__card[class*="rt-grad-"], .rt-navbar--glass > .rt-navbar__in) {
+  --rt-on: var(--_on); --rt-on-2: oklch(from var(--_on) l c h / calc(.9 + .09 * clamp(0, (l - .6) * 999, 1))); --rt-on-3: oklch(from var(--_on) l c h / calc(.84 + .15 * clamp(0, (l - .6) * 999, 1)));
+  --rt-on-soft: oklch(from var(--_on) l c h / .16); --rt-on-line: oklch(from var(--_on) l c h / .5);
+}
+:where(.rt-jelly, .rt-wall, .rt-sky, .rt-alert--solid, .rt-marquee--band, .rt-card--gradient, .rt-card--jelly, .rt-card--glass, .rt-plan--featured, .rt-deck__card[class*="rt-grad-"], .rt-navbar--glass > .rt-navbar__in) > * { --rt-on-focus: var(--_on); }
+/* Latar lembut yang tadinya tembus pandang dibuat padat di sini, supaya tulisannya tidak bergantung pada gradasi di belakangnya */
+:is(.rt-jelly, .rt-wall, .rt-sky, .rt-alert--solid, .rt-marquee--band, .rt-card--gradient, .rt-card--jelly, .rt-card--glass, .rt-plan--featured, .rt-deck__card[class*="rt-grad-"], .rt-navbar--glass > .rt-navbar__in), :is(.rt-jelly, .rt-wall, .rt-sky, .rt-alert--solid, .rt-marquee--band, .rt-card--gradient, .rt-card--jelly, .rt-card--glass, .rt-plan--featured, .rt-deck__card[class*="rt-grad-"], .rt-navbar--glass > .rt-navbar__in) :is([data-rasa], [class*="rt-tone-"]) {
+  --rt-accent-soft: light-dark(color-mix(in oklab, var(--rt-accent) 16%, var(--rt-surface)), color-mix(in oklab, var(--rt-accent) 30%, var(--rt-surface)));
+  --rt-accent-soft-2: light-dark(color-mix(in oklab, var(--rt-accent) 28%, var(--rt-surface)), color-mix(in oklab, var(--rt-accent) 44%, var(--rt-surface)));
+}
+.rt-display, .rt-h1, .rt-h2, .rt-h3, .rt-h4 { color: var(--rt-on, var(--rt-ink)); text-wrap: balance; }
+.rt-display, .rt-h1, .rt-h2 { font-family: var(--rt-font-display); font-weight: 400; }
+/* Jarak bawah menampung ekor g, j, p, y: tinggi barisnya sengaja rapat */
+.rt-display { font-size: var(--rt-text-6xl); line-height: .84; letter-spacing: -.035em; padding-block-end: .15em; }
+.rt-h1 { font-size: var(--rt-text-5xl); line-height: .9; letter-spacing: -.03em; padding-block-end: .12em; }
+.rt-h2 { font-size: var(--rt-text-3xl); line-height: 1; letter-spacing: -.02em; padding-block-end: .07em; }
+.rt-h3 { font-size: var(--rt-text-xl); line-height: 1.25; font-weight: 800; letter-spacing: -.012em; }
+.rt-h4 { font-size: var(--rt-text-md); line-height: 1.4; font-weight: 750; }
+.rt-lead { font-size: var(--rt-text-xl); line-height: 1.45; color: var(--rt-on-2, var(--rt-ink-2)); text-wrap: pretty; }
+.rt-text { font-size: var(--rt-text-md); line-height: 1.55; }
+.rt-small { font-size: var(--rt-text-sm); line-height: 1.5; }
+.rt-tiny { font-size: var(--rt-text-xs); line-height: 1.45; }
+.rt-muted { color: var(--rt-on-2, var(--rt-ink-2)); }
+.rt-faint { color: var(--rt-on-3, var(--rt-ink-3)); }
+.rt-strong { font-weight: 700; color: var(--rt-on, var(--rt-ink)); }
+.rt-num { font-variant-numeric: tabular-nums; }
+.rt-mono { font-family: var(--rt-font-mono); font-size: .9em; font-weight: 500; letter-spacing: -.01em; }
+.rt-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-inline-size: 0; }
+.rt-clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines, 2); overflow: hidden; }
+
+.rt-link {
+  color: var(--rt-on, var(--rt-accent-ink)); font-weight: 650; text-decoration: underline;
+  text-decoration-color: var(--rt-on-3, var(--rt-accent-line)); text-underline-offset: .22em; text-decoration-thickness: 2px;
+  border-radius: 6px; transition: text-decoration-color var(--rt-t-2) var(--rt-ease);
+}
+:where(button).rt-link { padding: 0; border: 0; background: none; font-family: inherit; font-size: inherit; letter-spacing: inherit; cursor: pointer; }
+.rt-link:hover { text-decoration-color: currentColor; }
+.rt-link--quiet { color: var(--rt-on-2, var(--rt-ink-2)); font-weight: inherit; text-decoration-color: transparent; } .rt-link--quiet:hover { color: var(--rt-on, var(--rt-ink)); }
+
+/* Ikon: topeng CSS, mengikuti warna dan ukuran teks ---------------------------- */
+.rt-icon {
+  display: inline-block; flex: none;
+  inline-size: 1.25em; block-size: 1.25em;
+  vertical-align: -.25em;
+  background-color: currentColor;
+  -webkit-mask: var(--rt-i, linear-gradient(#0000, #0000)) center / contain no-repeat; /* nama ikon salah = kosong, bukan kotak */
+          mask: var(--rt-i, linear-gradient(#0000, #0000)) center / contain no-repeat;
+  print-color-adjust: exact; -webkit-print-color-adjust: exact;
+}
+
+/* Bantu ------------------------------------------------------------------------- */
+.rt-sr {
+  position: absolute !important; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.rt-skip {
+  position: fixed; inset-block-start: 8px; inset-inline-start: 8px; z-index: 999;
+  padding: 10px 14px; border-radius: var(--rt-r-md); background: var(--rt-ink); color: var(--rt-bg);
+  font-weight: 700; text-decoration: none; translate: 0 -200%; transition: translate var(--rt-t-2) var(--rt-ease);
+}
+.rt-skip:focus { translate: 0 0; }
+
+.rt-scroll { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--rt-line-2) transparent; }
+.rt-divider { block-size: 2px; border: 0; border-radius: 9px; margin: 0; background: var(--rt-line); }
+.rt-divider--label { display: flex; align-items: center; gap: var(--rt-3); block-size: auto; background: none; color: var(--rt-ink-3); font-size: var(--rt-text-xs); }
+.rt-divider--label::before, .rt-divider--label::after { content: ""; flex: 1; block-size: 2px; border-radius: 9px; background: var(--rt-line); }
+
+/* Sapuan saat tema berganti (Raut.theme.sweep): animasi bawaan browser dimatikan ------ */
+::view-transition { pointer-events: none; } /* halaman tetap bisa diklik selama sapuan */
+html[data-rt-sweep]::view-transition-old(root), html[data-rt-sweep]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raut · UI yang bisa baper</title>
+<meta name="description" content="Pustaka komponen HTML, CSS, dan JavaScript rasa jeli. Kenyal saat dipencet, melirik saat didekati, tanpa dependensi.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Raut">
+<meta property="og:title" content="Raut · UI yang bisa baper">
+<meta property="og:description" content="52 komponen HTML, CSS, dan JavaScript rasa jeli. Kenyal saat dipencet, melirik saat didekati, tutup mata waktu kamu ngetik sandi.">
+<meta property="og:url" content="https://asepexploit.github.io/raut/">
+<meta property="og:image" content="https://asepexploit.github.io/raut/docs/assets/readme/social.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Tulisan besar UI that gets MOODY dari jeli biru, dengan delapan muka jeli berwarna dan satu saklar yang tidur di atas hurufnya">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="docs/assets/logo.svg" type="image/svg+xml">
+<script>/* Tema dipasang sebelum halaman digambar supaya tidak berkedip */
+try{var s=JSON.parse(localStorage.getItem('raut-theme')||'{}');if(s.mode&&s.mode!=='system')document.documentElement.dataset.theme=s.mode;if(s.rasa)document.documentElement.dataset.rasa=s.rasa}catch(e){}
+/* Huruf dimuat duluan. Lewat file:// browser menolaknya, jadi dilewati */
+if(location.protocol!=='file:')['dist/fonts/bagel-fat-one.woff2', 'dist/fonts/gabarito.woff2'].forEach(function(f){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href=f;document.head.append(l)})</script>
+<link rel="stylesheet" href="dist/raut.min.css">
+<link rel="stylesheet" href="dist/raut-icons.css">
+<link rel="stylesheet" href="docs/docs.css">
+<link rel="stylesheet" href="docs/buka.css">
+<link rel="stylesheet" href="docs/home.css">
+</head>
+<body class="rt" data-page="home">
+<a class="rt-skip" href="#konten" onclick="event.preventDefault();document.getElementById('konten').focus()">Langsung ke isi</a>
+
+<header class="d-top">
+  <button class="rt-btn rt-btn--ghost rt-btn--icon d-menu" type="button" data-rt-open="#laci" aria-label="Buka menu"><i class="rt-icon rt-i-list"></i></button>
+  <a class="d-logo" href="#/"><i class="rt-face rt-face--flat" data-rt="face" data-shape="bunga" data-mood="senang" data-idle="40"></i>Raut</a>
+  <nav class="d-top__links" aria-label="Situs Raut">
+    <a href="#/button">Komponen</a>
+    <a href="#/mulai" data-for="mulai aksesibilitas">Pasang</a>
+    <a href="#/tema" data-for="tema">Racik tema</a>
+    <a href="#/ikon" data-for="ikon">Ikon</a>
+    <a href="#/halaman" data-for="halaman">Halaman jadi</a>
+  </nav>
+  <div class="d-top__end">
+    <button class="d-find" type="button" data-rt-open="#cari"><i class="rt-icon rt-i-magnifying-glass"></i><span>Cari</span><span class="rt-keys" aria-hidden="true"><kbd class="rt-kbd">Ctrl</kbd><kbd class="rt-kbd">K</kbd></span></button>
+    <button class="d-rasa" type="button" data-rt-open="#pilih-rasa" aria-label="Ganti rasa" data-rt-tip="Ganti rasa" data-rt-tip-side="bottom"><i></i></button>
+    <div class="rt-pop rt-popover d-rasa__pop" id="pilih-rasa" data-placement="bottom-end"></div>
+    <a class="rt-btn rt-btn--ghost rt-btn--icon d-github" href="https://github.com/asepexploit/raut" aria-label="Kode di GitHub" data-rt-tip="Kode di GitHub" data-rt-tip-side="bottom"><i class="rt-icon rt-i-github-logo"></i></a>
+    <button class="rt-btn rt-btn--ghost rt-btn--icon" type="button" data-toggle-sound aria-pressed="false" aria-label="Bunyi kenyal" data-rt-tip="Bunyi kenyal" data-rt-tip-side="bottom"><i class="rt-icon rt-i-speaker-slash"></i></button>
+    <button class="rt-btn rt-btn--ghost rt-btn--icon" type="button" data-toggle-theme aria-label="Ganti terang atau gelap" data-rt-tip="Terang atau gelap" data-rt-tip-side="bottom"><i class="rt-icon rt-i-moon d-gelap"></i><i class="rt-icon rt-i-sun d-terang"></i></button>
+  </div>
+</header>
+
+<div class="d-shell">
+  <nav class="d-side" aria-label="Daftar halaman"></nav>
+  <main id="konten" tabindex="-1"></main>
+</div>
+<footer class="d-foot">
+  <span>Raut 1.0.0, lisensi MIT</span><span>Huruf Bagel Fat One, Gabarito, dan Geist Mono (OFL)</span><span>Ikon Phosphor (MIT)</span>
+  <span class="d-foot__end"><a href="#/mulai">Pasang</a><a href="#/aksesibilitas">Aksesibilitas</a><a href="https://github.com/asepexploit/raut">GitHub</a></span>
+</footer>
+
+<dialog class="rt-drawer rt-drawer--start" id="laci" aria-label="Menu" style="--rt-drawer-w: 312px">
+  <div class="rt-dialog__head"><a class="d-logo" href="#/"><img src="docs/assets/logo.svg" width="36" height="36" alt="">Raut</a><button class="rt-dialog__close" type="button" data-rt-close aria-label="Tutup"><i class="rt-icon rt-i-x"></i></button></div>
+  <div class="rt-dialog__body" id="laci-nav" style="padding-inline: 14px"></div>
+</dialog>
+<dialog id="cari" aria-label="Cari di dokumentasi"></dialog>
+
+<script src="docs/assets/sources.js"></script>
+<script src="dist/raut.min.js"></script>
+<script src="docs/content/_api.js"></script>
+<script src="docs/content/mulai.js"></script>
+<script src="docs/content/dasar.js"></script>
+<script src="docs/content/formulir.js"></script>
+<script src="docs/content/navigasi.js"></script>
+<script src="docs/content/overlay.js"></script>
+<script src="docs/content/umpan.js"></script>
+<script src="docs/content/data.js"></script>
+<script src="docs/content/seru.js"></script>
+<script src="docs/content/tata.js"></script>
+<script src="docs/content/home.js"></script>
+<script src="docs/buka.js"></script>
+<script src="docs/docs.js"></script>
+</body>
+</html>

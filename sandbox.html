@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id" data-rasa="karet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Contoh · Raut</title>
+<link rel="icon" href="docs/assets/logo.svg" type="image/svg+xml">
+<script>try{var s=JSON.parse(localStorage.getItem('raut-theme')||'{}');if(s.mode&&s.mode!=='system')document.documentElement.dataset.theme=s.mode;if(s.rasa)document.documentElement.dataset.rasa=s.rasa}catch(e){}</script>
+<link rel="stylesheet" href="dist/raut.min.css">
+<link rel="stylesheet" href="dist/raut-icons.css">
+<style>
+  .s-isi { padding: clamp(24px, 6vw, 72px) clamp(16px, 5vw, 64px) 120px; }
+  .s-isi[data-align="center"] { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, max-content); place-content: center; justify-items: center; }
+  .s-isi[data-align="fill"] { max-width: 1180px; margin-inline: auto; }
+  .s-isi[data-pad="none"] { max-width: none; padding: 0 0 96px; }
+  .s-bilah { position: fixed; z-index: 90; inset: auto 0 18px; margin-inline: auto; width: max-content; max-width: calc(100% - 24px); display: flex; align-items: center; gap: 3px; padding: 6px 8px 9px 7px; border-radius: 99px; background: var(--rt-float); box-shadow: var(--rt-raise-4); animation: s-naik var(--rt-t-4) var(--rt-spring) backwards .15s; }
+  .s-bilah > .rt-face { --rt-face: 42px; margin-inline-end: 6px; }
+  .s-bilah > b { padding-inline-end: 12px; font-weight: 750; }
+  .s-bilah[data-pergi] { translate: 0 calc(100% + 40px); transition: translate var(--rt-t-3) var(--rt-ease); }
+  @keyframes s-naik { from { translate: 0 calc(100% + 40px); } }
+  @media print { .s-bilah { display: none; } }
+</style>
+</head>
+<body class="rt">
+<main class="s-isi" id="isi" tabindex="-1"></main>
+<div class="s-bilah" role="toolbar" aria-label="Contoh">
+  <i class="rt-face" id="maskot" data-rt="face" data-mood="senang" data-shape="bunga"></i>
+  <b class="rt-truncate" id="judul">Contoh</b>
+  <a class="rt-btn rt-btn--sm rt-btn--solid" id="kembali" href="index.html"><i class="rt-icon rt-i-arrow-left" aria-hidden="true"></i> <span>Kodenya</span></a>
+  <button class="rt-btn rt-btn--ghost rt-btn--icon rt-btn--sm" type="button" data-rt-theme="toggle" aria-label="Mode gelap" data-rt-tip="Terang atau gelap"><i class="rt-icon rt-i-circle-half" aria-hidden="true"></i></button>
+  <button class="rt-btn rt-btn--ghost rt-btn--icon rt-btn--sm" type="button" id="sembunyi" aria-label="Sembunyikan bilah" data-rt-tip="Sembunyikan bilah"><i class="rt-icon rt-i-x" aria-hidden="true"></i></button>
+</div>
+<script src="dist/raut.min.js"></script>
+<script>
+/* Menampilkan satu contoh sehalaman penuh. Kode yang baru diubah di dokumentasi dititipkan lewat
+   localStorage. Kalau tidak ada, contohnya diambil dari berkas isi dokumentasi. */
+(async () => {
+  const $ = (s) => document.querySelector(s), [hal, contoh] = decodeURIComponent(location.hash.slice(1)).split('/');
+  const muat = (src) => new Promise((ok, gagal) => document.head.append(Object.assign(document.createElement('script'), { src, onload: ok, onerror: gagal })));
+  $('#sembunyi').addEventListener('click', () => { const b = $('.s-bilah'); b.dataset.pergi = ''; setTimeout(() => b.remove(), 500); });
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem('raut-sandbox')); } catch { /* penyimpanan diblokir */ }
+  if (!d || d.id !== `${hal}-${contoh}`) {
+    d = null;
+    try { for (const f of ['_api', 'mulai', 'dasar', 'formulir', 'navigasi', 'overlay', 'umpan', 'data', 'seru', 'tata']) await muat(`docs/content/${f}.js`); } catch { /* berkas isi tidak ada */ }
+    const p = window.DOCS?.pages.find((x) => x.id === hal), ex = p?.examples?.find((x) => x.id === contoh);
+    if (ex) { const html = ex.knobs ? ex.render(Object.fromEntries(Object.entries(ex.knobs).map(([k, v]) => [k, v.value ?? (v.options ? v.options[0][0] : false)]))) : ex.html; d = { title: `${p.name}: ${ex.title}`, html, css: ex.css, js: ex.js, align: ex.align, pad: ex.pad, rasa: DOCS.bab[p.group]?.[0], shape: p.shape, mood: p.mood }; }
+  }
+  const isi = $('#isi'), wajah = (o) => Object.assign($('#maskot').dataset, o);
+  if (!d) {
+    wajah({ mood: 'sedih' }); isi.dataset.align = 'center'; $('#judul').textContent = 'Nggak ketemu';
+    isi.innerHTML = '<div class="rt-empty"><div class="rt-empty__art"><i class="rt-face" data-rt="face" data-shape="tetes" data-mood="pusing" data-rasa="soda" style="--rt-face: 132px"></i></div><p class="rt-empty__title">Contoh ini nggak ada</p><p class="rt-empty__text">Buka salah satu contoh dari dokumentasi, lalu pilih Buka di tab baru.</p><div class="rt-empty__actions"><a class="rt-btn rt-btn--solid" href="index.html">Ke dokumentasi</a></div></div>';
+    Raut.init(isi); return;
+  }
+  wajah({ shape: d.shape || 'bunga', mood: d.mood || 'senang' });
+  const t = Raut.theme.get(); if (d.rasa && t.hue == null && !JSON.parse((() => { try { return localStorage.getItem('raut-theme'); } catch { return null; } })() || '{}').rasa) Raut.theme.set({ rasa: d.rasa }, { save: false }); // rasa bab, kecuali pembaca sudah memilih
+  document.title = `${d.title} · Raut`; $('#judul').textContent = d.title; $('#kembali').href = `index.html#/${hal}/${contoh}`;
+  isi.dataset.align = d.align || (d.pad === 'none' ? 'fill' : 'center'); if (d.pad) isi.dataset.pad = d.pad;
+  if (d.css) document.head.append(Object.assign(document.createElement('style'), { textContent: d.css }));
+  isi.innerHTML = d.html; Raut.init(isi);
+  if (d.js) { try { new Function(d.js)(); } catch (err) { console.error(err); wajah({ mood: 'pusing' }); Raut.toast.danger({ title: 'JavaScript contoh ini galat', text: err.message }); } }
+})();
+</script>
+</body>
+</html>
