@@ -20,7 +20,7 @@ DOCS.page({
         <script src="https://cdn.jsdelivr.net/gh/asepexploit/raut@v1.0.0/dist/raut.min.js" defer></script>`),
 
       h2('pasang', 'Taruh di servermu'),
-      p('Ambil folder `dist` dari [GitHub](https://github.com/asepexploit/raut), taruh di proyekmu. Satu berkas buat gaya, satu buat perilaku. Berkas ikon dipisah karena nggak semua proyek butuh.'),
+      p('[Unduh zip-nya](https://github.com/asepexploit/raut/releases/latest/download/raut-dist.zip), taruh folder `dist` di proyekmu. Satu berkas buat gaya, satu buat perilaku. Berkas ikon dipisah karena nggak semua proyek butuh.'),
       D.snip(`
         <link rel="stylesheet" href="dist/raut.min.css">
         <link rel="stylesheet" href="dist/raut-icons.css">

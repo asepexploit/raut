@@ -216,8 +216,8 @@ DOCS.page({
       kat.append(box);
     });
     el.querySelector('.h-kode').append(D.snip(`
-      <link rel="stylesheet" href="raut/raut.min.css">
-      <script src="raut/raut.min.js" defer></script>
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/asepexploit/raut@v1.0.0/dist/raut.min.css">
+      <script src="https://cdn.jsdelivr.net/gh/asepexploit/raut@v1.0.0/dist/raut.min.js" defer></script>
 
       <button class="rt-btn rt-btn--solid" data-rt-burst>Pencet</button>`, 'html', 'index.html'), D.snip(`
       const setuju = await Raut.confirm({

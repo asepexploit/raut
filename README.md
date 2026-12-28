@@ -88,7 +88,7 @@ if (await confirm({ title: 'Delete this order?', tone: 'danger', confirm: 'Delet
 }
 ```
 
-**Without any of that**, copy the [`dist`](dist) folder into your project and link the same two files. That is the whole installation.
+**Without any of that**, [download the zip](https://github.com/asepexploit/raut/releases/latest/download/raut-dist.zip), drop its `dist` folder into your project and link the same two files. That is the whole installation.
 
 ## Things they do
 

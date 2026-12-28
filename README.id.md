@@ -81,7 +81,7 @@ if (await confirm({ title: 'Hapus pesanan ini?', tone: 'danger', confirm: 'Hapus
 }
 ```
 
-**Tanpa itu semua**, salin folder [`dist`](dist) ke proyekmu dan tautkan dua berkas yang sama. Sudah, itu saja.
+**Tanpa itu semua**, [unduh zip-nya](https://github.com/asepexploit/raut/releases/latest/download/raut-dist.zip), taruh folder `dist` di proyekmu, lalu tautkan dua berkas yang sama. Sudah, itu saja.
 
 ## Yang bisa mereka lakukan
 
